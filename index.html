@@ -99,11 +99,10 @@
             align-items: center;
         }
         
-        .header-name {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--color-text);
-            text-decoration: none;
+        .header-welcome {
+            font-size: 1.0rem;
+            font-weight: 500;
+            color: var(--color-text-light);
         }
         
         .lang-toggle {
@@ -173,6 +172,39 @@
         .hero {
             padding: var(--space-2xl) 0 var(--space-xl);
             text-align: center;
+        }
+        
+        .hero-portrait-wrapper {
+            margin: 0 auto var(--space-lg);
+            display: flex;
+            justify-content: center;
+        }
+        
+        .hero-portrait {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--color-surface);
+            box-shadow: var(--shadow-lg);
+            background: var(--color-surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+            text-align: center;
+            padding: var(--space-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hero-portrait:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-lg), 0 0 0 1px var(--color-primary);
+        }
+        
+        .hero-portrait.has-image {
+            padding: 0;
         }
         
         .hero-title {
@@ -256,27 +288,12 @@
             gap: var(--space-sm);
         }
         
-        .bilingual-wrapper {
-            display: grid;
-            gap: var(--space-lg);
-        }
-        
-        .bilingual-wrapper.duizhao {
-            grid-template-columns: 1fr 1fr;
-            gap: var(--space-xl);
-        }
-        
-        .lang-column {
+        .lang-content {
             transition: opacity 0.3s ease;
         }
         
-        .lang-column.hidden {
+        .lang-content.hidden {
             display: none;
-        }
-        
-        .bilingual-wrapper.duizhao .lang-column.hidden {
-            display: block;
-            opacity: 0.5;
         }
         
         .research-list {
@@ -487,9 +504,9 @@
                 font-size: 1.25rem;
             }
             
-            .bilingual-wrapper.duizhao {
-                grid-template-columns: 1fr;
-                gap: var(--space-lg);
+            .hero-portrait {
+                width: 150px;
+                height: 150px;
             }
             
             .update-item {
@@ -516,6 +533,11 @@
                 font-size: 1.125rem;
             }
             
+            .hero-portrait {
+                width: 130px;
+                height: 130px;
+            }
+            
             .update-item {
                 grid-template-columns: 1fr;
                 gap: var(--space-xs);
@@ -526,11 +548,10 @@
 <body>
     <header class="header">
         <div class="header-content">
-            <a href="#" class="header-name">Zuge Li (李祖歌)</a>
+            <span class="header-welcome" data-en="Welcome" data-zh="欢迎">Welcome</span>
             <div class="lang-toggle">
                 <button class="lang-btn" data-lang="zh">中文</button>
                 <button class="lang-btn active" data-lang="en">EN</button>
-                <button class="lang-btn" data-lang="duizhao">对照</button>
             </div>
         </div>
     </header>
@@ -538,25 +559,22 @@
     <main>
         <div class="container">
             <section class="hero section">
-                <h1 class="hero-title">Zuge Li<span style="font-weight: 400; color: var(--color-text-light);"> / 李祖歌</span></h1>
-                <p class="hero-subtitle">LLM Agent Evaluation and Reliable AI Systems</p>
-                
-                <div class="bilingual-wrapper" id="hero-lead">
-                    <div class="lang-column" data-lang="en">
-                        <p class="hero-lead">I study how language models behave inside real decision systems: where they add value, where they fall short, and how to measure the difference.</p>
-                    </div>
-                    <div class="lang-column hidden" data-lang="zh">
-                        <p class="hero-lead">我研究语言模型在真实决策系统中的表现：它们在哪些方面增加价值，在哪些方面不足，以及如何衡量这种差异。</p>
+                <div class="hero-portrait-wrapper">
+                    <div class="hero-portrait" id="portrait-slot">
+                        Photo slot ready
                     </div>
                 </div>
                 
-                <div class="bilingual-wrapper" id="hero-bio">
-                    <div class="lang-column" data-lang="en">
-                        <p class="hero-bio">I completed my M.S. in Computer Science at the University of Southern California in May 2026 and work as a Research Assistant in USC's SIAS Lab. Before that, I earned my B.S. in Computer Science at the University of California, Davis.</p>
-                    </div>
-                    <div class="lang-column hidden" data-lang="zh">
-                        <p class="hero-bio">我于2026年5月在南加州大学（USC）获得计算机科学硕士学位，现任USC SIAS实验室的研究助理。此前，我在加州大学戴维斯分校获得计算机科学学士学位。</p>
-                    </div>
+                <h1 class="hero-title">Zuge Li<span style="font-weight: 400; color: var(--color-text-light);"> / 李祖歌</span></h1>
+                <p class="hero-subtitle" data-en="LLM Agent Evaluation and Reliable AI Systems" data-zh="大语言模型智能体评估与可靠的人工智能系统">LLM Agent Evaluation and Reliable AI Systems</p>
+                
+                <div class="lang-content" data-lang="en">
+                    <p class="hero-lead">I study how language models behave inside real decision systems: where they add value, where they fall short, and how to measure the difference.</p>
+                    <p class="hero-bio">I completed my M.S. in Computer Science at the University of Southern California in May 2026 and work as a Research Assistant in USC's SIAS Lab. Before that, I earned my B.S. in Computer Science at the University of California, Davis.</p>
+                </div>
+                <div class="lang-content hidden" data-lang="zh">
+                    <p class="hero-lead">我研究语言模型在真实决策系统中的表现：它们在哪些方面增加价值，在哪些方面不足，以及如何衡量这种差异。</p>
+                    <p class="hero-bio">我于2026年5月在南加州大学（USC）获得计算机科学硕士学位，现任USC SIAS实验室的研究助理。此前，我在加州大学戴维斯分校获得计算机科学学士学位。</p>
                 </div>
                 
                 <div class="hero-links">
@@ -584,35 +602,109 @@
 
             <section class="section">
                 <div class="block">
-                    <h2 class="block-title">
-                        <span data-en="Research Interests" data-zh="研究兴趣" class="translatable">Research Interests</span>
-                    </h2>
-                    <div class="bilingual-wrapper" id="research-interests">
-                        <div class="lang-column" data-lang="en">
-                            <ul class="research-list">
-                                <li class="research-item">
-                                    <strong>LLM agent evaluation:</strong> separating what a model contributes from what the surrounding system contributes.
-                                </li>
-                                <li class="research-item">
-                                    <strong>Reliable AI systems:</strong> tool-first workflows, evidence citation, and confirmation-gated actions.
-                                </li>
-                                <li class="research-item">
-                                    <strong>Human-in-the-loop machine learning:</strong> directing human review to the outputs most likely to be wrong.
-                                </li>
-                            </ul>
+                    <h2 class="block-title" data-en="Research Interests" data-zh="研究兴趣">Research Interests</h2>
+                    <div class="lang-content" data-lang="en">
+                        <ul class="research-list">
+                            <li class="research-item">
+                                <strong>LLM agent evaluation:</strong> separating what a model contributes from what the surrounding system contributes.
+                            </li>
+                            <li class="research-item">
+                                <strong>Reliable AI systems:</strong> tool-first workflows, evidence citation, and confirmation-gated actions.
+                            </li>
+                            <li class="research-item">
+                                <strong>Human-in-the-loop machine learning:</strong> directing human review to the outputs most likely to be wrong.
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="lang-content hidden" data-lang="zh">
+                        <ul class="research-list">
+                            <li class="research-item">
+                                <strong>大语言模型智能体评估：</strong>区分模型本身的贡献与周围系统的贡献。
+                            </li>
+                            <li class="research-item">
+                                <strong>可靠的人工智能系统：</strong>工具优先的工作流、证据引用和需确认的操作。
+                            </li>
+                            <li class="research-item">
+                                <strong>人机协作的机器学习：</strong>将人工审查引导至最可能出错的输出。
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="block">
+                    <h2 class="block-title" data-en="Updates" data-zh="动态">Updates</h2>
+                    <div class="lang-content" data-lang="en">
+                        <ul class="update-list">
+                            <li class="update-item">
+                                <span class="update-date">Aug 2026</span>
+                                <span class="update-text">Submitted <em>Decode, Don't Decide</em> to the TRB 2027 Annual Meeting.</span>
+                            </li>
+                            <li class="update-item">
+                                <span class="update-date">May 2026</span>
+                                <span class="update-text">Received my M.S. in Computer Science from USC.</span>
+                            </li>
+                            <li class="update-item">
+                                <span class="update-date">Fall 2025</span>
+                                <span class="update-text">Joined the SIAS Lab at USC as a Research Assistant.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="lang-content hidden" data-lang="zh">
+                        <ul class="update-list">
+                            <li class="update-item">
+                                <span class="update-date">2026年8月</span>
+                                <span class="update-text">向TRB 2027年会提交论文 <em>Decode, Don't Decide</em>。</span>
+                            </li>
+                            <li class="update-item">
+                                <span class="update-date">2026年5月</span>
+                                <span class="update-text">获得南加州大学计算机科学硕士学位。</span>
+                            </li>
+                            <li class="update-item">
+                                <span class="update-date">2025年秋季</span>
+                                <span class="update-text">加入南加州大学SIAS实验室担任研究助理。</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="block">
+                    <h2 class="block-title" data-en="Publications" data-zh="发表论文">Publications</h2>
+                    <div class="lang-content" data-lang="en">
+                        <div class="pub-card">
+                            <h3 class="pub-title">Decode, Don't Decide: A Component-Matched Audit of Language-Model Value in Robotaxi Operations</h3>
+                            <div class="pub-authors">Zuge Li, Kexin Wang, Yizhe Guan, and Ruolin Li</div>
+                            <div class="pub-venue">Transportation Research Board (TRB) 2027 Annual Meeting</div>
+                            <span class="pub-status">Under review</span>
                         </div>
-                        <div class="lang-column hidden" data-lang="zh">
-                            <ul class="research-list">
-                                <li class="research-item">
-                                    <strong>大语言模型智能体评估：</strong> 区分模型本身的贡献与周围系统的贡献。
-                                </li>
-                                <li class="research-item">
-                                    <strong>可靠的人工智能系统：</strong> 工具优先的工作流、证据引用和需确认的操作。
-                                </li>
-                                <li class="research-item">
-                                    <strong>人机协作的机器学习：</strong> 将人工审查引导至最可能出错的输出。
-                                </li>
-                            </ul>
+                        
+                        <div class="pub-card">
+                            <h3 class="pub-title">
+                                <a href="https://doi.org/10.1088/1742-6596/2580/1/012059" target="_blank">Music Classification with Convolutional and Artificial Neural Network</a>
+                            </h3>
+                            <div class="pub-authors">Zuge Li, Haitao Peng, Siwei Tan, and Fangyu Zhu</div>
+                            <div class="pub-venue">Journal of Physics: Conference Series, 2580, 012059, 2023</div>
+                            <div class="pub-note">Equal contribution</div>
+                        </div>
+                    </div>
+                    <div class="lang-content hidden" data-lang="zh">
+                        <div class="pub-card">
+                            <h3 class="pub-title">Decode, Don't Decide: 机器人出租车运营中语言模型价值的组件匹配审计</h3>
+                            <div class="pub-authors">李祖歌，王可心，关懿哲，李若琳</div>
+                            <div class="pub-venue">交通研究委员会（TRB）2027年年会</div>
+                            <span class="pub-status">审稿中</span>
+                        </div>
+                        
+                        <div class="pub-card">
+                            <h3 class="pub-title">
+                                <a href="https://doi.org/10.1088/1742-6596/2580/1/012059" target="_blank">基于卷积神经网络和人工神经网络的音乐分类</a>
+                            </h3>
+                            <div class="pub-authors">李祖歌，彭海涛，谭思维，朱方宇</div>
+                            <div class="pub-venue">物理学会议系列期刊（Journal of Physics: Conference Series），2580卷，012059，2023年</div>
+                            <div class="pub-note">贡献相等</div>
                         </div>
                     </div>
                 </div>
@@ -620,157 +712,67 @@
 
             <section class="section">
                 <div class="block">
-                    <h2 class="block-title">
-                        <span data-en="Updates" data-zh="动态" class="translatable">Updates</span>
-                    </h2>
-                    <div class="bilingual-wrapper" id="updates">
-                        <div class="lang-column" data-lang="en">
-                            <ul class="update-list">
-                                <li class="update-item">
-                                    <span class="update-date">Aug 2026</span>
-                                    <span class="update-text">Submitted <em>Decode, Don't Decide</em> to the TRB 2027 Annual Meeting.</span>
-                                </li>
-                                <li class="update-item">
-                                    <span class="update-date">May 2026</span>
-                                    <span class="update-text">Received my M.S. in Computer Science from USC.</span>
-                                </li>
-                                <li class="update-item">
-                                    <span class="update-date">Fall 2025</span>
-                                    <span class="update-text">Joined the SIAS Lab at USC as a Research Assistant.</span>
-                                </li>
-                            </ul>
+                    <h2 class="block-title" data-en="Selected Projects" data-zh="精选项目">Selected Projects</h2>
+                    <div class="lang-content" data-lang="en">
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3 class="project-title">Auditing LLM value in robotaxi operations</h3>
+                            </div>
+                            <div class="project-area">Research, USC SIAS Lab</div>
+                            <p class="project-summary">A market simulator built on New York City trip records, used to separate what language models contribute to fleet and pricing decisions from what the surrounding system contributes.</p>
                         </div>
-                        <div class="lang-column hidden" data-lang="zh">
-                            <ul class="update-list">
-                                <li class="update-item">
-                                    <span class="update-date">2026年8月</span>
-                                    <span class="update-text">向TRB 2027年会提交论文 <em>Decode, Don't Decide</em>。</span>
-                                </li>
-                                <li class="update-item">
-                                    <span class="update-date">2026年5月</span>
-                                    <span class="update-text">获得南加州大学计算机科学硕士学位。</span>
-                                </li>
-                                <li class="update-item">
-                                    <span class="update-date">2025年秋季</span>
-                                    <span class="update-text">加入南加州大学SIAS实验室担任研究助理。</span>
-                                </li>
-                            </ul>
+                        
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3 class="project-title">LifeAgent</h3>
+                                <div class="project-links">
+                                    <a href="https://github.com/Mowon0303/LifeAgent" class="project-link" target="_blank">Code</a>
+                                </div>
+                            </div>
+                            <div class="project-area">Reliable agents</div>
+                            <p class="project-summary">An email-first personal operations agent that extracts deadlines, amounts, and required actions, answers with citations and explicit uncertainty, and requires confirmation before any external write.</p>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3 class="project-title">MaskReview</h3>
+                                <div class="project-links">
+                                    <a href="https://github.com/Mowon0303/MaskReview" class="project-link" target="_blank">Code</a>
+                                </div>
+                            </div>
+                            <div class="project-area">Human-in-the-loop computer vision</div>
+                            <p class="project-summary">A review workbench for SAM2 video segmentation that sends people only to the frames most likely to be wrong and measures the human effort each correction costs.</p>
                         </div>
                     </div>
-                </div>
-            </section>
-
-            <section class="section">
-                <div class="block">
-                    <h2 class="block-title">
-                        <span data-en="Publications" data-zh="发表论文" class="translatable">Publications</span>
-                    </h2>
-                    <div class="bilingual-wrapper" id="publications">
-                        <div class="lang-column" data-lang="en">
-                            <div class="pub-card">
-                                <h3 class="pub-title">Decode, Don't Decide: A Component-Matched Audit of Language-Model Value in Robotaxi Operations</h3>
-                                <div class="pub-authors">Zuge Li, Kexin Wang, Yizhe Guan, and Ruolin Li</div>
-                                <div class="pub-venue">Transportation Research Board (TRB) 2027 Annual Meeting</div>
-                                <span class="pub-status">Under review</span>
+                    <div class="lang-content hidden" data-lang="zh">
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3 class="project-title">机器人出租车运营中大语言模型价值审计</h3>
                             </div>
-                            
-                            <div class="pub-card">
-                                <h3 class="pub-title">
-                                    <a href="https://doi.org/10.1088/1742-6596/2580/1/012059" target="_blank">Music Classification with Convolutional and Artificial Neural Network</a>
-                                </h3>
-                                <div class="pub-authors">Zuge Li, Haitao Peng, Siwei Tan, and Fangyu Zhu</div>
-                                <div class="pub-venue">Journal of Physics: Conference Series, 2580, 012059, 2023</div>
-                                <div class="pub-note">Equal contribution</div>
-                            </div>
+                            <div class="project-area">研究项目，南加州大学SIAS实验室</div>
+                            <p class="project-summary">基于纽约市行程记录构建的市场模拟器，用于区分语言模型在车队和定价决策中的贡献与周围系统的贡献。</p>
                         </div>
-                        <div class="lang-column hidden" data-lang="zh">
-                            <div class="pub-card">
-                                <h3 class="pub-title">Decode, Don't Decide: 机器人出租车运营中语言模型价值的组件匹配审计</h3>
-                                <div class="pub-authors">李祖歌，王可心，关懿哲，李若琳</div>
-                                <div class="pub-venue">交通研究委员会（TRB）2027年年会</div>
-                                <span class="pub-status">审稿中</span>
+                        
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3 class="project-title">LifeAgent</h3>
+                                <div class="project-links">
+                                    <a href="https://github.com/Mowon0303/LifeAgent" class="project-link" target="_blank">代码</a>
+                                </div>
                             </div>
-                            
-                            <div class="pub-card">
-                                <h3 class="pub-title">
-                                    <a href="https://doi.org/10.1088/1742-6596/2580/1/012059" target="_blank">基于卷积神经网络和人工神经网络的音乐分类</a>
-                                </h3>
-                                <div class="pub-authors">李祖歌，彭海涛，谭思维，朱方宇</div>
-                                <div class="pub-venue">物理学会议系列期刊（Journal of Physics: Conference Series），2580卷，012059，2023年</div>
-                                <div class="pub-note">贡献相等</div>
-                            </div>
+                            <div class="project-area">可靠智能体</div>
+                            <p class="project-summary">一个以电子邮件为核心的个人运营智能体，能够提取截止日期、金额和所需操作，使用引用回答并明确表达不确定性，在进行任何外部写入操作前需要确认。</p>
                         </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section">
-                <div class="block">
-                    <h2 class="block-title">
-                        <span data-en="Selected Projects" data-zh="精选项目" class="translatable">Selected Projects</span>
-                    </h2>
-                    <div class="bilingual-wrapper" id="projects">
-                        <div class="lang-column" data-lang="en">
-                            <div class="project-card">
-                                <div class="project-header">
-                                    <h3 class="project-title">Auditing LLM value in robotaxi operations</h3>
+                        
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3 class="project-title">MaskReview</h3>
+                                <div class="project-links">
+                                    <a href="https://github.com/Mowon0303/MaskReview" class="project-link" target="_blank">代码</a>
                                 </div>
-                                <div class="project-area">Research, USC SIAS Lab</div>
-                                <p class="project-summary">A market simulator built on New York City trip records, used to separate what language models contribute to fleet and pricing decisions from what the surrounding system contributes.</p>
                             </div>
-                            
-                            <div class="project-card">
-                                <div class="project-header">
-                                    <h3 class="project-title">LifeAgent</h3>
-                                    <div class="project-links">
-                                        <a href="https://github.com/Mowon0303/LifeAgent" class="project-link" target="_blank">Code</a>
-                                    </div>
-                                </div>
-                                <div class="project-area">Reliable agents</div>
-                                <p class="project-summary">An email-first personal operations agent that extracts deadlines, amounts, and required actions, answers with citations and explicit uncertainty, and requires confirmation before any external write.</p>
-                            </div>
-                            
-                            <div class="project-card">
-                                <div class="project-header">
-                                    <h3 class="project-title">MaskReview</h3>
-                                    <div class="project-links">
-                                        <a href="https://github.com/Mowon0303/MaskReview" class="project-link" target="_blank">Code</a>
-                                    </div>
-                                </div>
-                                <div class="project-area">Human-in-the-loop computer vision</div>
-                                <p class="project-summary">A review workbench for SAM2 video segmentation that sends people only to the frames most likely to be wrong and measures the human effort each correction costs.</p>
-                            </div>
-                        </div>
-                        <div class="lang-column hidden" data-lang="zh">
-                            <div class="project-card">
-                                <div class="project-header">
-                                    <h3 class="project-title">机器人出租车运营中大语言模型价值审计</h3>
-                                </div>
-                                <div class="project-area">研究项目，南加州大学SIAS实验室</div>
-                                <p class="project-summary">基于纽约市行程记录构建的市场模拟器，用于区分语言模型在车队和定价决策中的贡献与周围系统的贡献。</p>
-                            </div>
-                            
-                            <div class="project-card">
-                                <div class="project-header">
-                                    <h3 class="project-title">LifeAgent</h3>
-                                    <div class="project-links">
-                                        <a href="https://github.com/Mowon0303/LifeAgent" class="project-link" target="_blank">代码</a>
-                                    </div>
-                                </div>
-                                <div class="project-area">可靠智能体</div>
-                                <p class="project-summary">一个以电子邮件为核心的个人运营智能体，能够提取截止日期、金额和所需操作，使用引用回答并明确表达不确定性，在进行任何外部写入操作前需要确认。</p>
-                            </div>
-                            
-                            <div class="project-card">
-                                <div class="project-header">
-                                    <h3 class="project-title">MaskReview</h3>
-                                    <div class="project-links">
-                                        <a href="https://github.com/Mowon0303/MaskReview" class="project-link" target="_blank">代码</a>
-                                    </div>
-                                </div>
-                                <div class="project-area">人机协作计算机视觉</div>
-                                <p class="project-summary">一个用于SAM2视频分割的审查工作台，仅将最可能出错的帧发送给审查者，并衡量每次修正所需的人力成本。</p>
-                            </div>
+                            <div class="project-area">人机协作计算机视觉</div>
+                            <p class="project-summary">一个用于SAM2视频分割的审查工作台，仅将最可能出错的帧发送给审查者，并衡量每次修正所需的人力成本。</p>
                         </div>
                     </div>
                 </div>
@@ -792,8 +794,8 @@
     <script>
         // Language switching functionality
         const langBtns = document.querySelectorAll('.lang-btn');
-        const bilingualWrappers = document.querySelectorAll('.bilingual-wrapper');
-        const translatableElements = document.querySelectorAll('.translatable');
+        const langContents = document.querySelectorAll('.lang-content');
+        const translatableElements = document.querySelectorAll('[data-en][data-zh]');
         
         // Load saved language preference
         let currentLang = localStorage.getItem('preferredLang') || 'en';
@@ -807,32 +809,23 @@
                 btn.classList.toggle('active', btn.dataset.lang === lang);
             });
             
-            // Update bilingual wrappers
-            bilingualWrappers.forEach(wrapper => {
-                if (lang === 'duizhao') {
-                    wrapper.classList.add('duizhao');
-                    wrapper.querySelectorAll('.lang-column').forEach(col => {
-                        col.classList.remove('hidden');
-                    });
-                } else {
-                    wrapper.classList.remove('duizhao');
-                    wrapper.querySelectorAll('.lang-column').forEach(col => {
-                        const isCurrentLang = col.dataset.lang === lang;
-                        col.classList.toggle('hidden', !isCurrentLang);
-                    });
-                }
+            // Update content visibility
+            langContents.forEach(content => {
+                const isCurrentLang = content.dataset.lang === lang;
+                content.classList.toggle('hidden', !isCurrentLang);
             });
             
-            // Update translatable headings
+            // Update translatable elements (headings and labels)
             translatableElements.forEach(el => {
-                if (lang === 'duizhao') {
-                    el.textContent = `${el.dataset.en} / ${el.dataset.zh}`;
-                } else if (lang === 'zh') {
+                if (lang === 'zh') {
                     el.textContent = el.dataset.zh;
                 } else {
                     el.textContent = el.dataset.en;
                 }
             });
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
         }
         
         // Initialize language on load

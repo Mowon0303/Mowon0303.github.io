@@ -39,8 +39,16 @@
             font-size: 16.5px;
             line-height: 1.6;
             color: var(--ink);
-            background: var(--paper);
+            background: linear-gradient(145deg, #efe4d2 0%, #d5ebe3 46%, #f6d7c8 100%);
             -webkit-font-smoothing: antialiased;
+        }
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
         }
         a { color: inherit; }
         a:focus-visible, button:focus-visible {
@@ -51,9 +59,9 @@
             position: sticky;
             top: 0;
             z-index: 20;
-            background: rgba(246, 245, 242, 0.92);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--line);
+            background: rgba(246, 245, 242, 0.78);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.55);
         }
         .header-content {
             max-width: var(--max);
@@ -140,6 +148,18 @@
             margin: 0.7rem auto 0;
             background: var(--accent);
         }
+        .panel {
+            max-width: 680px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 2.35rem 2rem 2rem;
+            border-radius: 28px;
+            background: rgba(255, 252, 247, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 18px 50px rgba(48, 38, 28, 0.08);
+            backdrop-filter: blur(18px);
+        }
+        .panel-wide { max-width: 1040px; }
         .hero.section { margin: 1.4rem 0 3.5rem; }
         .hero-name {
             font-size: clamp(4.2rem, 8.4vw, 7.25rem);
@@ -175,26 +195,27 @@
             font-size: 1.12rem;
             line-height: 1.55;
             max-width: 40rem;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
         }
         .hero-links {
             display: flex;
+            justify-content: center;
             gap: 1.25rem;
             margin-top: 1.15rem;
             font-size: 0.92rem;
         }
         .hero-links a { color: var(--muted); }
         .hero-links a:hover { color: var(--ink); }
-        .prose { max-width: 44rem; }
         .prose p + p { margin-top: 1rem; }
         .prose strong { font-weight: 600; }
-        .rule-list { list-style: none; border-top: 1px solid var(--line); }
+        .rule-list { list-style: none; border-top: 1px solid rgba(22, 22, 22, 0.12); }
         .rule-list li {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: 0.35rem 2rem;
-            align-items: baseline;
-            padding: 1.15rem 0;
-            border-bottom: 1px solid var(--line);
+            display: block;
+            text-align: center;
+            padding: 1.15rem 0.25rem;
+            border-bottom: 1px solid rgba(22, 22, 22, 0.12);
         }
         .rule-title {
             font-size: 1.2rem;
@@ -205,10 +226,11 @@
         a.rule-title:hover { text-decoration: underline; text-underline-offset: 0.18em; }
         .rule-note { color: var(--muted); font-size: 0.95rem; margin-top: 0.28rem; }
         .rule-year {
+            display: block;
+            margin-top: 0.4rem;
             color: var(--muted);
             font-size: 0.92rem;
             font-variant-numeric: tabular-nums;
-            white-space: nowrap;
         }
         .lang-content.hidden { display: none; }
         .stage {
@@ -308,19 +330,21 @@
             }
             .site-nav.is-open { display: flex; }
             .hero-grid { grid-template-columns: 1fr; }
-            .hero-portrait { width: 132px; height: 132px; justify-self: start; order: -1; }
+            .hero-portrait { width: 132px; height: 132px; justify-self: center; order: -1; }
             .hero-name { font-size: 3.35rem; }
-            .rule-list li { grid-template-columns: 1fr; }
+            .panel { padding: 1.6rem 1.15rem 1.4rem; border-radius: 24px; }
             .stage { display: none; }
             .project-plain { display: block; }
         }
         @media (prefers-reduced-motion: reduce) {
             .stage { display: none; }
             .project-plain { display: block; }
+            #bg-canvas { display: none; }
         }
     </style>
 </head>
 <body>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
     <header class="header">
         <div class="header-content">
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -363,22 +387,23 @@
             </section>
 
             <section class="section" id="biography">
+                <div class="panel">
                 <h2 class="block-title" data-en="Biography" data-zh="简介">Biography</h2>
                 <div class="lang-content prose" data-lang="en">
                     <p>I study how language models behave inside real decision systems: where they add value, where they fall short, and how to measure the difference.</p>
-                    <p>I completed an M.S. in Computer Science at the University of Southern California in May 2026. I had earlier earned a B.S. in Computer Science at the University of California, Davis in Fall 2023, where I was placed on the Honor Student List and received Course Awards.</p>
                     <p>Since Fall 2025 I have been a Research Assistant in the SIAS Lab at USC. I built a market simulator on New York City trip records that compares structured controllers, hybrid language-model interfaces, and full language-model agents under fleet and pricing constraints. On that simulator I designed component-matched attribution experiments that isolate where language models help or hurt operational decisions, and I implemented local language-model controller workflows, audit scripts, and a regression test suite.</p>
                     <p>With a team of ten, I also developed the Social Interaction Proxy project: a virtual environment for human-to-human interaction studies, along with data collection, transformation, and analysis tools for researchers.</p>
                 </div>
                 <div class="lang-content prose hidden" data-lang="zh">
                     <p>我研究语言模型在真实决策系统中的表现：它们在哪些方面增加价值，在哪些方面不足，以及如何衡量这种差异。</p>
-                    <p>我于2026年5月在南加州大学获得计算机科学硕士学位。在此之前，我于2023年秋季在加州大学戴维斯分校获得计算机科学学士学位，曾列入该校荣誉学生名单，并获得课程奖。</p>
                     <p>自2025年秋季起，我在南加州大学 SIAS 实验室担任研究助理。我基于纽约市出行记录搭建市场模拟器，在车队与定价约束下比较结构化控制器、混合式语言模型接口以及完整的语言模型智能体。围绕这一模拟器，我设计了组件匹配的归因实验，用以分辨语言模型在运营决策中于何处有助、于何处有损，并实现了本地语言模型控制器工作流、审计脚本，以及回归测试套件。</p>
                     <p>我还与十人团队一起开发了 Social Interaction Proxy 项目：一个用于人与人互动研究的虚拟环境，以及供研究者使用的数据采集、转换与分析工具。</p>
+                </div>
                 </div>
             </section>
 
             <section class="section" id="research">
+                <div class="panel">
                 <h2 class="block-title" data-en="Research Interests" data-zh="研究兴趣">Research Interests</h2>
                 <div class="lang-content prose" data-lang="en">
                     <p><strong>LLM agent evaluation</strong> is the problem of separating what a model contributes from what the surrounding system contributes. When a language model sits inside a real decision system, a measured difference has to be attributed with care, rather than assigned to the model by default.</p>
@@ -390,9 +415,11 @@
                     <p><strong>可靠的人工智能系统</strong>以工具优先的工作流、证据引用和需经确认的操作为基础。这类系统应当能够交代一项主张的依据，并且在得到确认之前，不对外执行写入。</p>
                     <p><strong>人机协作的机器学习</strong>是将人工审查引导至最可能出错的输出，使有限的注意力落在最需要人工介入的情形上。</p>
                 </div>
+                </div>
             </section>
 
             <section class="section" id="updates">
+                <div class="panel">
                 <h2 class="block-title" data-en="Updates" data-zh="动态">Updates</h2>
                 <div class="lang-content" data-lang="en">
                     <ul class="rule-list">
@@ -426,9 +453,11 @@
                         </li>
                     </ul>
                 </div>
+                </div>
             </section>
 
             <section class="section" id="publications">
+                <div class="panel">
                 <h2 class="block-title" data-en="Publications" data-zh="发表论文">Publications</h2>
                 <ul class="rule-list">
                     <li>
@@ -446,9 +475,11 @@
                         <span class="rule-year">2023</span>
                     </li>
                 </ul>
+                </div>
             </section>
 
             <section class="section" id="projects">
+                <div class="panel panel-wide">
                 <h2 class="block-title" data-en="Selected Projects" data-zh="精选项目">Selected Projects</h2>
                 <div class="stage">
                     <p class="stage-hint"><span data-en="Hover to tilt. Drag the empty stage to turn it. Select a project." data-zh="悬停可倾斜，拖动空白处可转动，点击以选择项目。">Hover to tilt. Drag the empty stage to turn it. Select a project.</span></p>
@@ -553,6 +584,7 @@
                         </ul>
                     </div>
                 </div>
+                </div>
             </section>
         </div>
         <footer class="footer">
@@ -637,6 +669,60 @@
         if (!prefersReducedMotion) {
             document.querySelectorAll('.section').forEach(section => revealObserver.observe(section));
             requestAnimationFrame(showHashTarget);
+        }
+
+        const bgCanvas = document.querySelector('#bg-canvas');
+        if (bgCanvas && !prefersReducedMotion) {
+            const bgCtx = bgCanvas.getContext('2d');
+            let bgRunning = !document.hidden;
+            const fitBg = () => {
+                const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                bgCanvas.width = Math.floor(window.innerWidth * dpr);
+                bgCanvas.height = Math.floor(window.innerHeight * dpr);
+                bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            };
+            fitBg();
+            window.addEventListener('resize', fitBg);
+            const paintBg = (now) => {
+                if (!bgRunning) return;
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                const span = Math.max(document.documentElement.scrollHeight - h, 1);
+                const p = Math.min(Math.max(window.scrollY / span, 0), 1);
+                const t = now * 0.00015;
+                const base = bgCtx.createLinearGradient(0, 0, w, h);
+                base.addColorStop(0, `hsl(${26 + p * 48}, 62%, ${84 - p * 10}%)`);
+                base.addColorStop(0.48, `hsl(${164 - p * 58}, 46%, ${80 - p * 8}%)`);
+                base.addColorStop(1, `hsl(${14 + p * 86}, 66%, ${82 - p * 12}%)`);
+                bgCtx.fillStyle = base;
+                bgCtx.fillRect(0, 0, w, h);
+                const blobs = [
+                    { hue: 168, x: 0.16, y: 0.2, r: 0.52, dx: 0.46, dy: 0.18 },
+                    { hue: 22, x: 0.84, y: 0.78, r: 0.56, dx: -0.5, dy: -0.34 },
+                    { hue: 42, x: 0.48, y: 0.42, r: 0.4, dx: 0.22, dy: 0.4 },
+                    { hue: 204, x: 0.22, y: 0.86, r: 0.42, dx: 0.38, dy: -0.46 }
+                ];
+                blobs.forEach((blob, i) => {
+                    const x = (blob.x + blob.dx * p + Math.sin(t + i) * 0.035) * w;
+                    const y = (blob.y + blob.dy * p + Math.cos(t * 0.85 + i) * 0.03) * h;
+                    const radius = blob.r * Math.max(w, h);
+                    const hue = blob.hue + p * 58;
+                    const g = bgCtx.createRadialGradient(x, y, 0, x, y, radius);
+                    g.addColorStop(0, `hsla(${hue}, 72%, 56%, 0.78)`);
+                    g.addColorStop(0.5, `hsla(${hue}, 66%, 60%, 0.34)`);
+                    g.addColorStop(1, `hsla(${hue}, 66%, 60%, 0)`);
+                    bgCtx.fillStyle = g;
+                    bgCtx.beginPath();
+                    bgCtx.arc(x, y, radius, 0, Math.PI * 2);
+                    bgCtx.fill();
+                });
+                requestAnimationFrame(paintBg);
+            };
+            document.addEventListener('visibilitychange', () => {
+                bgRunning = !document.hidden;
+                if (bgRunning) requestAnimationFrame(paintBg);
+            });
+            requestAnimationFrame(paintBg);
         }
 
         const slots = [

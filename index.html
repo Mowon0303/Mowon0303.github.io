@@ -39,17 +39,113 @@
             font-size: 16.5px;
             line-height: 1.6;
             color: var(--ink);
-            background: linear-gradient(145deg, #efe4d2 0%, #d5ebe3 46%, #f6d7c8 100%);
+            background: #f4f1eb;
             -webkit-font-smoothing: antialiased;
         }
-        #bg-canvas {
+        .float-scene {
             position: fixed;
             inset: 0;
             z-index: 0;
-            width: 100%;
-            height: 100%;
             pointer-events: none;
+            perspective: 1400px;
+            transform-style: preserve-3d;
         }
+        .float-tile {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        .float-tile:nth-child(1) { width: 168px; height: 168px; }
+        .float-tile:nth-child(2) { width: 132px; height: 132px; }
+        .float-tile:nth-child(3) { width: 156px; height: 156px; }
+        .float-tile:nth-child(4) { width: 118px; height: 118px; }
+        .float-tile:nth-child(5) { width: 148px; height: 148px; }
+        .float-tile:nth-child(6) { width: 126px; height: 126px; }
+        .float-frame {
+            height: 100%;
+            border-radius: 18px;
+            padding: 13px;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.42) 46%, rgba(214, 202, 184, 0.72) 100%);
+            -webkit-backdrop-filter: blur(10px) saturate(1.35);
+            backdrop-filter: blur(10px) saturate(1.35);
+            box-shadow:
+                inset 0 1.5px 0 #fff,
+                inset 0 -9px 12px rgba(120, 90, 50, 0.18),
+                inset 3px 0 0 rgba(255, 255, 255, 0.92),
+                inset -3px 0 5px rgba(90, 70, 40, 0.16),
+                0 22px 40px rgba(70, 55, 30, 0.18),
+                0 2px 6px rgba(70, 55, 30, 0.08);
+        }
+        .float-art {
+            position: relative;
+            height: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .art-iris {
+            background:
+                radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.95), transparent 28%),
+                conic-gradient(from 140deg, #f6c9d6, #d7efe6, #d8d4f4, #f4e3b8, #f6c9d6);
+        }
+        .art-arch { background: linear-gradient(#f7f3ea, #e6efe8); }
+        .art-arch::before {
+            content: "";
+            position: absolute;
+            left: 16%;
+            right: 16%;
+            top: 14%;
+            bottom: 0;
+            border: 8px solid #1f6f63;
+            border-bottom: 0;
+            border-radius: 90px 90px 0 0;
+        }
+        .art-rings {
+            background:
+                radial-gradient(circle, transparent 26%, #c4557a 27% 33%, transparent 34%),
+                radial-gradient(circle, transparent 46%, #1f6f63 47% 53%, transparent 54%),
+                radial-gradient(circle at 50% 50%, #f6d7c6 0 20%, #f7f3ea 21%);
+        }
+        .art-grid {
+            background:
+                linear-gradient(rgba(31, 111, 99, 0.4) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(31, 111, 99, 0.4) 1px, transparent 1px),
+                linear-gradient(160deg, #f7f4ee, #e4eef6);
+            background-size: 14px 14px, 14px 14px, auto;
+        }
+        .art-orb {
+            background: radial-gradient(circle at 34% 30%, #fff 0 8%, #f0cfc2 26%, #b7ddd4 58%, #d4d0ef 100%);
+        }
+        .art-bars {
+            background: repeating-linear-gradient(118deg, #f6efe4 0 12px, #e7d4ea 12px 18px, #d7ebe4 18px 30px);
+        }
+        .film-grain {
+            position: fixed;
+            inset: -12%;
+            width: 124%;
+            height: 124%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.9;
+            mix-blend-mode: multiply;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .film-grain { animation: grain-shift 0.55s steps(2) infinite; }
+        }
+        @keyframes grain-shift {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(-1.2%, 0.8%); }
+            50% { transform: translate(0.8%, -1%); }
+            75% { transform: translate(-0.6%, -0.6%); }
+            100% { transform: translate(0, 0); }
+        }
+        .float-tile:nth-child(1) { transform: translate3d(-36px, 12vh, 0) rotate(-14deg); }
+        .float-tile:nth-child(2) { transform: translate3d(calc(100vw - 96px), 8vh, 0) rotate(12deg); }
+        .float-tile:nth-child(3) { transform: translate3d(-28px, 58vh, 0) rotate(8deg); }
+        .float-tile:nth-child(4) { transform: translate3d(calc(100vw - 78px), 46vh, 0) rotate(-16deg); }
+        .float-tile:nth-child(5) { transform: translate3d(4vw, calc(100vh - 70px), 0) rotate(7deg); }
+        .float-tile:nth-child(6) { transform: translate3d(calc(100vw - 110px), calc(100vh - 60px), 0) rotate(15deg); }
         a { color: inherit; }
         a:focus-visible, button:focus-visible {
             outline: 2px solid var(--accent);
@@ -578,17 +674,39 @@
             }
             .stage { display: none; }
             .project-plain { display: block; }
+            .float-tile,
+            .float-tile:nth-child(n) { width: 86px; height: 86px; }
+            .float-tile:nth-child(n+4) { display: none; }
+            .float-frame { border-radius: 14px; padding: 8px; }
         }
         @media (prefers-reduced-motion: reduce) {
             .stage { display: none; }
             .project-plain { display: block; }
-            #bg-canvas { display: none; }
             .paper { transition: none; }
+            .film-grain { animation: none; }
         }
     </style>
 </head>
 <body>
-    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="float-scene" id="float-scene" aria-hidden="true">
+        <div class="float-tile" data-depth="0.95"><div class="float-frame"><div class="float-art art-iris"></div></div></div>
+        <div class="float-tile" data-depth="0.42"><div class="float-frame"><div class="float-art art-arch"></div></div></div>
+        <div class="float-tile" data-depth="0.78"><div class="float-frame"><div class="float-art art-rings"></div></div></div>
+        <div class="float-tile" data-depth="0.34"><div class="float-frame"><div class="float-art art-grid"></div></div></div>
+        <div class="float-tile" data-depth="0.62"><div class="float-frame"><div class="float-art art-orb"></div></div></div>
+        <div class="float-tile" data-depth="0.88"><div class="float-frame"><div class="float-art art-bars"></div></div></div>
+    </div>
+    <svg class="film-grain" aria-hidden="true">
+        <filter id="film-grain" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+            <feComponentTransfer>
+                <feFuncR type="linear" slope="0.22" intercept="0.76"/>
+                <feFuncG type="linear" slope="0.22" intercept="0.74"/>
+                <feFuncB type="linear" slope="0.22" intercept="0.7"/>
+            </feComponentTransfer>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#film-grain)"/>
+    </svg>
     <svg width="0" height="0" aria-hidden="true" style="position:absolute">
         <filter id="lg-refract" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
             <feTurbulence type="fractalNoise" baseFrequency="0.015 0.02" numOctaves="2" seed="4" result="noise"/>
@@ -920,10 +1038,12 @@
                 navToggle.setAttribute('aria-expanded', 'false');
             }
         });
+        let activeSection = 'hero';
         const sectionIds = ['biography', 'research', 'updates', 'publications', 'projects'];
         const navObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;
+                activeSection = entry.target.id;
                 navLinks.forEach(link => {
                     const current = link.getAttribute('href') === '#' + entry.target.id;
                     if (current) link.setAttribute('aria-current', 'true');
@@ -949,58 +1069,118 @@
             });
         }
 
-        const bgCanvas = document.querySelector('#bg-canvas');
-        if (bgCanvas && !prefersReducedMotion) {
-            const bgCtx = bgCanvas.getContext('2d');
-            let bgRunning = !document.hidden;
-            const fitBg = () => {
-                const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-                bgCanvas.width = Math.floor(window.innerWidth * dpr);
-                bgCanvas.height = Math.floor(window.innerHeight * dpr);
-                bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const floatScene = document.querySelector('#float-scene');
+        if (floatScene && !prefersReducedMotion) {
+            const tileSizes = [168, 132, 156, 118, 148, 126];
+            const tileNodes = Array.from(document.querySelectorAll('.float-tile'));
+            const layouts = {
+                hero: [
+                    { x: 0.0, y: 0.16, rz: -14, rx: 8, ry: -10 },
+                    { x: 0.965, y: 0.13, rz: 11, rx: 6, ry: 12 },
+                    { x: 0.012, y: 0.58, rz: 8, rx: -6, ry: 5 },
+                    { x: 0.975, y: 0.48, rz: -16, rx: 10, ry: -7 },
+                    { x: 0.02, y: 0.9, rz: 6, rx: 4, ry: 7 },
+                    { x: 0.945, y: 0.84, rz: 15, rx: -8, ry: 9 }
+                ],
+                biography: [
+                    { x: 0.02, y: 0.07, rz: 12, rx: 5, ry: 10 },
+                    { x: 0.955, y: 0.32, rz: -18, rx: 12, ry: -5 },
+                    { x: 0.0, y: 0.4, rz: -7, rx: 3, ry: 12 },
+                    { x: 0.97, y: 0.72, rz: 14, rx: -7, ry: 8 },
+                    { x: 0.008, y: 0.82, rz: -11, rx: 8, ry: -3 },
+                    { x: 0.95, y: 0.08, rz: 5, rx: 9, ry: -12 }
+                ],
+                research: [
+                    { x: 0.03, y: 0.05, rz: -8, rx: 10, ry: 6 },
+                    { x: 0.96, y: 0.1, rz: 16, rx: -5, ry: 10 },
+                    { x: 0.0, y: 0.52, rz: 13, rx: 7, ry: -8 },
+                    { x: 0.978, y: 0.42, rz: -11, rx: 5, ry: 14 },
+                    { x: 0.018, y: 0.92, rz: -15, rx: 8, ry: 3 },
+                    { x: 0.94, y: 0.86, rz: 7, rx: -10, ry: -6 }
+                ],
+                updates: [
+                    { x: 0.0, y: 0.28, rz: 16, rx: -6, ry: 5 },
+                    { x: 0.968, y: 0.6, rz: -13, rx: 8, ry: -10 },
+                    { x: 0.025, y: 0.93, rz: -5, rx: 3, ry: 8 },
+                    { x: 0.95, y: 0.06, rz: 11, rx: 12, ry: 6 },
+                    { x: 0.005, y: 0.7, rz: 7, rx: -5, ry: 12 },
+                    { x: 0.972, y: 0.24, rz: -18, rx: 6, ry: -5 }
+                ],
+                publications: [
+                    { x: 0.015, y: 0.08, rz: -18, rx: 6, ry: -12 },
+                    { x: 0.962, y: 0.38, rz: 8, rx: -8, ry: 10 },
+                    { x: 0.0, y: 0.8, rz: 15, rx: 5, ry: 3 },
+                    { x: 0.975, y: 0.88, rz: -7, rx: 10, ry: -8 },
+                    { x: 0.03, y: 0.46, rz: 9, rx: -3, ry: 6 },
+                    { x: 0.948, y: 0.12, rz: -13, rx: 5, ry: 14 }
+                ],
+                projects: [
+                    { x: 0.0, y: 0.1, rz: 17, rx: 11, ry: -6 },
+                    { x: 0.97, y: 0.07, rz: -14, rx: 5, ry: 13 },
+                    { x: 0.012, y: 0.9, rz: -9, rx: -6, ry: 5 },
+                    { x: 0.955, y: 0.93, rz: 16, rx: 8, ry: -10 },
+                    { x: 0.0, y: 0.46, rz: 6, rx: 10, ry: 8 },
+                    { x: 0.972, y: 0.54, rz: -19, rx: -5, ry: 6 }
+                ]
             };
-            fitBg();
-            window.addEventListener('resize', fitBg);
-            const paintBg = (now) => {
-                if (!bgRunning) return;
-                const w = window.innerWidth;
-                const h = window.innerHeight;
-                const span = Math.max(document.documentElement.scrollHeight - h, 1);
-                const p = Math.min(Math.max(window.scrollY / span, 0), 1);
-                const t = now * 0.00015;
-                const base = bgCtx.createLinearGradient(0, 0, w, h);
-                base.addColorStop(0, `hsl(${26 + p * 48}, 62%, ${84 - p * 10}%)`);
-                base.addColorStop(0.48, `hsl(${164 - p * 58}, 46%, ${80 - p * 8}%)`);
-                base.addColorStop(1, `hsl(${14 + p * 86}, 66%, ${82 - p * 12}%)`);
-                bgCtx.fillStyle = base;
-                bgCtx.fillRect(0, 0, w, h);
-                const blobs = [
-                    { hue: 168, x: 0.16, y: 0.2, r: 0.52, dx: 0.46, dy: 0.18 },
-                    { hue: 22, x: 0.84, y: 0.78, r: 0.56, dx: -0.5, dy: -0.34 },
-                    { hue: 42, x: 0.48, y: 0.42, r: 0.4, dx: 0.22, dy: 0.4 },
-                    { hue: 204, x: 0.22, y: 0.86, r: 0.42, dx: 0.38, dy: -0.46 }
-                ];
-                blobs.forEach((blob, i) => {
-                    const x = (blob.x + blob.dx * p + Math.sin(t + i) * 0.035) * w;
-                    const y = (blob.y + blob.dy * p + Math.cos(t * 0.85 + i) * 0.03) * h;
-                    const radius = blob.r * Math.max(w, h);
-                    const hue = blob.hue + p * 58;
-                    const g = bgCtx.createRadialGradient(x, y, 0, x, y, radius);
-                    g.addColorStop(0, `hsla(${hue}, 72%, 56%, 0.78)`);
-                    g.addColorStop(0.5, `hsla(${hue}, 66%, 60%, 0.34)`);
-                    g.addColorStop(1, `hsla(${hue}, 66%, 60%, 0)`);
-                    bgCtx.fillStyle = g;
-                    bgCtx.beginPath();
-                    bgCtx.arc(x, y, radius, 0, Math.PI * 2);
-                    bgCtx.fill();
+            const tiles = tileNodes.map((el, i) => ({
+                el,
+                depth: Number(el.dataset.depth) || 0.5,
+                x: layouts.hero[i].x,
+                y: layouts.hero[i].y
+            }));
+            let lastScroll = window.scrollY;
+            let velocity = 0;
+            let pointerX = 0;
+            let pointerY = 0;
+            let smoothX = 0;
+            let smoothY = 0;
+            let tilesRunning = !document.hidden;
+            window.addEventListener('pointermove', (event) => {
+                if (window.innerWidth <= 860) return;
+                pointerX = (event.clientX / window.innerWidth - 0.5) * 2;
+                pointerY = (event.clientY / window.innerHeight - 0.5) * 2;
+            });
+            const paintTiles = () => {
+                if (!tilesRunning) return;
+                const y = window.scrollY;
+                const dy = y - lastScroll;
+                lastScroll = y;
+                velocity = velocity * 0.9 + dy;
+                const narrow = window.innerWidth <= 860;
+                const sceneKey = y < window.innerHeight * 0.28 ? 'hero' : activeSection;
+                const layout = layouts[sceneKey] || layouts.hero;
+                const count = narrow ? 3 : tiles.length;
+                smoothX += ((narrow ? 0 : pointerX) - smoothX) * 0.06;
+                smoothY += ((narrow ? 0 : pointerY) - smoothY) * 0.06;
+                floatScene.style.transform = `rotateX(${smoothY * -3.2}deg) rotateY(${smoothX * 4.2}deg) translate3d(${smoothX * 12}px, ${smoothY * 8}px, 0)`;
+                const kick = Math.max(-20, Math.min(20, velocity * 0.12));
+                tiles.forEach((tile, i) => {
+                    if (i >= count) return;
+                    const goal = layout[i];
+                    const gx = narrow ? (goal.x < 0.5 ? -0.11 : 1.08) : goal.x;
+                    const gy = goal.y;
+                    const ease = 0.035 + i * 0.014;
+                    tile.x += (gx - tile.x) * ease;
+                    tile.y += (gy - tile.y) * ease;
+                    const depth = tile.depth;
+                    const size = narrow ? 86 : tileSizes[i];
+                    const bobX = Math.cos(y * 0.0026 * depth + i) * (6 + depth * 14);
+                    const bobY = Math.sin(y * 0.0036 * depth + i * 1.2) * (10 + depth * 24);
+                    const left = tile.x * window.innerWidth - size / 2 + bobX;
+                    const top = tile.y * window.innerHeight - size / 2 + bobY;
+                    const rz = goal.rz + y * 0.015 * depth + kick * depth;
+                    const rx = goal.rx + kick * 0.55 + smoothY * 5;
+                    const ry = goal.ry - kick * 0.4 + smoothX * -5;
+                    tile.el.style.transform = `translate3d(${left}px, ${top}px, 0) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) skewX(${kick * 0.18}deg)`;
                 });
-                requestAnimationFrame(paintBg);
+                requestAnimationFrame(paintTiles);
             };
             document.addEventListener('visibilitychange', () => {
-                bgRunning = !document.hidden;
-                if (bgRunning) requestAnimationFrame(paintBg);
+                tilesRunning = !document.hidden;
+                if (tilesRunning) requestAnimationFrame(paintTiles);
             });
-            requestAnimationFrame(paintBg);
+            requestAnimationFrame(paintTiles);
         }
 
         const slots = [

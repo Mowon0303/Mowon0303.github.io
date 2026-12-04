@@ -208,14 +208,99 @@
         }
         .hero-links {
             display: flex;
+            flex-wrap: wrap;
             justify-content: flex-start;
-            gap: 1.25rem;
-            margin-top: 1.15rem;
+            gap: 0.65rem;
+            margin-top: 1.2rem;
             padding-left: calc(1rem + 3px);
             font-size: 0.92rem;
         }
-        .hero-links a { color: var(--muted); }
-        .hero-links a:hover { color: var(--ink); }
+        .hero-links a {
+            position: relative;
+            isolation: isolate;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            padding: 0.46rem 0.95rem 0.46rem 0.72rem;
+            border-radius: 999px;
+            color: var(--ink);
+            text-decoration: none;
+            overflow: hidden;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.16) 48%, rgba(255, 255, 255, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.92),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.28),
+                inset 0 0 12px rgba(255, 255, 255, 0.18),
+                0 8px 22px rgba(48, 36, 24, 0.12);
+            backdrop-filter: blur(16px) saturate(1.85);
+            -webkit-backdrop-filter: blur(16px) saturate(1.85);
+        }
+        .hero-links a {
+            backdrop-filter: url("#lg-refract") blur(8px) saturate(1.7);
+            -webkit-backdrop-filter: url("#lg-refract") blur(8px) saturate(1.7);
+        }
+        .hero-links a::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(26px circle at var(--gx, 30%) var(--gy, 30%), rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.28) 42%, transparent 72%);
+            opacity: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .hero-links a::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.05) 42%, rgba(255, 255, 255, 0.55));
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .hero-links a > * { position: relative; z-index: 1; }
+        .hero-links svg { display: block; flex: none; }
+        .hero-links a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .hero-links a {
+                transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+            }
+            .hero-links a::before { transition: opacity 0.3s ease; }
+            .hero-links a:hover {
+                transform: translateY(-3px);
+                background:
+                    linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0.14));
+                box-shadow:
+                    inset 0 1px 0 rgba(255, 255, 255, 1),
+                    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+                    0 16px 32px rgba(48, 36, 24, 0.18);
+            }
+            .hero-links a:hover::before { opacity: 1; }
+            .hero-links a:active {
+                transform: translateY(1px) scale(0.98);
+                box-shadow:
+                    inset 0 2px 8px rgba(48, 36, 24, 0.16),
+                    0 2px 6px rgba(48, 36, 24, 0.1);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-links a:hover {
+                background:
+                    linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0.14));
+            }
+            .hero-links a:active {
+                box-shadow: inset 0 2px 8px rgba(48, 36, 24, 0.16);
+            }
+        }
         .prose p + p { margin-top: 1rem; }
         #biography .prose > p:first-child {
             font-size: 1.38rem;
@@ -237,6 +322,97 @@
             letter-spacing: -0.02em;
         }
         .tile p { font-size: 0.98rem; color: var(--ink); }
+        .ri-bento {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 1rem;
+        }
+        .ri-bento article:first-child { grid-row: span 2; }
+        .ri-mark {
+            width: 46px;
+            height: 46px;
+            color: var(--accent);
+            margin-bottom: 0.9rem;
+        }
+        .ri-bento article:first-child .ri-mark { width: 64px; height: 64px; }
+        .ri-acc { display: grid; gap: 0.75rem; max-width: 760px; margin: 0 auto; }
+        .ri-acc details {
+            border-radius: 22px;
+            background: rgba(255, 252, 247, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 14px 36px rgba(48, 38, 28, 0.07);
+            padding: 0.15rem 1.35rem;
+        }
+        .ri-acc summary {
+            display: flex;
+            align-items: baseline;
+            gap: 0.9rem;
+            padding: 1.05rem 0;
+            cursor: pointer;
+            font-size: clamp(1.25rem, 2vw, 1.6rem);
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            list-style: none;
+        }
+        .ri-acc summary::-webkit-details-marker { display: none; }
+        .ri-num {
+            color: var(--accent);
+            font-size: 0.86rem;
+            letter-spacing: 0.12em;
+            font-variant-numeric: tabular-nums;
+        }
+        .ri-acc-body {
+            display: grid;
+            grid-template-rows: 0fr;
+        }
+        .ri-acc-body > div { overflow: hidden; min-height: 0; }
+        .ri-acc-body p { color: var(--muted); padding-bottom: 0; }
+        .ri-acc details:hover .ri-acc-body,
+        .ri-acc details[open] .ri-acc-body,
+        .ri-acc details:focus-within .ri-acc-body { grid-template-rows: 1fr; }
+        .ri-acc details:hover .ri-acc-body p,
+        .ri-acc details[open] .ri-acc-body p,
+        .ri-acc details:focus-within .ri-acc-body p { padding-bottom: 1.1rem; }
+        @media (prefers-reduced-motion: no-preference) {
+            .ri-acc-body { transition: grid-template-rows 0.35s ease; }
+        }
+        .ri-story { display: grid; gap: 22vh; padding-bottom: 8vh; }
+        .ri-story article {
+            position: sticky;
+            top: 5.4rem;
+            min-height: 62vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 2.4rem 2.4rem 5rem;
+        }
+        .ri-story article:nth-child(1) { z-index: 1; }
+        .ri-story article:nth-child(2) { z-index: 2; background: rgba(232, 244, 239, 0.92); }
+        .ri-story article:nth-child(3) { z-index: 3; background: rgba(255, 243, 232, 0.94); }
+        .ri-story .ri-num { font-size: 0.95rem; }
+        .ri-story p { max-width: 38rem; font-size: 1.2rem; line-height: 1.45; margin-top: 0.7rem; }
+        .ri-flow {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3.2rem 2.5rem;
+        }
+        .ri-flow article:last-child { grid-column: 1 / -1; max-width: 640px; justify-self: center; width: 100%; }
+        .ri-flow article { position: relative; z-index: 1; }
+        .ri-flow-lines {
+            position: absolute;
+            inset: 8% 6% 18% 6%;
+            width: 88%;
+            height: 64%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .ri-flow-lines path {
+            fill: none;
+            stroke: rgba(31, 111, 99, 0.55);
+            stroke-width: 1.5;
+            vector-effect: non-scaling-stroke;
+        }
         .timeline { list-style: none; }
         .timeline li {
             display: grid;
@@ -444,6 +620,22 @@
             .hero-name { font-size: 3.35rem; }
             .panel { padding: 1.6rem 1.15rem 1.4rem; border-radius: 24px; }
             .interest-grid { grid-template-columns: 1fr; }
+            .ri-bento { grid-template-columns: 1fr; }
+            .ri-bento article:first-child { grid-row: auto; }
+            .ri-story article { min-height: 46vh; top: 4.6rem; padding: 1.4rem 1.2rem; }
+            .ri-story p { font-size: 1.02rem; }
+            .ri-flow { grid-template-columns: 1fr; gap: 0.85rem; padding-left: 1.1rem; }
+            .ri-flow article:last-child { grid-column: auto; max-width: none; }
+            .ri-flow-lines { display: none; }
+            .ri-flow::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 1.2rem;
+                bottom: 1.2rem;
+                width: 2px;
+                background: rgba(31, 111, 99, 0.45);
+            }
             .timeline li {
                 grid-template-columns: 1fr;
                 row-gap: 0.2rem;
@@ -467,6 +659,13 @@
 </head>
 <body>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <filter id="lg-refract" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.015 0.02" numOctaves="2" seed="4" result="noise"/>
+            <feGaussianBlur in="noise" stdDeviation="1.2" result="soft"/>
+            <feDisplacementMap in="SourceGraphic" in2="soft" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </svg>
     <header class="header">
         <div class="header-content">
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -499,9 +698,9 @@
                             <p class="hero-bio">我于2026年5月在南加州大学获得计算机科学硕士学位。在此之前，我于2023年秋季在加州大学戴维斯分校获得计算机科学学士学位，曾列入该校荣誉学生名单，并获得课程奖。</p>
                         </div>
                         <p class="hero-links">
-                            <a href="mailto:zugeli@usc.edu">Email</a>
-                            <a href="https://github.com/Mowon0303">GitHub</a>
-                            <a href="https://www.linkedin.com/in/zuge-li-mowon0303">LinkedIn</a>
+                            <a href="mailto:zugeli@usc.edu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4.5 7.5l7.5 6 7.5-6"/></svg><span>Email</span></a>
+                            <a href="https://github.com/Mowon0303"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.52 1.03 1.52 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.86v2.76c0 .26.18.58.69.48A10 10 0 0 0 12 2.2z"/></svg><span>GitHub</span></a>
+                            <a href="https://www.linkedin.com/in/zuge-li-mowon0303"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M4.7 3.3A1.8 1.8 0 1 0 4.7 6.9 1.8 1.8 0 0 0 4.7 3.3zM3.2 8.4h3v12.2h-3zM10 8.4h2.9v1.67h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.6v6.49h-3v-5.76c0-1.37-.03-3.14-1.91-3.14-1.92 0-2.21 1.5-2.21 3.04v5.86H9.2z"/></svg><span>LinkedIn</span></a>
                         </p>
                     </div>
                     <img class="hero-portrait" src="images/portrait.jpg" width="1254" height="1254" alt="Zuge Li">
@@ -526,6 +725,7 @@
 
             <section class="section" id="research">
                 <h2 class="block-title" data-en="Research Interests" data-zh="研究兴趣">Research Interests</h2>
+                <div class="ri-set" data-ri="default">
                 <div class="lang-content interest-grid" data-lang="en">
                     <article class="tile soft-card">
                         <p><strong>LLM agent evaluation</strong> is the problem of separating what a model contributes from what the surrounding system contributes. When a language model sits inside a real decision system, a measured difference has to be attributed with care, rather than assigned to the model by default.</p>
@@ -547,6 +747,93 @@
                     <article class="tile soft-card">
                         <p><strong>人机协作的机器学习</strong>是将人工审查引导至最可能出错的输出，使有限的注意力落在最需要人工介入的情形上。</p>
                     </article>
+                </div>
+                </div>
+                <div class="ri-set" data-ri="a" hidden>
+                <div class="lang-content ri-bento" data-lang="en">
+                    <article class="tile soft-card">
+                        <svg class="ri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="24" r="10"/><circle cx="31" cy="24" r="10"/></svg>
+                        <p><strong>LLM agent evaluation</strong> is the problem of separating what a model contributes from what the surrounding system contributes. When a language model sits inside a real decision system, a measured difference has to be attributed with care, rather than assigned to the model by default.</p>
+                    </article>
+                    <article class="tile soft-card">
+                        <svg class="ri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="10" y="12" width="28" height="24" rx="6"/><path d="M18 24h12"/></svg>
+                        <p><strong>Reliable AI systems</strong> are built around tool-first workflows, evidence citation, and confirmation-gated actions. A system in this line of work should be able to show where a claim came from, and it should not take an external write until that action has been confirmed.</p>
+                    </article>
+                    <article class="tile soft-card">
+                        <svg class="ri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="16" r="6"/><path d="M12 36c1.8-6 6-9 12-9s10.2 3 12 9"/></svg>
+                        <p><strong>Human-in-the-loop machine learning</strong> means directing human review to the outputs most likely to be wrong, so limited attention goes to the cases where a person is most needed.</p>
+                    </article>
+                </div>
+                <div class="lang-content ri-bento hidden" data-lang="zh">
+                    <article class="tile soft-card">
+                        <svg class="ri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="24" r="10"/><circle cx="31" cy="24" r="10"/></svg>
+                        <p><strong>大语言模型智能体评估</strong>要解决的问题，是把模型本身的贡献与周围系统的贡献区分开来。当语言模型处于真实的决策系统之中时，测得的差异需要审慎归因，而不能默认都算作模型的作用。</p>
+                    </article>
+                    <article class="tile soft-card">
+                        <svg class="ri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="10" y="12" width="28" height="24" rx="6"/><path d="M18 24h12"/></svg>
+                        <p><strong>可靠的人工智能系统</strong>以工具优先的工作流、证据引用和需经确认的操作为基础。这类系统应当能够交代一项主张的依据，并且在得到确认之前，不对外执行写入。</p>
+                    </article>
+                    <article class="tile soft-card">
+                        <svg class="ri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="16" r="6"/><path d="M12 36c1.8-6 6-9 12-9s10.2 3 12 9"/></svg>
+                        <p><strong>人机协作的机器学习</strong>是将人工审查引导至最可能出错的输出，使有限的注意力落在最需要人工介入的情形上。</p>
+                    </article>
+                </div>
+                </div>
+                <div class="ri-set" data-ri="b" hidden>
+                <div class="lang-content ri-acc" data-lang="en">
+                    <details>
+                        <summary><span class="ri-num">01</span> LLM agent evaluation</summary>
+                        <div class="ri-acc-body"><div><p><strong>LLM agent evaluation</strong> is the problem of separating what a model contributes from what the surrounding system contributes. When a language model sits inside a real decision system, a measured difference has to be attributed with care, rather than assigned to the model by default.</p></div></div>
+                    </details>
+                    <details>
+                        <summary><span class="ri-num">02</span> Reliable AI systems</summary>
+                        <div class="ri-acc-body"><div><p><strong>Reliable AI systems</strong> are built around tool-first workflows, evidence citation, and confirmation-gated actions. A system in this line of work should be able to show where a claim came from, and it should not take an external write until that action has been confirmed.</p></div></div>
+                    </details>
+                    <details>
+                        <summary><span class="ri-num">03</span> Human-in-the-loop machine learning</summary>
+                        <div class="ri-acc-body"><div><p><strong>Human-in-the-loop machine learning</strong> means directing human review to the outputs most likely to be wrong, so limited attention goes to the cases where a person is most needed.</p></div></div>
+                    </details>
+                </div>
+                <div class="lang-content ri-acc hidden" data-lang="zh">
+                    <details>
+                        <summary><span class="ri-num">01</span> 大语言模型智能体评估</summary>
+                        <div class="ri-acc-body"><div><p><strong>大语言模型智能体评估</strong>要解决的问题，是把模型本身的贡献与周围系统的贡献区分开来。当语言模型处于真实的决策系统之中时，测得的差异需要审慎归因，而不能默认都算作模型的作用。</p></div></div>
+                    </details>
+                    <details>
+                        <summary><span class="ri-num">02</span> 可靠的人工智能系统</summary>
+                        <div class="ri-acc-body"><div><p><strong>可靠的人工智能系统</strong>以工具优先的工作流、证据引用和需经确认的操作为基础。这类系统应当能够交代一项主张的依据，并且在得到确认之前，不对外执行写入。</p></div></div>
+                    </details>
+                    <details>
+                        <summary><span class="ri-num">03</span> 人机协作的机器学习</summary>
+                        <div class="ri-acc-body"><div><p><strong>人机协作的机器学习</strong>是将人工审查引导至最可能出错的输出，使有限的注意力落在最需要人工介入的情形上。</p></div></div>
+                    </details>
+                </div>
+                </div>
+                <div class="ri-set" data-ri="c" hidden>
+                <div class="lang-content ri-story" data-lang="en">
+                    <article class="soft-card"><span class="ri-num">01</span><p><strong>LLM agent evaluation</strong> is the problem of separating what a model contributes from what the surrounding system contributes. When a language model sits inside a real decision system, a measured difference has to be attributed with care, rather than assigned to the model by default.</p></article>
+                    <article class="soft-card"><span class="ri-num">02</span><p><strong>Reliable AI systems</strong> are built around tool-first workflows, evidence citation, and confirmation-gated actions. A system in this line of work should be able to show where a claim came from, and it should not take an external write until that action has been confirmed.</p></article>
+                    <article class="soft-card"><span class="ri-num">03</span><p><strong>Human-in-the-loop machine learning</strong> means directing human review to the outputs most likely to be wrong, so limited attention goes to the cases where a person is most needed.</p></article>
+                </div>
+                <div class="lang-content ri-story hidden" data-lang="zh">
+                    <article class="soft-card"><span class="ri-num">01</span><p><strong>大语言模型智能体评估</strong>要解决的问题，是把模型本身的贡献与周围系统的贡献区分开来。当语言模型处于真实的决策系统之中时，测得的差异需要审慎归因，而不能默认都算作模型的作用。</p></article>
+                    <article class="soft-card"><span class="ri-num">02</span><p><strong>可靠的人工智能系统</strong>以工具优先的工作流、证据引用和需经确认的操作为基础。这类系统应当能够交代一项主张的依据，并且在得到确认之前，不对外执行写入。</p></article>
+                    <article class="soft-card"><span class="ri-num">03</span><p><strong>人机协作的机器学习</strong>是将人工审查引导至最可能出错的输出，使有限的注意力落在最需要人工介入的情形上。</p></article>
+                </div>
+                </div>
+                <div class="ri-set" data-ri="d" hidden>
+                <div class="lang-content ri-flow" data-lang="en">
+                    <svg class="ri-flow-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 18 C 25 62, 50 62, 50 88"/><path d="M75 18 C 75 62, 50 62, 50 88"/></svg>
+                    <article class="tile soft-card"><p><strong>LLM agent evaluation</strong> is the problem of separating what a model contributes from what the surrounding system contributes. When a language model sits inside a real decision system, a measured difference has to be attributed with care, rather than assigned to the model by default.</p></article>
+                    <article class="tile soft-card"><p><strong>Reliable AI systems</strong> are built around tool-first workflows, evidence citation, and confirmation-gated actions. A system in this line of work should be able to show where a claim came from, and it should not take an external write until that action has been confirmed.</p></article>
+                    <article class="tile soft-card"><p><strong>Human-in-the-loop machine learning</strong> means directing human review to the outputs most likely to be wrong, so limited attention goes to the cases where a person is most needed.</p></article>
+                </div>
+                <div class="lang-content ri-flow hidden" data-lang="zh">
+                    <svg class="ri-flow-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 18 C 25 62, 50 62, 50 88"/><path d="M75 18 C 75 62, 50 62, 50 88"/></svg>
+                    <article class="tile soft-card"><p><strong>大语言模型智能体评估</strong>要解决的问题，是把模型本身的贡献与周围系统的贡献区分开来。当语言模型处于真实的决策系统之中时，测得的差异需要审慎归因，而不能默认都算作模型的作用。</p></article>
+                    <article class="tile soft-card"><p><strong>可靠的人工智能系统</strong>以工具优先的工作流、证据引用和需经确认的操作为基础。这类系统应当能够交代一项主张的依据，并且在得到确认之前，不对外执行写入。</p></article>
+                    <article class="tile soft-card"><p><strong>人机协作的机器学习</strong>是将人工审查引导至最可能出错的输出，使有限的注意力落在最需要人工介入的情形上。</p></article>
+                </div>
                 </div>
             </section>
 
@@ -747,6 +1034,13 @@
         setLanguage(currentLang);
         langBtns.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
 
+        const riChoice = new URLSearchParams(location.search).get('ri');
+        const riSets = document.querySelectorAll('.ri-set');
+        if (riSets.length) {
+            const riShown = ['a', 'b', 'c', 'd'].includes(riChoice) ? riChoice : 'default';
+            riSets.forEach(set => { set.hidden = set.dataset.ri !== riShown; });
+        }
+
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => entry.target.classList.toggle('is-visible', entry.isIntersecting));
         }, { threshold: 0.12 });
@@ -799,6 +1093,13 @@
         if (!prefersReducedMotion) {
             document.querySelectorAll('.section').forEach(section => revealObserver.observe(section));
             requestAnimationFrame(showHashTarget);
+            document.querySelectorAll('.hero-links a').forEach(link => {
+                link.addEventListener('pointermove', (event) => {
+                    const rect = link.getBoundingClientRect();
+                    link.style.setProperty('--gx', (event.clientX - rect.left) + 'px');
+                    link.style.setProperty('--gy', (event.clientY - rect.top) + 'px');
+                });
+            });
         }
 
         const bgCanvas = document.querySelector('#bg-canvas');

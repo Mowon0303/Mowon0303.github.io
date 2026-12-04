@@ -308,33 +308,6 @@
             letter-spacing: -0.025em;
             font-weight: 500;
         }
-        .interest-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1rem;
-        }
-        .tile {
-            padding: 1.45rem 1.35rem 1.35rem;
-            text-align: left;
-        }
-        .tile strong {
-            font-weight: 600;
-            letter-spacing: -0.02em;
-        }
-        .tile p { font-size: 0.98rem; color: var(--ink); }
-        .ri-bento {
-            display: grid;
-            grid-template-columns: 1.35fr 1fr;
-            gap: 1rem;
-        }
-        .ri-bento article:first-child { grid-row: span 2; }
-        .ri-mark {
-            width: 46px;
-            height: 46px;
-            color: var(--accent);
-            margin-bottom: 0.9rem;
-        }
-        .ri-bento article:first-child .ri-mark { width: 64px; height: 64px; }
         .ri-acc { display: grid; gap: 0.75rem; max-width: 760px; margin: 0 auto; }
         .ri-acc details {
             border-radius: 22px;
@@ -355,6 +328,12 @@
             list-style: none;
         }
         .ri-acc summary::-webkit-details-marker { display: none; }
+        .ri-acc summary::marker { content: ""; }
+        .ri-acc summary:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+            border-radius: 8px;
+        }
         .ri-num {
             color: var(--accent);
             font-size: 0.86rem;
@@ -376,42 +355,9 @@
         @media (prefers-reduced-motion: no-preference) {
             .ri-acc-body { transition: grid-template-rows 0.35s ease; }
         }
-        .ri-story { display: grid; gap: 22vh; padding-bottom: 8vh; }
-        .ri-story article {
-            position: sticky;
-            top: 5.4rem;
-            min-height: 62vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            padding: 2.4rem 2.4rem 5rem;
-        }
-        .ri-story article:nth-child(1) { z-index: 1; }
-        .ri-story article:nth-child(2) { z-index: 2; background: rgba(232, 244, 239, 0.92); }
-        .ri-story article:nth-child(3) { z-index: 3; background: rgba(255, 243, 232, 0.94); }
-        .ri-story .ri-num { font-size: 0.95rem; }
-        .ri-story p { max-width: 38rem; font-size: 1.2rem; line-height: 1.45; margin-top: 0.7rem; }
-        .ri-flow {
-            position: relative;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3.2rem 2.5rem;
-        }
-        .ri-flow article:last-child { grid-column: 1 / -1; max-width: 640px; justify-self: center; width: 100%; }
-        .ri-flow article { position: relative; z-index: 1; }
-        .ri-flow-lines {
-            position: absolute;
-            inset: 8% 6% 18% 6%;
-            width: 88%;
-            height: 64%;
-            pointer-events: none;
-            z-index: 0;
-        }
-        .ri-flow-lines path {
-            fill: none;
-            stroke: rgba(31, 111, 99, 0.55);
-            stroke-width: 1.5;
-            vector-effect: non-scaling-stroke;
+        @media (prefers-reduced-motion: reduce) {
+            .ri-acc-body { grid-template-rows: 1fr; }
+            .ri-acc-body p { padding-bottom: 1.1rem; }
         }
         .timeline { list-style: none; }
         .timeline li {
@@ -619,23 +565,7 @@
             .hero-portrait { width: 132px; height: 132px; justify-self: center; order: -1; }
             .hero-name { font-size: 3.35rem; }
             .panel { padding: 1.6rem 1.15rem 1.4rem; border-radius: 24px; }
-            .interest-grid { grid-template-columns: 1fr; }
-            .ri-bento { grid-template-columns: 1fr; }
-            .ri-bento article:first-child { grid-row: auto; }
-            .ri-story article { min-height: 46vh; top: 4.6rem; padding: 1.4rem 1.2rem; }
-            .ri-story p { font-size: 1.02rem; }
-            .ri-flow { grid-template-columns: 1fr; gap: 0.85rem; padding-left: 1.1rem; }
-            .ri-flow article:last-child { grid-column: auto; max-width: none; }
-            .ri-flow-lines { display: none; }
-            .ri-flow::before {
-                content: "";
-                position: absolute;
-                left: 0;
-                top: 1.2rem;
-                bottom: 1.2rem;
-                width: 2px;
-                background: rgba(31, 111, 99, 0.45);
-            }
+            .ri-acc summary { font-size: 1.2rem; }
             .timeline li {
                 grid-template-columns: 1fr;
                 row-gap: 0.2rem;
@@ -725,115 +655,33 @@
 
             <section class="section" id="research">
                 <h2 class="block-title" data-en="Research Interests" data-zh="研究兴趣">Research Interests</h2>
-                <div class="ri-set" data-ri="default">
-                <div class="lang-content interest-grid" data-lang="en">
-                    <article class="tile soft-card">
-                        <p><strong>LLM agent evaluation</strong> is the problem of separating what a model contributes from what the surrounding system contributes. When a language model sits inside a real decision system, a measured difference has to be attributed with care, rather than assigned to the model by default.</p>
-                    </article>
-                    <article class="tile soft-card">
-                        <p><strong>Reliable AI systems</strong> are built around tool-first workflows, evidence citation, and confirmation-gated actions. A system in this line of work should be able to show where a claim came from, and it should not take an external write until that action has been confirmed.</p>
-                    </article>
-                    <article class="tile soft-card">
-                        <p><strong>Human-in-the-loop machine learning</strong> means directing human review to the outputs most likely to be wrong, so limited attention goes to the cases where a person is most needed.</p>
-                    </article>
-                </div>
-                <div class="lang-content interest-grid hidden" data-lang="zh">
-                    <article class="tile soft-card">
-                        <p><strong>大语言模型智能体评估</strong>要解决的问题，是把模型本身的贡献与周围系统的贡献区分开来。当语言模型处于真实的决策系统之中时，测得的差异需要审慎归因，而不能默认都算作模型的作用。</p>
-                    </article>
-                    <article class="tile soft-card">
-                        <p><strong>可靠的人工智能系统</strong>以工具优先的工作流、证据引用和需经确认的操作为基础。这类系统应当能够交代一项主张的依据，并且在得到确认之前，不对外执行写入。</p>
-                    </article>
-                    <article class="tile soft-card">
-                        <p><strong>人机协作的机器学习</strong>是将人工审查引导至最可能出错的输出，使有限的注意力落在最需要人工介入的情形上。</p>
-                    </article>
-                </div>
-                </div>
-                <div class="ri-set" data-ri="a" hidden>
-                <div class="lang-content ri-bento" data-lang="en">
-                    <article class="tile soft-card">
-                        <svg class="ri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="24" r="10"/><circle cx="31" cy="24" r="10"/></svg>
-                        <p><strong>LLM agent evaluation</strong> is the problem of separating what a model contributes from what the surrounding system contributes. When a language model sits inside a real decision system, a measured difference has to be attributed with care, rather than assigned to the model by default.</p>
-                    </article>
-                    <article class="tile soft-card">
-                        <svg class="ri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="10" y="12" width="28" height="24" rx="6"/><path d="M18 24h12"/></svg>
-                        <p><strong>Reliable AI systems</strong> are built around tool-first workflows, evidence citation, and confirmation-gated actions. A system in this line of work should be able to show where a claim came from, and it should not take an external write until that action has been confirmed.</p>
-                    </article>
-                    <article class="tile soft-card">
-                        <svg class="ri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="16" r="6"/><path d="M12 36c1.8-6 6-9 12-9s10.2 3 12 9"/></svg>
-                        <p><strong>Human-in-the-loop machine learning</strong> means directing human review to the outputs most likely to be wrong, so limited attention goes to the cases where a person is most needed.</p>
-                    </article>
-                </div>
-                <div class="lang-content ri-bento hidden" data-lang="zh">
-                    <article class="tile soft-card">
-                        <svg class="ri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="24" r="10"/><circle cx="31" cy="24" r="10"/></svg>
-                        <p><strong>大语言模型智能体评估</strong>要解决的问题，是把模型本身的贡献与周围系统的贡献区分开来。当语言模型处于真实的决策系统之中时，测得的差异需要审慎归因，而不能默认都算作模型的作用。</p>
-                    </article>
-                    <article class="tile soft-card">
-                        <svg class="ri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="10" y="12" width="28" height="24" rx="6"/><path d="M18 24h12"/></svg>
-                        <p><strong>可靠的人工智能系统</strong>以工具优先的工作流、证据引用和需经确认的操作为基础。这类系统应当能够交代一项主张的依据，并且在得到确认之前，不对外执行写入。</p>
-                    </article>
-                    <article class="tile soft-card">
-                        <svg class="ri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="16" r="6"/><path d="M12 36c1.8-6 6-9 12-9s10.2 3 12 9"/></svg>
-                        <p><strong>人机协作的机器学习</strong>是将人工审查引导至最可能出错的输出，使有限的注意力落在最需要人工介入的情形上。</p>
-                    </article>
-                </div>
-                </div>
-                <div class="ri-set" data-ri="b" hidden>
                 <div class="lang-content ri-acc" data-lang="en">
-                    <details>
+                    <details open>
                         <summary><span class="ri-num">01</span> LLM agent evaluation</summary>
                         <div class="ri-acc-body"><div><p><strong>LLM agent evaluation</strong> is the problem of separating what a model contributes from what the surrounding system contributes. When a language model sits inside a real decision system, a measured difference has to be attributed with care, rather than assigned to the model by default.</p></div></div>
                     </details>
-                    <details>
+                    <details open>
                         <summary><span class="ri-num">02</span> Reliable AI systems</summary>
                         <div class="ri-acc-body"><div><p><strong>Reliable AI systems</strong> are built around tool-first workflows, evidence citation, and confirmation-gated actions. A system in this line of work should be able to show where a claim came from, and it should not take an external write until that action has been confirmed.</p></div></div>
                     </details>
-                    <details>
+                    <details open>
                         <summary><span class="ri-num">03</span> Human-in-the-loop machine learning</summary>
                         <div class="ri-acc-body"><div><p><strong>Human-in-the-loop machine learning</strong> means directing human review to the outputs most likely to be wrong, so limited attention goes to the cases where a person is most needed.</p></div></div>
                     </details>
                 </div>
                 <div class="lang-content ri-acc hidden" data-lang="zh">
-                    <details>
+                    <details open>
                         <summary><span class="ri-num">01</span> 大语言模型智能体评估</summary>
                         <div class="ri-acc-body"><div><p><strong>大语言模型智能体评估</strong>要解决的问题，是把模型本身的贡献与周围系统的贡献区分开来。当语言模型处于真实的决策系统之中时，测得的差异需要审慎归因，而不能默认都算作模型的作用。</p></div></div>
                     </details>
-                    <details>
+                    <details open>
                         <summary><span class="ri-num">02</span> 可靠的人工智能系统</summary>
                         <div class="ri-acc-body"><div><p><strong>可靠的人工智能系统</strong>以工具优先的工作流、证据引用和需经确认的操作为基础。这类系统应当能够交代一项主张的依据，并且在得到确认之前，不对外执行写入。</p></div></div>
                     </details>
-                    <details>
+                    <details open>
                         <summary><span class="ri-num">03</span> 人机协作的机器学习</summary>
                         <div class="ri-acc-body"><div><p><strong>人机协作的机器学习</strong>是将人工审查引导至最可能出错的输出，使有限的注意力落在最需要人工介入的情形上。</p></div></div>
                     </details>
-                </div>
-                </div>
-                <div class="ri-set" data-ri="c" hidden>
-                <div class="lang-content ri-story" data-lang="en">
-                    <article class="soft-card"><span class="ri-num">01</span><p><strong>LLM agent evaluation</strong> is the problem of separating what a model contributes from what the surrounding system contributes. When a language model sits inside a real decision system, a measured difference has to be attributed with care, rather than assigned to the model by default.</p></article>
-                    <article class="soft-card"><span class="ri-num">02</span><p><strong>Reliable AI systems</strong> are built around tool-first workflows, evidence citation, and confirmation-gated actions. A system in this line of work should be able to show where a claim came from, and it should not take an external write until that action has been confirmed.</p></article>
-                    <article class="soft-card"><span class="ri-num">03</span><p><strong>Human-in-the-loop machine learning</strong> means directing human review to the outputs most likely to be wrong, so limited attention goes to the cases where a person is most needed.</p></article>
-                </div>
-                <div class="lang-content ri-story hidden" data-lang="zh">
-                    <article class="soft-card"><span class="ri-num">01</span><p><strong>大语言模型智能体评估</strong>要解决的问题，是把模型本身的贡献与周围系统的贡献区分开来。当语言模型处于真实的决策系统之中时，测得的差异需要审慎归因，而不能默认都算作模型的作用。</p></article>
-                    <article class="soft-card"><span class="ri-num">02</span><p><strong>可靠的人工智能系统</strong>以工具优先的工作流、证据引用和需经确认的操作为基础。这类系统应当能够交代一项主张的依据，并且在得到确认之前，不对外执行写入。</p></article>
-                    <article class="soft-card"><span class="ri-num">03</span><p><strong>人机协作的机器学习</strong>是将人工审查引导至最可能出错的输出，使有限的注意力落在最需要人工介入的情形上。</p></article>
-                </div>
-                </div>
-                <div class="ri-set" data-ri="d" hidden>
-                <div class="lang-content ri-flow" data-lang="en">
-                    <svg class="ri-flow-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 18 C 25 62, 50 62, 50 88"/><path d="M75 18 C 75 62, 50 62, 50 88"/></svg>
-                    <article class="tile soft-card"><p><strong>LLM agent evaluation</strong> is the problem of separating what a model contributes from what the surrounding system contributes. When a language model sits inside a real decision system, a measured difference has to be attributed with care, rather than assigned to the model by default.</p></article>
-                    <article class="tile soft-card"><p><strong>Reliable AI systems</strong> are built around tool-first workflows, evidence citation, and confirmation-gated actions. A system in this line of work should be able to show where a claim came from, and it should not take an external write until that action has been confirmed.</p></article>
-                    <article class="tile soft-card"><p><strong>Human-in-the-loop machine learning</strong> means directing human review to the outputs most likely to be wrong, so limited attention goes to the cases where a person is most needed.</p></article>
-                </div>
-                <div class="lang-content ri-flow hidden" data-lang="zh">
-                    <svg class="ri-flow-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 18 C 25 62, 50 62, 50 88"/><path d="M75 18 C 75 62, 50 62, 50 88"/></svg>
-                    <article class="tile soft-card"><p><strong>大语言模型智能体评估</strong>要解决的问题，是把模型本身的贡献与周围系统的贡献区分开来。当语言模型处于真实的决策系统之中时，测得的差异需要审慎归因，而不能默认都算作模型的作用。</p></article>
-                    <article class="tile soft-card"><p><strong>可靠的人工智能系统</strong>以工具优先的工作流、证据引用和需经确认的操作为基础。这类系统应当能够交代一项主张的依据，并且在得到确认之前，不对外执行写入。</p></article>
-                    <article class="tile soft-card"><p><strong>人机协作的机器学习</strong>是将人工审查引导至最可能出错的输出，使有限的注意力落在最需要人工介入的情形上。</p></article>
-                </div>
                 </div>
             </section>
 
@@ -1034,11 +882,10 @@
         setLanguage(currentLang);
         langBtns.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
 
-        const riChoice = new URLSearchParams(location.search).get('ri');
-        const riSets = document.querySelectorAll('.ri-set');
-        if (riSets.length) {
-            const riShown = ['a', 'b', 'c', 'd'].includes(riChoice) ? riChoice : 'default';
-            riSets.forEach(set => { set.hidden = set.dataset.ri !== riShown; });
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('.ri-acc').forEach(list => {
+                list.querySelectorAll('details').forEach((item, index) => { if (index > 0) item.open = false; });
+            });
         }
 
         const revealObserver = new IntersectionObserver((entries) => {

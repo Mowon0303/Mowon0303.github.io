@@ -241,14 +241,19 @@
         
         .section {
             margin: var(--space-2xl) 0;
-            opacity: 0;
-            transform: translateY(30px);
             scroll-margin-top: 5.25rem;
         }
         
         @media (prefers-reduced-motion: no-preference) {
-            .section.animate-in {
-                animation: fadeInUp 0.6s ease forwards;
+            .section {
+                opacity: 0;
+                transform: translateY(22px);
+                transition: opacity 0.55s ease, transform 0.55s ease;
+            }
+            
+            .section.is-visible {
+                opacity: 1;
+                transform: none;
             }
         }
         
@@ -256,17 +261,11 @@
             .section {
                 opacity: 1;
                 transform: none;
+                transition: none;
             }
             
             .bg-shape {
                 transform: none !important;
-            }
-        }
-        
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
             }
         }
         
@@ -705,7 +704,7 @@
 
     <main>
         <div class="container">
-            <section class="hero section">
+            <section class="hero section is-visible">
                 <div class="hero-portrait-wrapper">
                     <img class="hero-portrait" src="images/portrait.jpg" width="1254" height="1254" alt="Zuge Li">
                 </div>
@@ -981,22 +980,11 @@
             });
         });
         
-        // Scroll reveal animation
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
-                    setTimeout(() => {
-                        entry.target.classList.add('animate-in');
-                    }, index * 100);
-                    observer.unobserve(entry.target);
-                }
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                entry.target.classList.toggle('is-visible', entry.isIntersecting);
             });
-        }, observerOptions);
+        }, { threshold: 0.12 });
         
         const navToggle = document.querySelector('.nav-toggle');
         const siteNav = document.querySelector('#site-nav');
@@ -1011,8 +999,18 @@
             link.addEventListener('click', () => {
                 siteNav.classList.remove('is-open');
                 navToggle.setAttribute('aria-expanded', 'false');
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) target.classList.add('is-visible');
             });
         });
+        
+        const showHashTarget = () => {
+            if (!location.hash) return;
+            const hashed = document.querySelector(location.hash);
+            if (hashed && hashed.classList.contains('section')) hashed.classList.add('is-visible');
+        };
+        showHashTarget();
+        window.addEventListener('hashchange', showHashTarget);
         
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') {
@@ -1072,14 +1070,9 @@
         
         if (!prefersReducedMotion) {
             document.querySelectorAll('.section').forEach(section => {
-                observer.observe(section);
+                revealObserver.observe(section);
             });
-        } else {
-            // Show all sections immediately if reduced motion is preferred
-            document.querySelectorAll('.section').forEach(section => {
-                section.style.opacity = '1';
-                section.style.transform = 'none';
-            });
+            requestAnimationFrame(showHashTarget);
         }
         
         // Add hover effect to cards

@@ -149,10 +149,10 @@
             background: var(--accent);
         }
         .panel {
-            max-width: 680px;
+            max-width: 720px;
             margin: 0 auto;
-            text-align: center;
-            padding: 2.35rem 2rem 2rem;
+            text-align: left;
+            padding: 2.35rem 2.1rem 2.1rem;
             border-radius: 28px;
             background: rgba(255, 252, 247, 0.88);
             border: 1px solid rgba(255, 255, 255, 0.78);
@@ -160,6 +160,13 @@
             backdrop-filter: blur(18px);
         }
         .panel-wide { max-width: 1040px; }
+        .soft-card {
+            border-radius: 24px;
+            background: rgba(255, 252, 247, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 14px 36px rgba(48, 38, 28, 0.07);
+            backdrop-filter: blur(18px);
+        }
         .hero.section { margin: 1.4rem 0 3.5rem; }
         .hero-name {
             font-size: clamp(4.2rem, 8.4vw, 7.25rem);
@@ -195,43 +202,146 @@
             font-size: 1.12rem;
             line-height: 1.55;
             max-width: 40rem;
-            margin-left: auto;
-            margin-right: auto;
-            text-align: center;
+            text-align: left;
+            border-left: 3px solid var(--accent);
+            padding-left: 1rem;
         }
         .hero-links {
             display: flex;
-            justify-content: center;
+            justify-content: flex-start;
             gap: 1.25rem;
             margin-top: 1.15rem;
+            padding-left: calc(1rem + 3px);
             font-size: 0.92rem;
         }
         .hero-links a { color: var(--muted); }
         .hero-links a:hover { color: var(--ink); }
         .prose p + p { margin-top: 1rem; }
-        .prose strong { font-weight: 600; }
-        .rule-list { list-style: none; border-top: 1px solid rgba(22, 22, 22, 0.12); }
-        .rule-list li {
+        #biography .prose > p:first-child {
+            font-size: 1.38rem;
+            line-height: 1.4;
+            letter-spacing: -0.025em;
+            font-weight: 500;
+        }
+        .interest-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+        .tile {
+            padding: 1.45rem 1.35rem 1.35rem;
+            text-align: left;
+        }
+        .tile strong {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        .tile p { font-size: 0.98rem; color: var(--ink); }
+        .timeline { list-style: none; }
+        .timeline li {
+            display: grid;
+            grid-template-columns: 6.8rem minmax(0, 1fr);
+            column-gap: 1.7rem;
+            position: relative;
+            padding-bottom: 1.7rem;
+        }
+        .timeline li:last-child { padding-bottom: 0; }
+        .timeline li::before {
+            content: "";
+            position: absolute;
+            left: calc(6.8rem + 0.85rem);
+            top: 0.55rem;
+            bottom: 0;
+            width: 2px;
+            transform: translateX(-50%);
+            background: rgba(31, 111, 99, 0.4);
+        }
+        .timeline li:last-child::before { display: none; }
+        .timeline li::after {
+            content: "";
+            position: absolute;
+            left: calc(6.8rem + 0.85rem);
+            top: 0.42rem;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            box-shadow: 0 0 0 4px rgba(255, 252, 247, 0.95);
+        }
+        .timeline-when {
+            color: var(--muted);
+            font-size: 0.92rem;
+            font-variant-numeric: tabular-nums;
+            padding-top: 0.05rem;
+        }
+        .paper-list {
+            display: grid;
+            gap: 1rem;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        .paper {
             display: block;
-            text-align: center;
-            padding: 1.15rem 0.25rem;
+            padding: 1.45rem 1.5rem 1.35rem;
+            text-align: left;
+            text-decoration: none;
+            color: inherit;
+            border-color: rgba(255, 255, 255, 0.78);
+        }
+        .paper-year {
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+        }
+        .paper-title {
+            font-size: 1.22rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            margin-top: 0.35rem;
+        }
+        .paper-title a { text-decoration: none; }
+        .paper-title a:hover { text-decoration: underline; text-underline-offset: 0.16em; }
+        .paper-meta { color: var(--muted); font-size: 0.95rem; margin-top: 0.45rem; }
+        .paper-note { margin-top: 0.7rem; font-size: 0.88rem; color: var(--accent); }
+        @media (prefers-reduced-motion: no-preference) {
+            .paper {
+                transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            }
+            .paper:hover,
+            .paper:focus-visible,
+            .paper:focus-within {
+                transform: translateY(-6px) scale(1.025);
+                box-shadow: 0 24px 50px rgba(48, 38, 28, 0.16);
+                border-color: var(--accent);
+                outline: 2px solid var(--accent);
+                outline-offset: 4px;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .paper:hover,
+            .paper:focus-visible,
+            .paper:focus-within {
+                border-color: var(--accent);
+            }
+        }
+        .rule-list { list-style: none; }
+        .rule-list li {
+            text-align: left;
+            padding: 1.05rem 0;
             border-bottom: 1px solid rgba(22, 22, 22, 0.12);
         }
+        .rule-list li:first-child { border-top: 1px solid rgba(22, 22, 22, 0.12); }
         .rule-title {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             font-weight: 500;
             letter-spacing: -0.02em;
             text-decoration: none;
         }
         a.rule-title:hover { text-decoration: underline; text-underline-offset: 0.18em; }
         .rule-note { color: var(--muted); font-size: 0.95rem; margin-top: 0.28rem; }
-        .rule-year {
-            display: block;
-            margin-top: 0.4rem;
-            color: var(--muted);
-            font-size: 0.92rem;
-            font-variant-numeric: tabular-nums;
-        }
         .lang-content.hidden { display: none; }
         .stage {
             background: var(--stage);
@@ -333,6 +443,17 @@
             .hero-portrait { width: 132px; height: 132px; justify-self: center; order: -1; }
             .hero-name { font-size: 3.35rem; }
             .panel { padding: 1.6rem 1.15rem 1.4rem; border-radius: 24px; }
+            .interest-grid { grid-template-columns: 1fr; }
+            .timeline li {
+                grid-template-columns: 1fr;
+                row-gap: 0.2rem;
+                padding-left: 1.35rem;
+            }
+            .timeline li::before,
+            .timeline li::after {
+                left: 0;
+                margin-left: 0;
+            }
             .stage { display: none; }
             .project-plain { display: block; }
         }
@@ -340,6 +461,7 @@
             .stage { display: none; }
             .project-plain { display: block; }
             #bg-canvas { display: none; }
+            .paper { transition: none; }
         }
     </style>
 </head>
@@ -403,18 +525,28 @@
             </section>
 
             <section class="section" id="research">
-                <div class="panel">
                 <h2 class="block-title" data-en="Research Interests" data-zh="研究兴趣">Research Interests</h2>
-                <div class="lang-content prose" data-lang="en">
-                    <p><strong>LLM agent evaluation</strong> is the problem of separating what a model contributes from what the surrounding system contributes. When a language model sits inside a real decision system, a measured difference has to be attributed with care, rather than assigned to the model by default.</p>
-                    <p><strong>Reliable AI systems</strong> are built around tool-first workflows, evidence citation, and confirmation-gated actions. A system in this line of work should be able to show where a claim came from, and it should not take an external write until that action has been confirmed.</p>
-                    <p><strong>Human-in-the-loop machine learning</strong> means directing human review to the outputs most likely to be wrong, so limited attention goes to the cases where a person is most needed.</p>
+                <div class="lang-content interest-grid" data-lang="en">
+                    <article class="tile soft-card">
+                        <p><strong>LLM agent evaluation</strong> is the problem of separating what a model contributes from what the surrounding system contributes. When a language model sits inside a real decision system, a measured difference has to be attributed with care, rather than assigned to the model by default.</p>
+                    </article>
+                    <article class="tile soft-card">
+                        <p><strong>Reliable AI systems</strong> are built around tool-first workflows, evidence citation, and confirmation-gated actions. A system in this line of work should be able to show where a claim came from, and it should not take an external write until that action has been confirmed.</p>
+                    </article>
+                    <article class="tile soft-card">
+                        <p><strong>Human-in-the-loop machine learning</strong> means directing human review to the outputs most likely to be wrong, so limited attention goes to the cases where a person is most needed.</p>
+                    </article>
                 </div>
-                <div class="lang-content prose hidden" data-lang="zh">
-                    <p><strong>大语言模型智能体评估</strong>要解决的问题，是把模型本身的贡献与周围系统的贡献区分开来。当语言模型处于真实的决策系统之中时，测得的差异需要审慎归因，而不能默认都算作模型的作用。</p>
-                    <p><strong>可靠的人工智能系统</strong>以工具优先的工作流、证据引用和需经确认的操作为基础。这类系统应当能够交代一项主张的依据，并且在得到确认之前，不对外执行写入。</p>
-                    <p><strong>人机协作的机器学习</strong>是将人工审查引导至最可能出错的输出，使有限的注意力落在最需要人工介入的情形上。</p>
-                </div>
+                <div class="lang-content interest-grid hidden" data-lang="zh">
+                    <article class="tile soft-card">
+                        <p><strong>大语言模型智能体评估</strong>要解决的问题，是把模型本身的贡献与周围系统的贡献区分开来。当语言模型处于真实的决策系统之中时，测得的差异需要审慎归因，而不能默认都算作模型的作用。</p>
+                    </article>
+                    <article class="tile soft-card">
+                        <p><strong>可靠的人工智能系统</strong>以工具优先的工作流、证据引用和需经确认的操作为基础。这类系统应当能够交代一项主张的依据，并且在得到确认之前，不对外执行写入。</p>
+                    </article>
+                    <article class="tile soft-card">
+                        <p><strong>人机协作的机器学习</strong>是将人工审查引导至最可能出错的输出，使有限的注意力落在最需要人工介入的情形上。</p>
+                    </article>
                 </div>
             </section>
 
@@ -422,34 +554,34 @@
                 <div class="panel">
                 <h2 class="block-title" data-en="Updates" data-zh="动态">Updates</h2>
                 <div class="lang-content" data-lang="en">
-                    <ul class="rule-list">
+                    <ul class="timeline">
                         <li>
+                            <span class="timeline-when">Aug 2026</span>
                             <span>Submitted <em>Decode, Don't Decide</em> to the TRB 2027 Annual Meeting.</span>
-                            <span class="rule-year">Aug 2026</span>
                         </li>
                         <li>
+                            <span class="timeline-when">May 2026</span>
                             <span>Received my M.S. in Computer Science from USC.</span>
-                            <span class="rule-year">May 2026</span>
                         </li>
                         <li>
+                            <span class="timeline-when">Fall 2025</span>
                             <span>Joined the SIAS Lab at USC as a Research Assistant.</span>
-                            <span class="rule-year">Fall 2025</span>
                         </li>
                     </ul>
                 </div>
                 <div class="lang-content hidden" data-lang="zh">
-                    <ul class="rule-list">
+                    <ul class="timeline">
                         <li>
+                            <span class="timeline-when">2026年8月</span>
                             <span>向TRB 2027年会提交论文 <em>Decode, Don't Decide</em>。</span>
-                            <span class="rule-year">2026年8月</span>
                         </li>
                         <li>
+                            <span class="timeline-when">2026年5月</span>
                             <span>获得南加州大学计算机科学硕士学位。</span>
-                            <span class="rule-year">2026年5月</span>
                         </li>
                         <li>
+                            <span class="timeline-when">2025年秋季</span>
                             <span>加入南加州大学SIAS实验室担任研究助理。</span>
-                            <span class="rule-year">2025年秋季</span>
                         </li>
                     </ul>
                 </div>
@@ -457,24 +589,22 @@
             </section>
 
             <section class="section" id="publications">
-                <div class="panel">
                 <h2 class="block-title" data-en="Publications" data-zh="发表论文">Publications</h2>
-                <ul class="rule-list">
-                    <li>
-                        <div>
-                            <h3 class="rule-title">Decode, Don't Decide: A Component-Matched Audit of Language-Model Value in Robotaxi Operations</h3>
-                            <p class="rule-note">Zuge Li, Kexin Wang, Yizhe Guan, and Ruolin Li. Transportation Research Board (TRB) 2027 Annual Meeting. Under review.</p>
-                        </div>
-                        <span class="rule-year">2027</span>
-                    </li>
-                    <li>
-                        <div>
-                            <h3 class="rule-title"><a class="rule-title" href="https://doi.org/10.1088/1742-6596/2580/1/012059" target="_blank">Music Classification with Convolutional and Artificial Neural Network</a></h3>
-                            <p class="rule-note">Zuge Li, Haitao Peng, Siwei Tan, and Fangyu Zhu. Journal of Physics: Conference Series, 2580, 012059, 2023. Equal contribution.</p>
-                        </div>
-                        <span class="rule-year">2023</span>
-                    </li>
-                </ul>
+                <div class="paper-list">
+                    <article class="paper soft-card" tabindex="0">
+                        <p class="paper-year">2027</p>
+                        <h3 class="paper-title">Decode, Don't Decide: A Component-Matched Audit of Language-Model Value in Robotaxi Operations</h3>
+                        <p class="paper-meta">Zuge Li, Kexin Wang, Yizhe Guan, and Ruolin Li.</p>
+                        <p class="paper-meta">Transportation Research Board (TRB) 2027 Annual Meeting.</p>
+                        <p class="paper-note">Under review.</p>
+                    </article>
+                    <article class="paper soft-card" tabindex="0">
+                        <p class="paper-year">2023</p>
+                        <h3 class="paper-title"><a href="https://doi.org/10.1088/1742-6596/2580/1/012059" target="_blank">Music Classification with Convolutional and Artificial Neural Network</a></h3>
+                        <p class="paper-meta">Zuge Li, Haitao Peng, Siwei Tan, and Fangyu Zhu.</p>
+                        <p class="paper-meta">Journal of Physics: Conference Series, 2580, 012059, 2023.</p>
+                        <p class="paper-note">Equal contribution.</p>
+                    </article>
                 </div>
             </section>
 

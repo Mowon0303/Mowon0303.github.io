@@ -638,16 +638,119 @@
             color: #161616;
             border-color: transparent;
         }
+        .stage-card:focus,
+        .stage-card:focus-visible { outline: none; }
+        .stage-card:focus-visible .stage-face {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(244, 241, 234, 0.95), 0 22px 50px rgba(0, 0, 0, 0.38);
+        }
+        .stage-card.is-pointer-focus:focus-visible .stage-face {
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.38);
+        }
         .stage-index { font-size: 0.75rem; letter-spacing: 0.14em; opacity: 0.7; }
         .stage-area { display: block; margin-top: auto; font-size: 0.78rem; letter-spacing: 0.02em; opacity: 0.75; }
-        .stage-name { display: block; margin-top: 0.35rem; font-size: 1.15rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.25; }
-        .stage-card:focus-visible .stage-face { outline: 2px solid #f4f1ea; outline-offset: 4px; }
-        .stage-card.is-selected:focus-visible .stage-face { outline-color: var(--accent); }
-        .stage-detail article { display: none; max-width: 40rem; margin: 0.25rem auto 0; text-align: center; }
+        .stage-name {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-top: 0.35rem;
+            font-size: 1.15rem;
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            line-height: 1.25;
+        }
+        .stage-details {
+            display: none;
+            pointer-events: none;
+            margin-top: 0.75rem;
+            border: 0;
+            border-radius: 999px;
+            padding: 0.32rem 0.75rem;
+            background: #161616;
+            color: #f6f3ec;
+            font: inherit;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+        }
+        .stage-card.is-selected .stage-details { display: inline-flex; }
+        button.stage-details:focus,
+        button.stage-details:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(22, 22, 22, 0.45);
+        }
+        .stage > .stage-detail { display: none; }
+        .stage-detail article { display: none; max-width: 40rem; margin: 0; text-align: left; }
         .stage-detail article.is-current { display: block; }
-        .stage-detail h3 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.03em; }
-        .stage-detail p { color: rgba(244, 241, 234, 0.78); margin-top: 0.55rem; font-size: 0.98rem; }
-        .stage-detail a { display: inline-block; margin-top: 0.75rem; color: #f4f1ea; font-size: 0.88rem; }
+        .stage-kicker { color: var(--accent); font-size: 0.82rem; letter-spacing: 0.04em; margin: 0; }
+        .stage-detail h3 { font-size: 1.7rem; font-weight: 500; letter-spacing: -0.03em; color: var(--ink); margin-top: 0.35rem; }
+        .stage-detail p { color: var(--muted); margin-top: 0.85rem; font-size: 1.02rem; line-height: 1.6; }
+        .stage-detail a { display: inline-block; margin-top: 1.1rem; color: var(--accent); font-size: 0.95rem; }
+        html.is-project-open { overflow: hidden; }
+        html.is-project-open .header { z-index: 50; }
+        html.is-project-open .stage-world { pointer-events: none; }
+        .project-open {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5rem 1.25rem 2rem;
+            perspective: 1200px;
+        }
+        .project-open[hidden] { display: none; }
+        .project-open-backdrop {
+            position: absolute;
+            inset: 0;
+            border: 0;
+            padding: 0;
+            margin: 0;
+            background: rgba(246, 243, 236, 0.55);
+            -webkit-backdrop-filter: blur(22px) saturate(1.35);
+            backdrop-filter: blur(22px) saturate(1.35);
+            cursor: pointer;
+        }
+        .project-open-close {
+            position: absolute;
+            top: 0.9rem;
+            right: 0.9rem;
+            z-index: 44;
+            border: 0;
+            border-radius: 999px;
+            padding: 0.42rem 0.85rem;
+            background: rgba(255, 252, 247, 0.92);
+            color: var(--ink);
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(48, 38, 28, 0.1);
+        }
+        .project-open-sheet {
+            position: relative;
+            z-index: 43;
+            width: min(640px, 100%);
+            max-height: calc(100vh - 6.5rem);
+            overflow: auto;
+            background: rgba(255, 252, 247, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 24px;
+            padding: 3.4rem 1.9rem 1.9rem;
+            box-shadow: 0 30px 70px rgba(40, 32, 20, 0.16);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .project-open-sheet {
+                transition: left 0.5s cubic-bezier(0.22, 1, 0.36, 1), top 0.5s cubic-bezier(0.22, 1, 0.36, 1), width 0.5s cubic-bezier(0.22, 1, 0.36, 1), height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .project-open-copy { transition: opacity 0.35s ease; }
+        }
+        .project-open-copy { opacity: 0; }
+        .project-open.is-settled .project-open-copy { opacity: 1; }
+        .project-plain li { cursor: pointer; }
+        .project-plain li:focus-visible {
+            outline: none;
+            border-radius: 12px;
+            box-shadow: 0 0 0 2px rgba(22, 22, 22, 0.35);
+        }
         .project-plain { display: none; }
         .footer {
             border-top: 1px solid var(--line);
@@ -687,18 +790,26 @@
                 left: 0;
                 margin-left: 0;
             }
-            .stage { display: none; }
-            .project-plain { display: block; }
+            .stage { display: block; }
+            .project-plain { display: none; }
+            .stage-scene { height: 320px; }
+            .stage-card { width: 156px; height: 146px; margin: -73px 0 0 -78px; }
+            .stage-face { padding: 0.65rem 0.7rem 0.6rem; }
+            .stage-name { font-size: 0.92rem; -webkit-line-clamp: 2; }
+            .stage-area { font-size: 0.68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .stage-details { margin-top: 0.4rem; padding: 0.28rem 0.62rem; font-size: 0.74rem; }
             .float-tile,
             .float-tile:nth-child(n) { width: 86px; height: 86px; }
             .float-tile:nth-child(n+4) { display: none; }
             .float-frame { border-radius: 14px; padding: 8px; }
+            .project-open-sheet { padding: 3.1rem 1.15rem 1.45rem; }
+            .stage-detail h3 { font-size: 1.35rem; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .stage { display: none; }
-            .project-plain { display: block; }
             .paper { transition: none; }
             .film-grain { animation: none; }
+            .project-open-sheet,
+            .project-open-copy { transition: none; }
         }
     </style>
 </head>
@@ -880,54 +991,84 @@
                 <div class="panel panel-wide">
                 <h2 class="block-title" data-en="Selected Projects" data-zh="精选项目">Selected Projects</h2>
                 <div class="stage">
-                    <p class="stage-hint"><span data-en="Hover to tilt. Drag the empty stage to turn it. Select a project." data-zh="悬停可倾斜，拖动空白处可转动，点击以选择项目。">Hover to tilt. Drag the empty stage to turn it. Select a project.</span></p>
+                    <p class="stage-hint"><span data-en="Hover to tilt. Drag the empty stage to turn it. Click a card to bring it to the center. Use Details on the center card to open it." data-zh="悬停可倾斜，拖动空白处可转动。点击卡片将其移到中央。使用中央卡片上的详情打开。">Hover to tilt. Drag the empty stage to turn it. Click a card to bring it to the center. Use Details on the center card to open it.</span></p>
                     <div class="stage-scene">
                         <div class="stage-world" id="stage-world" role="group" aria-label="Selected projects">
-                            <button class="stage-card is-selected" type="button" data-index="0" aria-pressed="true">
+                            <div class="stage-card is-selected" data-index="0" tabindex="0" role="group" aria-pressed="true">
                                 <span class="stage-face">
                                     <span class="stage-index">01</span>
                                     <span>
                                         <span class="stage-area"><span data-en="Research, USC SIAS Lab" data-zh="研究项目，南加州大学SIAS实验室">Research, USC SIAS Lab</span></span>
                                         <span class="stage-name"><span data-en="Auditing LLM value in robotaxi operations" data-zh="机器人出租车运营中大语言模型价值审计">Auditing LLM value in robotaxi operations</span></span>
+                                        <button class="stage-details" type="button"><span data-en="Details" data-zh="详情">Details</span></button>
                                     </span>
                                 </span>
-                            </button>
-                            <button class="stage-card" type="button" data-index="1" aria-pressed="false">
+                            </div>
+                            <div class="stage-card" data-index="1" tabindex="0" role="group" aria-pressed="false">
                                 <span class="stage-face">
                                     <span class="stage-index">02</span>
                                     <span>
                                         <span class="stage-area"><span data-en="Reliable agents" data-zh="可靠智能体">Reliable agents</span></span>
                                         <span class="stage-name">LifeAgent</span>
+                                        <button class="stage-details" type="button"><span data-en="Details" data-zh="详情">Details</span></button>
                                     </span>
                                 </span>
-                            </button>
-                            <button class="stage-card" type="button" data-index="2" aria-pressed="false">
+                            </div>
+                            <div class="stage-card" data-index="2" tabindex="0" role="group" aria-pressed="false">
                                 <span class="stage-face">
                                     <span class="stage-index">03</span>
                                     <span>
                                         <span class="stage-area"><span data-en="Human-in-the-loop computer vision" data-zh="人机协作计算机视觉">Human-in-the-loop computer vision</span></span>
                                         <span class="stage-name">MaskReview</span>
+                                        <button class="stage-details" type="button"><span data-en="Details" data-zh="详情">Details</span></button>
                                     </span>
                                 </span>
-                            </button>
+                            </div>
                         </div>
                     </div>
                     <div class="stage-detail" aria-live="polite">
                         <article data-detail="0" class="is-current">
+                            <p class="stage-kicker"><span data-en="Research, USC SIAS Lab" data-zh="研究项目，南加州大学SIAS实验室">Research, USC SIAS Lab</span></p>
                             <h3><span data-en="Auditing LLM value in robotaxi operations" data-zh="机器人出租车运营中大语言模型价值审计">Auditing LLM value in robotaxi operations</span></h3>
-                            <p class="lang-content" data-lang="en">A market simulator built on New York City trip records, used to separate what language models contribute to fleet and pricing decisions from what the surrounding system contributes.</p>
-                            <p class="lang-content hidden" data-lang="zh">基于纽约市行程记录构建的市场模拟器，用于区分语言模型在车队和定价决策中的贡献与周围系统的贡献。</p>
+                            <div class="lang-content" data-lang="en">
+                                <p>A market simulator built on New York City trip records, used to separate what language models contribute to fleet and pricing decisions from what the surrounding system contributes.</p>
+                                <p>The simulator compares structured controllers, hybrid language-model interfaces, and full language-model agents under fleet and pricing constraints. On that simulator I designed component-matched attribution experiments that isolate where language models help or hurt operational decisions, and I implemented local language-model controller workflows, audit scripts, and a regression test suite.</p>
+                                <p>Related paper: Decode, Don't Decide: A Component-Matched Audit of Language-Model Value in Robotaxi Operations (Transportation Research Board (TRB) 2027 Annual Meeting, under review).</p>
+                            </div>
+                            <div class="lang-content hidden" data-lang="zh">
+                                <p>基于纽约市行程记录构建的市场模拟器，用于区分语言模型在车队和定价决策中的贡献与周围系统的贡献。</p>
+                                <p>模拟器在车队与定价约束下比较结构化控制器、混合式语言模型接口以及完整的语言模型智能体。围绕这一模拟器，我设计了组件匹配的归因实验，用以分辨语言模型在运营决策中于何处有助、于何处有损，并实现了本地语言模型控制器工作流、审计脚本，以及回归测试套件。</p>
+                                <p>相关论文：Decode, Don't Decide: A Component-Matched Audit of Language-Model Value in Robotaxi Operations（Transportation Research Board (TRB) 2027 Annual Meeting，审稿中）。</p>
+                            </div>
                         </article>
                         <article data-detail="1">
+                            <p class="stage-kicker"><span data-en="Reliable agents" data-zh="可靠智能体">Reliable agents</span></p>
                             <h3>LifeAgent</h3>
-                            <p class="lang-content" data-lang="en">An email-first personal operations agent that extracts deadlines, amounts, and required actions, answers with citations and explicit uncertainty, and requires confirmation before any external write.</p>
-                            <p class="lang-content hidden" data-lang="zh">一个以电子邮件为核心的个人运营智能体，能够提取截止日期、金额和所需操作，使用引用回答并明确表达不确定性，在进行任何外部写入操作前需要确认。</p>
+                            <div class="lang-content" data-lang="en">
+                                <p>An email-first personal operations agent that extracts deadlines, amounts, and required actions, answers with citations and explicit uncertainty, and requires confirmation before any external write.</p>
+                                <p>It reads local or Gmail-derived evidence and turns verified deadlines into a local calendar surface. Every external write requires confirmation. The reliability rule is: if the system cannot verify the current state, it must say so instead of silently assuming nothing changed.</p>
+                                <p>It uses local RAG for trusted document explanations and keeps a deterministic reliability core for health checks, evidence bundles, and redacted share packages. It also ships with synthetic fixtures and regression evaluations, so the repository can be reviewed without a real inbox or credentials.</p>
+                            </div>
+                            <div class="lang-content hidden" data-lang="zh">
+                                <p>一个以电子邮件为核心的个人运营智能体，能够提取截止日期、金额和所需操作，在回答中给出引用并明确表述不确定性，且在任何外部写入前都需要确认。</p>
+                                <p>它读取本地或来自 Gmail 的证据，把已核实的截止日期做成本地日历草稿。任何外部写入都必须经过确认。可靠性原则是：如果系统无法核实当前状态，就必须明确说明，而不能默默假定一切未变。</p>
+                                <p>它用本地 RAG 为可信文档提供解释，并保留确定性的可靠性核心，用于健康检查、证据包和经脱敏处理的分享包。仓库还带有合成样本和回归评测，可以在不连接真实收件箱或凭证的情况下审阅。</p>
+                            </div>
                             <a href="https://github.com/Mowon0303/LifeAgent" target="_blank" data-en="Code" data-zh="代码">Code</a>
                         </article>
                         <article data-detail="2">
+                            <p class="stage-kicker"><span data-en="Human-in-the-loop computer vision" data-zh="人机协作计算机视觉">Human-in-the-loop computer vision</span></p>
                             <h3>MaskReview</h3>
-                            <p class="lang-content" data-lang="en">A review workbench for SAM2 video segmentation that sends people only to the frames most likely to be wrong and measures the human effort each correction costs.</p>
-                            <p class="lang-content hidden" data-lang="zh">一个用于SAM2视频分割的审查工作台，仅将最可能出错的帧发送给审查者，并衡量每次修正所需的人力成本。</p>
+                            <div class="lang-content" data-lang="en">
+                                <p>A review workbench for SAM2 video segmentation that sends reviewers only to the frames most likely to be wrong and measures the human effort each correction costs.</p>
+                                <p>After SAM2 has propagated a first-frame mask across a video, MaskReview ranks suspicious frames into a review queue, using signals such as an empty mask, a sudden area or center change, edge contact, a drop in frame-to-frame IoU, low SAM2 confidence, or over-segmentation.</p>
+                                <p>A reviewer makes a minimal correction on a flagged frame (one point, or a tighter box), and the system can re-propagate from that frame. It then reports the estimated human cost and the change in mask quality.</p>
+                            </div>
+                            <div class="lang-content hidden" data-lang="zh">
+                                <p>一个用于 SAM2 视频分割的审查工作台，仅将最可能出错的帧发送给审查者，并衡量每次修正所需的人力成本。</p>
+                                <p>在 SAM2 把第一帧的 mask 传播到整段视频之后，MaskReview 会把可疑帧排入复核队列，信号包括空 mask、面积或中心突变、贴边、帧间 IoU 下跌、SAM2 置信度偏低，以及过度分割。</p>
+                                <p>审查者对被挑出的帧做最小修正（一个点，或一个更紧的框），系统可以从该帧重新传播，并报告估算的人工成本和 mask 质量变化。</p>
+                            </div>
                             <a href="https://github.com/Mowon0303/MaskReview" target="_blank" data-en="Code" data-zh="代码">Code</a>
                         </article>
                     </div>
@@ -996,6 +1137,13 @@
             </div>
         </footer>
     </main>
+    <div class="project-open" id="project-open" hidden role="dialog" aria-modal="true" aria-labelledby="project-open-title">
+        <button type="button" class="project-open-backdrop" aria-label="Close"></button>
+        <div class="project-open-sheet" id="project-open-sheet">
+            <button type="button" class="project-open-close"><span data-en="Close" data-zh="关闭">Close</span></button>
+            <div class="project-open-copy" id="project-open-copy"></div>
+        </div>
+    </div>
     <script>
         const langBtns = document.querySelectorAll('.lang-btn');
         const langContents = document.querySelectorAll('.lang-content');
@@ -1275,18 +1423,35 @@
             requestTiles();
         }
 
-        const slots = [
+        const desktopSlots = [
             { x: 0, y: 0, z: 90, ry: -8, rx: 4, s: 1.16, zIndex: 3 },
             { x: 250, y: 34, z: -70, ry: -32, rx: 8, s: 0.76, zIndex: 1 },
             { x: -250, y: -24, z: -30, ry: 28, rx: 6, s: 0.76, zIndex: 2 }
         ];
+        const mobileSlots = [
+            { x: 0, y: 0, z: 24, ry: -4, rx: 2, s: 1, zIndex: 3 },
+            { x: 92, y: 18, z: -10, ry: -16, rx: 3, s: 0.72, zIndex: 1 },
+            { x: -92, y: -6, z: -4, ry: 14, rx: 3, s: 0.72, zIndex: 2 }
+        ];
+        const layoutSlots = () => window.innerWidth <= 860 ? mobileSlots : desktopSlots;
         const stageCards = Array.from(document.querySelectorAll('.stage-card'));
         const stageDetails = Array.from(document.querySelectorAll('.stage-detail article'));
+        const stageEl = document.querySelector('.stage');
+        const stageDetail = document.querySelector('.stage-detail');
         const stageWorld = document.querySelector('#stage-world');
+        const projectOpenEl = document.querySelector('#project-open');
+        const projectSheet = document.querySelector('#project-open-sheet');
+        const projectCopy = document.querySelector('#project-open-copy');
+        const projectBackdrop = document.querySelector('.project-open-backdrop');
+        const projectCloseBtn = document.querySelector('.project-open-close');
         let selectedProject = 0;
+        let projectOpen = false;
+        let flight = 0;
+        let hiddenCard = null;
 
         const placeProjects = (index) => {
             selectedProject = index;
+            const slots = layoutSlots();
             stageCards.forEach((card, i) => {
                 const slot = slots[(i - index + slots.length) % slots.length];
                 const selected = i === index;
@@ -1300,18 +1465,141 @@
             stageDetails.forEach((detail, i) => detail.classList.toggle('is-current', i === index));
         };
         placeProjects(0);
-        stageCards.forEach((card, i) => {
-            card.addEventListener('keydown', (event) => {
-                if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-                event.preventDefault();
-                const next = event.key === 'ArrowRight'
-                    ? (i + 1) % stageCards.length
-                    : (i + stageCards.length - 1) % stageCards.length;
-                placeProjects(next);
-                stageCards[next].focus();
+        window.addEventListener('resize', () => {
+            if (!projectOpen) placeProjects(selectedProject);
+        });
+
+        const sourceBox = () => {
+            const face = stageCards[selectedProject].querySelector('.stage-face');
+            return { box: face.getBoundingClientRect(), card: stageCards[selectedProject] };
+        };
+        const parkSheet = () => {
+            projectSheet.style.transition = 'none';
+            projectSheet.style.position = 'relative';
+            projectSheet.style.left = 'auto';
+            projectSheet.style.top = 'auto';
+            projectSheet.style.width = '';
+            projectSheet.style.height = 'auto';
+            projectSheet.style.maxHeight = '';
+            projectSheet.style.overflow = '';
+        };
+        const pinSheet = (box, animate) => {
+            projectSheet.style.transition = animate ? '' : 'none';
+            projectSheet.style.position = 'fixed';
+            projectSheet.style.left = box.left + 'px';
+            projectSheet.style.top = box.top + 'px';
+            projectSheet.style.width = box.width + 'px';
+            projectSheet.style.height = box.height + 'px';
+            projectSheet.style.maxHeight = 'none';
+            projectSheet.style.overflow = 'hidden';
+        };
+        const settleOpen = (focusClose) => {
+            parkSheet();
+            projectOpenEl.classList.add('is-settled');
+            if (focusClose) projectCloseBtn.focus({ preventScroll: true });
+        };
+        const openProject = (focusClose) => {
+            if (projectOpen || !projectOpenEl) return;
+            projectOpen = true;
+            flight += 1;
+            const token = flight;
+            const index = selectedProject;
+            stageDetails.forEach((detail, i) => detail.classList.toggle('is-current', i === index));
+            const title = stageDetails[index].querySelector('h3');
+            if (title) title.id = 'project-open-title';
+            const src = sourceBox();
+            hiddenCard = src.card;
+            if (hiddenCard) hiddenCard.style.visibility = 'hidden';
+            projectCopy.appendChild(stageDetail);
+            projectOpenEl.hidden = false;
+            document.documentElement.classList.add('is-project-open');
+            projectBackdrop.setAttribute('aria-label', document.documentElement.lang === 'zh-CN' ? '关闭' : 'Close');
+            if (prefersReducedMotion) {
+                settleOpen(focusClose);
+                return;
+            }
+            parkSheet();
+            const to = projectSheet.getBoundingClientRect();
+            pinSheet(src.box, false);
+            projectSheet.getBoundingClientRect();
+            pinSheet(to, true);
+            const done = (event) => {
+                if (event.propertyName !== 'left' || token !== flight) return;
+                projectSheet.removeEventListener('transitionend', done);
+                if (!projectOpen || token !== flight) return;
+                settleOpen(focusClose);
+            };
+            projectSheet.addEventListener('transitionend', done);
+            window.setTimeout(() => {
+                if (token !== flight || projectOpenEl.classList.contains('is-settled')) return;
+                projectSheet.removeEventListener('transitionend', done);
+                settleOpen(focusClose);
+            }, 800);
+        };
+        const closeProject = () => {
+            if (!projectOpen) return;
+            flight += 1;
+            const token = flight;
+            projectOpenEl.classList.remove('is-settled');
+            const finish = () => {
+                if (token !== flight) return;
+                projectOpen = false;
+                projectOpenEl.hidden = true;
+                document.documentElement.classList.remove('is-project-open');
+                parkSheet();
+                if (stageDetail.parentElement !== stageEl) stageEl.appendChild(stageDetail);
+                if (hiddenCard) {
+                    hiddenCard.style.visibility = '';
+                    hiddenCard = null;
+                }
+            };
+            if (prefersReducedMotion) {
+                finish();
+                return;
+            }
+            window.setTimeout(() => {
+                if (token !== flight || !projectOpen) return;
+                const from = projectSheet.getBoundingClientRect();
+                const src = sourceBox();
+                pinSheet(from, false);
+                projectSheet.getBoundingClientRect();
+                pinSheet(src.box, true);
+                const done = (event) => {
+                    if (event.propertyName !== 'left' || token !== flight) return;
+                    projectSheet.removeEventListener('transitionend', done);
+                    finish();
+                };
+                projectSheet.addEventListener('transitionend', done);
+                window.setTimeout(() => {
+                    if (token !== flight || !projectOpen) return;
+                    projectSheet.removeEventListener('transitionend', done);
+                    finish();
+                }, 800);
+            }, 240);
+        };
+        projectBackdrop.addEventListener('click', closeProject);
+        projectCloseBtn.addEventListener('click', closeProject);
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && projectOpen) closeProject();
+            if (projectOpen) return;
+            if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+            if (!event.target.closest || !event.target.closest('.stage')) return;
+            event.preventDefault();
+            const next = event.key === 'ArrowRight'
+                ? (selectedProject + 1) % stageCards.length
+                : (selectedProject + stageCards.length - 1) % stageCards.length;
+            placeProjects(next);
+            stageCards.forEach(card => card.classList.remove('is-pointer-focus'));
+            stageCards[next].focus({ preventScroll: true });
+        });
+        stageCards.forEach((card) => {
+            const detailsBtn = card.querySelector('.stage-details');
+            detailsBtn.addEventListener('click', () => {
+                if (stageCards.indexOf(card) !== selectedProject || projectOpen) return;
+                openProject(true);
             });
         });
-        if (stageWorld && !prefersReducedMotion) {
+        if (stageWorld) {
             const cardAt = (x, y) => {
                 let found = -1;
                 let bestZ = -1;
@@ -1325,7 +1613,14 @@
                 });
                 return found;
             };
+            const detailsAt = (x, y) => {
+                const btn = stageCards[selectedProject].querySelector('.stage-details');
+                if (!btn) return false;
+                const rect = btn.getBoundingClientRect();
+                return rect.width > 2 && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+            };
             const tiltCard = (index, x, y) => {
+                if (prefersReducedMotion) return;
                 stageCards.forEach((card, i) => {
                     const face = card.querySelector('.stage-face');
                     if (i !== index) {
@@ -1343,15 +1638,18 @@
             let drag = null;
             let press = null;
             stageWorld.addEventListener('pointerdown', (event) => {
+                if (projectOpen) return;
                 const index = cardAt(event.clientX, event.clientY);
                 if (index >= 0) {
                     press = { index, x: event.clientX, y: event.clientY };
                     return;
                 }
+                if (prefersReducedMotion) return;
                 drag = { x: event.clientX, y: event.clientY };
                 stageWorld.setPointerCapture(event.pointerId);
             });
             stageWorld.addEventListener('pointermove', (event) => {
+                if (projectOpen) return;
                 if (drag) {
                     const ry = Math.max(-20, Math.min(20, (event.clientX - drag.x) * 0.08));
                     const rx = Math.max(-8, Math.min(8, (event.clientY - drag.y) * -0.04));
@@ -1360,15 +1658,22 @@
                     return;
                 }
                 const index = cardAt(event.clientX, event.clientY);
-                stageWorld.style.cursor = index >= 0 ? 'pointer' : 'grab';
+                if (index < 0) stageWorld.style.cursor = 'grab';
+                else if (index === selectedProject) stageWorld.style.cursor = detailsAt(event.clientX, event.clientY) ? 'pointer' : 'default';
+                else stageWorld.style.cursor = 'pointer';
                 tiltCard(index, event.clientX, event.clientY);
             });
             stageWorld.addEventListener('pointerup', (event) => {
                 if (press) {
                     const moved = Math.hypot(event.clientX - press.x, event.clientY - press.y);
-                    if (moved < 8 && cardAt(event.clientX, event.clientY) === press.index) {
-                        placeProjects(press.index);
-                        stageCards[press.index].focus({ preventScroll: true });
+                    const index = cardAt(event.clientX, event.clientY);
+                    if (moved < 8 && index === press.index) {
+                        if (index !== selectedProject) {
+                            placeProjects(index);
+                            stageCards.forEach(card => card.classList.remove('is-pointer-focus'));
+                            stageCards[index].classList.add('is-pointer-focus');
+                            stageCards[index].focus({ preventScroll: true });
+                        } else if (detailsAt(event.clientX, event.clientY)) openProject(false);
                     }
                 }
                 drag = null;

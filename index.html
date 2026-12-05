@@ -1032,7 +1032,7 @@
                             <h3><span data-en="Auditing LLM value in robotaxi operations" data-zh="机器人出租车运营中大语言模型价值审计">Auditing LLM value in robotaxi operations</span></h3>
                             <div class="lang-content" data-lang="en">
                                 <p>A market simulator built on New York City trip records, used to separate what language models contribute to fleet and pricing decisions from what the surrounding system contributes.</p>
-                                <p>The simulator compares structured controllers, hybrid language-model interfaces, and full language-model agents under fleet and pricing constraints. On that simulator I designed component-matched attribution experiments that isolate where language models help or hurt operational decisions, and implemented local language-model controller workflows, audit scripts, and a regression test suite.</p>
+                                <p>The simulator compares structured controllers, hybrid language-model interfaces, and full language-model agents under fleet and pricing constraints. On that simulator I designed component-matched attribution experiments that isolate where language models help or hurt operational decisions, and I implemented local language-model controller workflows, audit scripts, and a regression test suite.</p>
                                 <p>Related paper: Decode, Don't Decide: A Component-Matched Audit of Language-Model Value in Robotaxi Operations (Transportation Research Board (TRB) 2027 Annual Meeting, under review).</p>
                             </div>
                             <div class="lang-content hidden" data-lang="zh">
@@ -1046,13 +1046,13 @@
                             <h3>LifeAgent</h3>
                             <div class="lang-content" data-lang="en">
                                 <p>An email-first personal operations agent that extracts deadlines, amounts, and required actions, answers with citations and explicit uncertainty, and requires confirmation before any external write.</p>
-                                <p>It reads local or Gmail-derived evidence and turns verified deadlines into a local calendar surface where every external write requires confirmation. The reliability rule is: if the system cannot verify the current state, it must say so instead of silently assuming nothing changed.</p>
-                                <p>It uses local RAG for trusted document explanations, keeps a deterministic reliability core for health checks, evidence bundles, and redacted share packages, and ships with synthetic fixtures and regression evaluations so the repository can be reviewed without a real inbox or credentials.</p>
+                                <p>It reads local or Gmail-derived evidence and turns verified deadlines into a local calendar surface. Every external write requires confirmation. The reliability rule is: if the system cannot verify the current state, it must say so instead of silently assuming nothing changed.</p>
+                                <p>It uses local RAG for trusted document explanations and keeps a deterministic reliability core for health checks, evidence bundles, and redacted share packages. It also ships with synthetic fixtures and regression evaluations, so the repository can be reviewed without a real inbox or credentials.</p>
                             </div>
                             <div class="lang-content hidden" data-lang="zh">
-                                <p>一个以电子邮件为核心的个人运营智能体，能够提取截止日期、金额和所需操作，使用引用回答并明确表达不确定性，在进行任何外部写入操作前需要确认。</p>
-                                <p>它读取本地或来自 Gmail 的证据，把已核实的截止日期做成本地日历草稿，任何对外写入都必须经过确认。可靠性原则是：如果系统无法核实当前状态，就必须明确说明，而不能默默假定一切未变。</p>
-                                <p>它用本地检索为可信文档提供解释，并保留确定性的可靠性核心，用于健康检查、证据包和经过红色处理的分享包，同时带有合成样本和回归评测，可以在不连接真实收件箱或凭证的情况下审阅。</p>
+                                <p>一个以电子邮件为核心的个人运营智能体，能够提取截止日期、金额和所需操作，在回答中给出引用并明确表述不确定性，且在任何外部写入前都需要确认。</p>
+                                <p>它读取本地或来自 Gmail 的证据，把已核实的截止日期做成本地日历草稿。任何外部写入都必须经过确认。可靠性原则是：如果系统无法核实当前状态，就必须明确说明，而不能默默假定一切未变。</p>
+                                <p>它用本地 RAG 为可信文档提供解释，并保留确定性的可靠性核心，用于健康检查、证据包和经脱敏处理的分享包。仓库还带有合成样本和回归评测，可以在不连接真实收件箱或凭证的情况下审阅。</p>
                             </div>
                             <a href="https://github.com/Mowon0303/LifeAgent" target="_blank" data-en="Code" data-zh="代码">Code</a>
                         </article>
@@ -1060,14 +1060,14 @@
                             <p class="stage-kicker"><span data-en="Human-in-the-loop computer vision" data-zh="人机协作计算机视觉">Human-in-the-loop computer vision</span></p>
                             <h3>MaskReview</h3>
                             <div class="lang-content" data-lang="en">
-                                <p>A review workbench for SAM2 video segmentation that sends people only to the frames most likely to be wrong and measures the human effort each correction costs.</p>
+                                <p>A review workbench for SAM2 video segmentation that sends reviewers only to the frames most likely to be wrong and measures the human effort each correction costs.</p>
                                 <p>After SAM2 has propagated a first-frame mask across a video, MaskReview ranks suspicious frames into a review queue, using signals such as an empty mask, a sudden area or center change, edge contact, a drop in frame-to-frame IoU, low SAM2 confidence, or over-segmentation.</p>
-                                <p>A person makes a minimal correction on a flagged frame — one point, or a tighter box — and the system can re-propagate from that frame, then report the estimated human cost and the change in mask quality.</p>
+                                <p>A reviewer makes a minimal correction on a flagged frame (one point, or a tighter box), and the system can re-propagate from that frame. It then reports the estimated human cost and the change in mask quality.</p>
                             </div>
                             <div class="lang-content hidden" data-lang="zh">
-                                <p>一个用于SAM2视频分割的审查工作台，仅将最可能出错的帧发送给审查者，并衡量每次修正所需的人力成本。</p>
-                                <p>在 SAM2 把第一帧的 mask 传播到整段视频之后，MaskReview 会把可疑帧排入复核队列，信号包括空 mask、面积或中心突变、贴边、帧间 IoU 下跌、SAM2 低置信，以及过度分割。</p>
-                                <p>审查者对被挑出的帧做最小修正——一个点，或一个更紧的框——系统可以从该帧重新传播，并报告估算的人工成本和 mask 质量变化。</p>
+                                <p>一个用于 SAM2 视频分割的审查工作台，仅将最可能出错的帧发送给审查者，并衡量每次修正所需的人力成本。</p>
+                                <p>在 SAM2 把第一帧的 mask 传播到整段视频之后，MaskReview 会把可疑帧排入复核队列，信号包括空 mask、面积或中心突变、贴边、帧间 IoU 下跌、SAM2 置信度偏低，以及过度分割。</p>
+                                <p>审查者对被挑出的帧做最小修正（一个点，或一个更紧的框），系统可以从该帧重新传播，并报告估算的人工成本和 mask 质量变化。</p>
                             </div>
                             <a href="https://github.com/Mowon0303/MaskReview" target="_blank" data-en="Code" data-zh="代码">Code</a>
                         </article>

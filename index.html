@@ -811,6 +811,127 @@
             .project-open-sheet,
             .project-open-copy { transition: none; }
         }
+        #updates .panel {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 2.35rem 2.4rem 2.2rem;
+        }
+        #updates .timeline li {
+            grid-template-columns: 8.5rem minmax(0, 1fr);
+            column-gap: 2.4rem;
+        }
+        #updates .timeline li::before,
+        #updates .timeline li::after {
+            left: calc(8.5rem + 1.2rem);
+        }
+        #publications .paper-list {
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+        #publications .block-title {
+            max-width: 1040px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #projects .panel.panel-wide {
+            max-width: none;
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border-radius: 0;
+        }
+        #projects .block-title { text-align: left; }
+        #projects .block-title::after { margin-left: 0; margin-right: auto; }
+        .br-band.section { margin: 4.5rem 0; }
+        .br-band .block-title { text-align: left; margin-bottom: 1.1rem; }
+        .br-band .block-title::after { margin-left: 0; margin-right: auto; }
+        .br-band .lang-content.hidden { display: none !important; }
+        #research { scroll-margin-top: 4.75rem; }
+        .br-a2 .ri-acc details {
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            backdrop-filter: none;
+            border-radius: 0;
+            padding: 0;
+        }
+        .br-a2:not(.is-yield) .br-grid {
+            display: block;
+            max-width: 1080px;
+        }
+        .br-a2:not(.is-yield) .br-grid::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+        .br-a2:not(.is-yield) .br-research {
+            float: right;
+            width: 24.5rem;
+            margin: 0 0 1.4rem 2.75rem;
+        }
+        .br-a2:not(.is-yield) .br-research .ri-acc {
+            max-width: none;
+            margin: 0;
+            gap: 0.55rem;
+        }
+        .br-a2:not(.is-yield) .ri-acc summary {
+            font-size: 1.08rem;
+            padding: 0.15rem 0;
+            gap: 0.55rem 0.8rem;
+        }
+        .br-a2:not(.is-yield) .br-bio,
+        .br-a2:not(.is-yield) .br-bio .lang-content:not(.hidden),
+        .br-a2:not(.is-yield) .br-bio-full { display: contents; }
+        .br-bio-full > p:first-child {
+            font-size: 1.22rem;
+            line-height: 1.4;
+            letter-spacing: -0.02em;
+            font-weight: 500;
+        }
+        .br-a2.is-yield .br-grid {
+            display: grid;
+            grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+            gap: 1.5rem 2rem;
+            align-items: start;
+            max-width: 1080px;
+        }
+        .br-a2.is-yield .br-research {
+            float: none;
+            width: auto;
+            margin: 0;
+            grid-column: 2;
+            grid-row: 1;
+        }
+        .br-a2.is-yield .br-bio { grid-column: 1; grid-row: 1; }
+        .br-a2.is-yield .br-bio .block-title { font-size: 1.15rem; margin-bottom: 0.7rem; }
+        .br-a2.is-yield .br-bio-full > p:not(:first-child) { display: none; }
+        .br-a2.is-yield .ri-acc { max-width: none; margin: 0; }
+        .br-a2.is-yield .ri-acc summary {
+            flex-direction: row;
+            align-items: baseline;
+            font-size: 1.2rem;
+            padding: 0.35rem 0;
+        }
+        .br-a2.is-yield .ri-acc details[open] .ri-acc-body { font-size: 1.05rem; }
+        .br-a2.is-yield .ri-acc details:not([open]) { opacity: 0.55; }
+        @media (max-width: 860px) {
+            .br-a2:not(.is-yield) .br-research {
+                float: none;
+                width: auto;
+                margin: 0 0 1.5rem;
+            }
+            .br-a2.is-yield .br-grid { grid-template-columns: 1fr; }
+            .br-a2.is-yield .br-research,
+            .br-a2.is-yield .br-bio { grid-column: auto; grid-row: auto; }
+            #updates .panel { padding: 1.6rem 1.15rem 1.4rem; }
+            #updates .timeline li { grid-template-columns: 1fr; }
+            #updates .timeline li::before,
+            #updates .timeline li::after { left: 0; }
+        }
     </style>
 </head>
 <body>
@@ -881,51 +1002,56 @@
                 </div>
             </section>
 
-            <section class="section" id="biography">
-                <div class="panel">
-                <h2 class="block-title" data-en="Biography" data-zh="简介">Biography</h2>
-                <div class="lang-content prose" data-lang="en">
-                    <p>I study how language models behave inside real decision systems: where they add value, where they fall short, and how to measure the difference.</p>
-                    <p>Since Fall 2025 I have been a Research Assistant in the SIAS Lab at USC. I built a market simulator on New York City trip records that compares structured controllers, hybrid language-model interfaces, and full language-model agents under fleet and pricing constraints. On that simulator I designed component-matched attribution experiments that isolate where language models help or hurt operational decisions, and I implemented local language-model controller workflows, audit scripts, and a regression test suite.</p>
-                    <p>With a team of ten, I also developed the Social Interaction Proxy project: a virtual environment for human-to-human interaction studies, along with data collection, transformation, and analysis tools for researchers.</p>
-                </div>
-                <div class="lang-content prose hidden" data-lang="zh">
-                    <p>我研究语言模型在真实决策系统中的表现：它们在哪些方面增加价值，在哪些方面不足，以及如何衡量这种差异。</p>
-                    <p>自2025年秋季起，我在南加州大学 SIAS 实验室担任研究助理。我基于纽约市出行记录搭建市场模拟器，在车队与定价约束下比较结构化控制器、混合式语言模型接口以及完整的语言模型智能体。围绕这一模拟器，我设计了组件匹配的归因实验，用以分辨语言模型在运营决策中于何处有助、于何处有损，并实现了本地语言模型控制器工作流、审计脚本，以及回归测试套件。</p>
-                    <p>我还与十人团队一起开发了 Social Interaction Proxy 项目：一个用于人与人互动研究的虚拟环境，以及供研究者使用的数据采集、转换与分析工具。</p>
-                </div>
-                </div>
-            </section>
-
-            <section class="section" id="research">
-                <h2 class="block-title" data-en="Research Interests" data-zh="研究兴趣">Research Interests</h2>
-                <div class="lang-content ri-acc" data-lang="en">
-                    <details open>
-                        <summary><span class="ri-num">01</span> LLM agent evaluation</summary>
-                        <div class="ri-acc-body"><div><p><strong>LLM agent evaluation</strong> is the problem of separating what a model contributes from what the surrounding system contributes. When a language model sits inside a real decision system, a measured difference has to be attributed with care, rather than assigned to the model by default.</p></div></div>
-                    </details>
-                    <details open>
-                        <summary><span class="ri-num">02</span> Reliable AI systems</summary>
-                        <div class="ri-acc-body"><div><p><strong>Reliable AI systems</strong> are built around tool-first workflows, evidence citation, and confirmation-gated actions. A system in this line of work should be able to show where a claim came from, and it should not take an external write until that action has been confirmed.</p></div></div>
-                    </details>
-                    <details open>
-                        <summary><span class="ri-num">03</span> Human-in-the-loop machine learning</summary>
-                        <div class="ri-acc-body"><div><p><strong>Human-in-the-loop machine learning</strong> means directing human review to the outputs most likely to be wrong, so limited attention goes to the cases where a person is most needed.</p></div></div>
-                    </details>
-                </div>
-                <div class="lang-content ri-acc hidden" data-lang="zh">
-                    <details open>
-                        <summary><span class="ri-num">01</span> 大语言模型智能体评估</summary>
-                        <div class="ri-acc-body"><div><p><strong>大语言模型智能体评估</strong>要解决的问题，是把模型本身的贡献与周围系统的贡献区分开来。当语言模型处于真实的决策系统之中时，测得的差异需要审慎归因，而不能默认都算作模型的作用。</p></div></div>
-                    </details>
-                    <details open>
-                        <summary><span class="ri-num">02</span> 可靠的人工智能系统</summary>
-                        <div class="ri-acc-body"><div><p><strong>可靠的人工智能系统</strong>以工具优先的工作流、证据引用和需经确认的操作为基础。这类系统应当能够交代一项主张的依据，并且在得到确认之前，不对外执行写入。</p></div></div>
-                    </details>
-                    <details open>
-                        <summary><span class="ri-num">03</span> 人机协作的机器学习</summary>
-                        <div class="ri-acc-body"><div><p><strong>人机协作的机器学习</strong>是将人工审查引导至最可能出错的输出，使有限的注意力落在最需要人工介入的情形上。</p></div></div>
-                    </details>
+            <section class="section br-band br-a2" id="biography">
+                <div class="br-grid">
+                    <div class="br-research" id="research">
+                        <h2 class="block-title" data-en="Research Interests" data-zh="研究兴趣">Research Interests</h2>
+                        <div class="lang-content ri-acc" data-lang="en">
+                            <details>
+                                <summary><span class="ri-num">01</span> LLM agent evaluation</summary>
+                                <div class="ri-acc-body"><div><p><strong>LLM agent evaluation</strong> is the problem of separating what a model contributes from what the surrounding system contributes. When a language model sits inside a real decision system, a measured difference has to be attributed with care, rather than assigned to the model by default.</p></div></div>
+                            </details>
+                            <details>
+                                <summary><span class="ri-num">02</span> Reliable AI systems</summary>
+                                <div class="ri-acc-body"><div><p><strong>Reliable AI systems</strong> are built around tool-first workflows, evidence citation, and confirmation-gated actions. A system in this line of work should be able to show where a claim came from, and it should not take an external write until that action has been confirmed.</p></div></div>
+                            </details>
+                            <details>
+                                <summary><span class="ri-num">03</span> Human-in-the-loop machine learning</summary>
+                                <div class="ri-acc-body"><div><p><strong>Human-in-the-loop machine learning</strong> means directing human review to the outputs most likely to be wrong, so limited attention goes to the cases where a person is most needed.</p></div></div>
+                            </details>
+                        </div>
+                        <div class="lang-content ri-acc hidden" data-lang="zh">
+                            <details>
+                                <summary><span class="ri-num">01</span> 大语言模型智能体评估</summary>
+                                <div class="ri-acc-body"><div><p><strong>大语言模型智能体评估</strong>要解决的问题，是把模型本身的贡献与周围系统的贡献区分开来。当语言模型处于真实的决策系统之中时，测得的差异需要审慎归因，而不能默认都算作模型的作用。</p></div></div>
+                            </details>
+                            <details>
+                                <summary><span class="ri-num">02</span> 可靠的人工智能系统</summary>
+                                <div class="ri-acc-body"><div><p><strong>可靠的人工智能系统</strong>以工具优先的工作流、证据引用和需经确认的操作为基础。这类系统应当能够交代一项主张的依据，并且在得到确认之前，不对外执行写入。</p></div></div>
+                            </details>
+                            <details>
+                                <summary><span class="ri-num">03</span> 人机协作的机器学习</summary>
+                                <div class="ri-acc-body"><div><p><strong>人机协作的机器学习</strong>是将人工审查引导至最可能出错的输出，使有限的注意力落在最需要人工介入的情形上。</p></div></div>
+                            </details>
+                        </div>
+                    </div>
+                    <div class="br-bio">
+                        <h2 class="block-title" data-en="Biography" data-zh="简介">Biography</h2>
+                        <div class="lang-content prose" data-lang="en">
+                            <div class="br-bio-full">
+                                <p>I study how language models behave inside real decision systems: where they add value, where they fall short, and how to measure the difference.</p>
+                                <p>Since Fall 2025 I have been a Research Assistant in the SIAS Lab at USC. I built a market simulator on New York City trip records that compares structured controllers, hybrid language-model interfaces, and full language-model agents under fleet and pricing constraints. On that simulator I designed component-matched attribution experiments that isolate where language models help or hurt operational decisions, and I implemented local language-model controller workflows, audit scripts, and a regression test suite.</p>
+                                <p>With a team of ten, I also developed the Social Interaction Proxy project: a virtual environment for human-to-human interaction studies, along with data collection, transformation, and analysis tools for researchers.</p>
+                            </div>
+                        </div>
+                        <div class="lang-content prose hidden" data-lang="zh">
+                            <div class="br-bio-full">
+                                <p>我研究语言模型在真实决策系统中的表现：它们在哪些方面增加价值，在哪些方面不足，以及如何衡量这种差异。</p>
+                                <p>自2025年秋季起，我在南加州大学 SIAS 实验室担任研究助理。我基于纽约市出行记录搭建市场模拟器，在车队与定价约束下比较结构化控制器、混合式语言模型接口以及完整的语言模型智能体。围绕这一模拟器，我设计了组件匹配的归因实验，用以分辨语言模型在运营决策中于何处有助、于何处有损，并实现了本地语言模型控制器工作流、审计脚本，以及回归测试套件。</p>
+                                <p>我还与十人团队一起开发了 Social Interaction Proxy 项目：一个用于人与人互动研究的虚拟环境，以及供研究者使用的数据采集、转换与分析工具。</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -1159,70 +1285,42 @@
                 el.textContent = lang === 'zh' ? el.dataset.zh : el.dataset.en;
             });
             document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            const band = document.querySelector('.br-a2');
+            if (band) {
+                let openIndex = -1;
+                band.querySelectorAll('.ri-acc.hidden').forEach(list => {
+                    list.querySelectorAll('details').forEach((item, index) => {
+                        if (item.open) openIndex = index;
+                    });
+                });
+                const visible = band.querySelector('.ri-acc:not(.hidden)');
+                if (visible) {
+                    visible.querySelectorAll('details').forEach((item, index) => {
+                        item.open = index === openIndex;
+                    });
+                }
+                band.querySelectorAll('.ri-acc.hidden details').forEach(item => { item.open = false; });
+                band.classList.toggle('is-yield', !!(visible && visible.querySelector('details[open]')));
+            }
         }
         setLanguage(currentLang);
         langBtns.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
 
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.querySelectorAll('.ri-acc').forEach(list => {
-                const items = Array.from(list.querySelectorAll('details'));
-                items.forEach((item, index) => {
-                    if (index > 0) {
-                        item.classList.add('is-collapsed');
-                        item.open = false;
+        const researchBand = document.querySelector('.br-a2');
+        if (researchBand) {
+            let researchSyncing = false;
+            researchBand.querySelectorAll('.ri-acc details').forEach(item => {
+                item.addEventListener('toggle', () => {
+                    if (researchSyncing) return;
+                    if (item.open) {
+                        researchSyncing = true;
+                        item.parentElement.querySelectorAll('details').forEach(other => {
+                            if (other !== item) other.open = false;
+                        });
+                        researchSyncing = false;
                     }
-                });
-                list.classList.add('is-ready');
-                let intent = 0;
-                const finishClose = (event) => {
-                    if (event.propertyName !== 'grid-template-rows') return;
-                    const item = event.currentTarget;
-                    item.removeEventListener('transitionend', finishClose);
-                    if (item.classList.contains('is-collapsed')) item.open = false;
-                };
-                const show = (item) => {
-                    if (item.open && !item.classList.contains('is-collapsed')) return;
-                    items.forEach(other => {
-                        if (other === item) {
-                            other.open = true;
-                            requestAnimationFrame(() => other.classList.remove('is-collapsed'));
-                            return;
-                        }
-                        if (other.classList.contains('is-collapsed')) return;
-                        other.classList.add('is-collapsed');
-                        other.addEventListener('transitionend', finishClose);
-                    });
-                };
-                const hide = (item) => {
-                    if (item.classList.contains('is-collapsed')) return;
-                    item.classList.add('is-collapsed');
-                    item.addEventListener('transitionend', finishClose);
-                };
-                items.forEach(item => {
-                    let pressedClosed = false;
-                    item.addEventListener('pointerenter', (event) => {
-                        if (event.pointerType !== 'mouse') return;
-                        window.clearTimeout(intent);
-                        intent = window.setTimeout(() => show(item), 110);
-                    });
-                    const summary = item.querySelector('summary');
-                    summary.addEventListener('pointerdown', () => {
-                        pressedClosed = !item.open || item.classList.contains('is-collapsed');
-                    });
-                    summary.addEventListener('click', (event) => {
-                        event.preventDefault();
-                        window.clearTimeout(intent);
-                        if (event.detail === 0) {
-                            if (item.open && !item.classList.contains('is-collapsed')) hide(item);
-                            else show(item);
-                            return;
-                        }
-                        if (pressedClosed) show(item);
-                        else hide(item);
-                    });
-                    summary.addEventListener('focus', () => {
-                        if (summary.matches(':focus-visible')) show(item);
-                    });
+                    const visible = researchBand.querySelector('.ri-acc:not(.hidden)');
+                    researchBand.classList.toggle('is-yield', !!(visible && visible.querySelector('details[open]')));
                 });
             });
         }
@@ -1249,7 +1347,8 @@
         const showHashTarget = () => {
             if (!location.hash) return;
             const hashed = document.querySelector(location.hash);
-            if (hashed && hashed.classList.contains('section')) hashed.classList.add('is-visible');
+            const hashedSection = hashed && (hashed.classList.contains('section') ? hashed : hashed.closest('.section'));
+            if (hashedSection) hashedSection.classList.add('is-visible');
         };
         showHashTarget();
         window.addEventListener('hashchange', showHashTarget);

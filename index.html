@@ -638,16 +638,105 @@
             color: #161616;
             border-color: transparent;
         }
+        button.stage-card:focus,
+        button.stage-card:focus-visible { outline: none; }
+        .stage-card:focus-visible .stage-face {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(244, 241, 234, 0.95), 0 22px 50px rgba(0, 0, 0, 0.38);
+        }
         .stage-index { font-size: 0.75rem; letter-spacing: 0.14em; opacity: 0.7; }
         .stage-area { display: block; margin-top: auto; font-size: 0.78rem; letter-spacing: 0.02em; opacity: 0.75; }
         .stage-name { display: block; margin-top: 0.35rem; font-size: 1.15rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.25; }
-        .stage-card:focus-visible .stage-face { outline: 2px solid #f4f1ea; outline-offset: 4px; }
-        .stage-card.is-selected:focus-visible .stage-face { outline-color: var(--accent); }
-        .stage-detail article { display: none; max-width: 40rem; margin: 0.25rem auto 0; text-align: center; }
+        .stage > .stage-detail { display: none; }
+        .stage-detail article { display: none; max-width: 40rem; margin: 0; text-align: left; }
         .stage-detail article.is-current { display: block; }
-        .stage-detail h3 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.03em; }
-        .stage-detail p { color: rgba(244, 241, 234, 0.78); margin-top: 0.55rem; font-size: 0.98rem; }
-        .stage-detail a { display: inline-block; margin-top: 0.75rem; color: #f4f1ea; font-size: 0.88rem; }
+        .stage-detail h3 { font-size: 1.35rem; font-weight: 500; letter-spacing: -0.03em; color: var(--ink); }
+        .stage-detail p { color: var(--muted); margin-top: 0.55rem; font-size: 0.98rem; }
+        .stage-detail a { display: inline-block; margin-top: 0.85rem; color: var(--accent); font-size: 0.92rem; }
+        html.is-project-open { overflow: hidden; }
+        html.is-project-open .header { z-index: 50; }
+        html.is-project-open .stage-world { pointer-events: none; }
+        .project-open {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5rem 1.25rem 2rem;
+            perspective: 1200px;
+        }
+        .project-open[hidden] { display: none; }
+        .project-open-backdrop {
+            position: absolute;
+            inset: 0;
+            border: 0;
+            padding: 0;
+            margin: 0;
+            background: rgba(246, 243, 236, 0.55);
+            -webkit-backdrop-filter: blur(22px) saturate(1.35);
+            backdrop-filter: blur(22px) saturate(1.35);
+            cursor: pointer;
+        }
+        .project-open-close {
+            position: absolute;
+            top: -2.7rem;
+            right: 0;
+            z-index: 44;
+            border: 0;
+            border-radius: 999px;
+            padding: 0.48rem 0.95rem;
+            background: rgba(255, 252, 247, 0.92);
+            color: var(--ink);
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(48, 38, 28, 0.12);
+        }
+        .project-open-sheet {
+            position: relative;
+            z-index: 43;
+            width: min(480px, 100%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .project-flyer {
+            position: relative;
+            z-index: 43;
+            width: 100%;
+            height: 200px;
+            margin: 0;
+            pointer-events: auto;
+        }
+        .project-flyer.is-featured {
+            background: linear-gradient(165deg, #f7f4ee, #e6e0d4);
+            color: #161616;
+            border-color: transparent;
+            box-shadow: 0 30px 70px rgba(40, 32, 20, 0.22);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .project-flyer {
+                transition: left 0.52s cubic-bezier(0.22, 1, 0.36, 1), top 0.52s cubic-bezier(0.22, 1, 0.36, 1), width 0.52s cubic-bezier(0.22, 1, 0.36, 1), height 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), background 0.52s ease, color 0.52s ease, box-shadow 0.52s ease;
+            }
+            .project-open-copy {
+                transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+        }
+        .project-open-copy {
+            opacity: 0;
+            transform: translateY(12px);
+            background: rgba(255, 252, 247, 0.84);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            border-radius: 22px;
+            padding: 1.25rem 1.35rem 1.4rem;
+            box-shadow: 0 18px 44px rgba(48, 38, 28, 0.1);
+        }
+        .project-open.is-settled .project-open-copy { opacity: 1; transform: none; }
+        .project-plain li { cursor: pointer; }
+        .project-plain li:focus-visible {
+            outline: none;
+            border-radius: 12px;
+            box-shadow: 0 0 0 2px rgba(22, 22, 22, 0.35);
+        }
         .project-plain { display: none; }
         .footer {
             border-top: 1px solid var(--line);
@@ -693,12 +782,15 @@
             .float-tile:nth-child(n) { width: 86px; height: 86px; }
             .float-tile:nth-child(n+4) { display: none; }
             .float-frame { border-radius: 14px; padding: 8px; }
+            .project-flyer { height: 168px; }
         }
         @media (prefers-reduced-motion: reduce) {
             .stage { display: none; }
             .project-plain { display: block; }
             .paper { transition: none; }
             .film-grain { animation: none; }
+            .project-flyer,
+            .project-open-copy { transition: none; }
         }
     </style>
 </head>
@@ -880,7 +972,7 @@
                 <div class="panel panel-wide">
                 <h2 class="block-title" data-en="Selected Projects" data-zh="精选项目">Selected Projects</h2>
                 <div class="stage">
-                    <p class="stage-hint"><span data-en="Hover to tilt. Drag the empty stage to turn it. Select a project." data-zh="悬停可倾斜，拖动空白处可转动，点击以选择项目。">Hover to tilt. Drag the empty stage to turn it. Select a project.</span></p>
+                    <p class="stage-hint"><span data-en="Hover to tilt. Drag the empty stage to turn it. Click a project to open it." data-zh="悬停可倾斜，拖动空白处可转动，点击项目以打开。">Hover to tilt. Drag the empty stage to turn it. Click a project to open it.</span></p>
                     <div class="stage-scene">
                         <div class="stage-world" id="stage-world" role="group" aria-label="Selected projects">
                             <button class="stage-card is-selected" type="button" data-index="0" aria-pressed="true">
@@ -996,6 +1088,14 @@
             </div>
         </footer>
     </main>
+    <div class="project-open" id="project-open" hidden role="dialog" aria-modal="true" aria-labelledby="project-open-title">
+        <button type="button" class="project-open-backdrop" aria-label="Close"></button>
+        <div class="project-open-sheet">
+            <button type="button" class="project-open-close"><span data-en="Close" data-zh="关闭">Close</span></button>
+            <div class="stage-face project-flyer" id="project-flyer" aria-hidden="true"></div>
+            <div class="project-open-copy" id="project-open-copy"></div>
+        </div>
+    </div>
     <script>
         const langBtns = document.querySelectorAll('.lang-btn');
         const langContents = document.querySelectorAll('.lang-content');
@@ -1282,8 +1382,19 @@
         ];
         const stageCards = Array.from(document.querySelectorAll('.stage-card'));
         const stageDetails = Array.from(document.querySelectorAll('.stage-detail article'));
+        const stageEl = document.querySelector('.stage');
+        const stageDetail = document.querySelector('.stage-detail');
         const stageWorld = document.querySelector('#stage-world');
+        const projectOpenEl = document.querySelector('#project-open');
+        const projectFlyer = document.querySelector('#project-flyer');
+        const projectCopy = document.querySelector('#project-open-copy');
+        const projectBackdrop = document.querySelector('.project-open-backdrop');
+        const projectCloseBtn = document.querySelector('.project-open-close');
         let selectedProject = 0;
+        let projectOpen = false;
+        let projectIndex = -1;
+        let flight = 0;
+        let hiddenCard = null;
 
         const placeProjects = (index) => {
             selectedProject = index;
@@ -1300,8 +1411,156 @@
             stageDetails.forEach((detail, i) => detail.classList.toggle('is-current', i === index));
         };
         placeProjects(0);
+
+        const sourceBox = (index) => {
+            if (getComputedStyle(stageEl).display !== 'none') {
+                const face = stageCards[index].querySelector('.stage-face');
+                const box = face.getBoundingClientRect();
+                if (box.width > 2 && box.height > 2) return { box, card: stageCards[index] };
+            }
+            const lists = document.querySelectorAll('.project-plain .rule-list');
+            for (const list of lists) {
+                if (list.getBoundingClientRect().width < 2) continue;
+                const item = list.querySelectorAll('li')[index];
+                if (item) return { box: item.getBoundingClientRect(), card: null };
+            }
+            return { box: stageCards[index].getBoundingClientRect(), card: null };
+        };
+        const featuredHeight = () => window.innerWidth <= 860 ? 168 : 200;
+        const parkFlyer = () => {
+            projectFlyer.style.transition = 'none';
+            projectFlyer.style.position = 'relative';
+            projectFlyer.style.left = 'auto';
+            projectFlyer.style.top = 'auto';
+            projectFlyer.style.width = '100%';
+            projectFlyer.style.height = featuredHeight() + 'px';
+            projectFlyer.style.transform = 'none';
+        };
+        const pinFlyer = (box, animate) => {
+            projectFlyer.style.transition = animate ? '' : 'none';
+            projectFlyer.style.position = 'fixed';
+            projectFlyer.style.left = box.left + 'px';
+            projectFlyer.style.top = box.top + 'px';
+            projectFlyer.style.width = box.width + 'px';
+            projectFlyer.style.height = box.height + 'px';
+        };
+        const settleOpen = (focusClose) => {
+            parkFlyer();
+            projectFlyer.classList.add('is-featured');
+            projectOpenEl.classList.add('is-settled');
+            if (focusClose) projectCloseBtn.focus({ preventScroll: true });
+        };
+        const openProject = (index, focusClose) => {
+            if (projectOpen || !projectOpenEl) return;
+            projectOpen = true;
+            projectIndex = index;
+            flight += 1;
+            const token = flight;
+            stageDetails.forEach((detail, i) => detail.classList.toggle('is-current', i === index));
+            const title = stageDetails[index].querySelector('h3');
+            if (title) title.id = 'project-open-title';
+            const src = sourceBox(index);
+            hiddenCard = src.card;
+            if (hiddenCard) hiddenCard.style.visibility = 'hidden';
+            projectFlyer.innerHTML = stageCards[index].querySelector('.stage-face').innerHTML;
+            projectFlyer.classList.remove('is-featured');
+            projectCopy.appendChild(stageDetail);
+            projectOpenEl.hidden = false;
+            document.documentElement.classList.add('is-project-open');
+            projectBackdrop.setAttribute('aria-label', document.documentElement.lang === 'zh-CN' ? '关闭' : 'Close');
+            if (prefersReducedMotion) {
+                projectFlyer.classList.add('is-featured');
+                settleOpen(focusClose);
+                return;
+            }
+            parkFlyer();
+            projectFlyer.classList.add('is-featured');
+            const to = projectFlyer.getBoundingClientRect();
+            pinFlyer(src.box, false);
+            projectFlyer.style.transform = 'rotateY(-16deg) scale(0.96)';
+            projectFlyer.getBoundingClientRect();
+            pinFlyer(to, true);
+            projectFlyer.style.transform = 'none';
+            const done = (event) => {
+                if (event.propertyName !== 'left' || token !== flight) return;
+                projectFlyer.removeEventListener('transitionend', done);
+                if (!projectOpen || token !== flight) return;
+                settleOpen(focusClose);
+            };
+            projectFlyer.addEventListener('transitionend', done);
+            window.setTimeout(() => {
+                if (token !== flight || projectOpenEl.classList.contains('is-settled')) return;
+                projectFlyer.removeEventListener('transitionend', done);
+                settleOpen(focusClose);
+            }, 800);
+        };
+        const closeProject = () => {
+            if (!projectOpen) return;
+            flight += 1;
+            const token = flight;
+            projectOpenEl.classList.remove('is-settled');
+            const finish = () => {
+                if (token !== flight) return;
+                projectOpen = false;
+                projectOpenEl.hidden = true;
+                document.documentElement.classList.remove('is-project-open');
+                projectFlyer.innerHTML = '';
+                projectFlyer.classList.remove('is-featured');
+                parkFlyer();
+                if (stageDetail.parentElement !== stageEl) stageEl.appendChild(stageDetail);
+                if (hiddenCard) {
+                    hiddenCard.style.visibility = '';
+                    hiddenCard = null;
+                }
+            };
+            if (prefersReducedMotion) {
+                finish();
+                return;
+            }
+            window.setTimeout(() => {
+                if (token !== flight || !projectOpen) return;
+                const from = projectFlyer.getBoundingClientRect();
+                const src = sourceBox(projectIndex);
+                pinFlyer(from, false);
+                projectFlyer.getBoundingClientRect();
+                pinFlyer(src.box, true);
+                projectFlyer.style.transform = 'rotateY(-12deg) scale(0.96)';
+                const done = (event) => {
+                    if (event.propertyName !== 'left' || token !== flight) return;
+                    projectFlyer.removeEventListener('transitionend', done);
+                    finish();
+                };
+                projectFlyer.addEventListener('transitionend', done);
+                window.setTimeout(() => {
+                    if (token !== flight || !projectOpen) return;
+                    projectFlyer.removeEventListener('transitionend', done);
+                    finish();
+                }, 800);
+            }, 240);
+        };
+        projectBackdrop.addEventListener('click', closeProject);
+        projectCloseBtn.addEventListener('click', closeProject);
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && projectOpen) closeProject();
+        });
+        document.querySelectorAll('.project-plain .rule-list').forEach(list => {
+            list.querySelectorAll('li').forEach((item, index) => {
+                item.tabIndex = 0;
+                item.addEventListener('click', (event) => {
+                    if (event.target.closest('a')) return;
+                    openProject(index);
+                });
+                item.addEventListener('keydown', (event) => {
+                    if (event.key !== 'Enter' && event.key !== ' ') return;
+                    event.preventDefault();
+                    openProject(index, true);
+                });
+            });
+        });
         stageCards.forEach((card, i) => {
+            card.addEventListener('click', () => openProject(i, true));
             card.addEventListener('keydown', (event) => {
+                if (projectOpen) return;
                 if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
                 event.preventDefault();
                 const next = event.key === 'ArrowRight'
@@ -1343,6 +1602,7 @@
             let drag = null;
             let press = null;
             stageWorld.addEventListener('pointerdown', (event) => {
+                if (projectOpen) return;
                 const index = cardAt(event.clientX, event.clientY);
                 if (index >= 0) {
                     press = { index, x: event.clientX, y: event.clientY };
@@ -1352,6 +1612,7 @@
                 stageWorld.setPointerCapture(event.pointerId);
             });
             stageWorld.addEventListener('pointermove', (event) => {
+                if (projectOpen) return;
                 if (drag) {
                     const ry = Math.max(-20, Math.min(20, (event.clientX - drag.x) * 0.08));
                     const rx = Math.max(-8, Math.min(8, (event.clientY - drag.y) * -0.04));
@@ -1366,10 +1627,7 @@
             stageWorld.addEventListener('pointerup', (event) => {
                 if (press) {
                     const moved = Math.hypot(event.clientX - press.x, event.clientY - press.y);
-                    if (moved < 8 && cardAt(event.clientX, event.clientY) === press.index) {
-                        placeProjects(press.index);
-                        stageCards[press.index].focus({ preventScroll: true });
-                    }
+                    if (moved < 8 && cardAt(event.clientX, event.clientY) === press.index) openProject(press.index);
                 }
                 drag = null;
                 press = null;

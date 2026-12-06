@@ -932,15 +932,45 @@
             #updates .timeline li::before,
             #updates .timeline li::after { left: 0; }
         }
-        #education .panel { max-width: 860px; }
-        #education .edu-school { display: block; font-weight: 500; letter-spacing: -0.02em; }
-        #education .edu-degree { display: block; color: var(--muted); margin-top: 0.18rem; }
-        #education .timeline li {
-            grid-template-columns: 8.5rem minmax(0, 1fr);
-            column-gap: 2rem;
+        .edu-honors.section { margin: 4.25rem 0; }
+        .edu-honors-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+            gap: 1rem;
+            align-items: start;
+            max-width: 1080px;
+            margin: 0 auto;
         }
+        .edu-honors .panel {
+            max-width: none;
+            width: 100%;
+            margin: 0;
+            padding: 1.15rem 1.2rem 1rem;
+            border-radius: 22px;
+        }
+        .edu-honors .block-title {
+            text-align: left;
+            font-size: 1.15rem;
+            margin-bottom: 0.8rem;
+        }
+        .edu-honors .block-title::after {
+            width: 1.6rem;
+            margin: 0.42rem 0 0;
+        }
+        #education,
+        #honors { scroll-margin-top: 4.75rem; }
+        #education .edu-school { display: block; font-weight: 500; letter-spacing: -0.02em; font-size: 0.98rem; }
+        #education .edu-degree { display: block; color: var(--muted); margin-top: 0.08rem; font-size: 0.88rem; }
+        #education .timeline-when { font-size: 0.82rem; }
+        #education .timeline li {
+            grid-template-columns: 5.5rem minmax(0, 1fr);
+            column-gap: 0.85rem;
+            padding-bottom: 0.8rem;
+        }
+        #education .timeline li:last-child { padding-bottom: 0; }
         #education .timeline li::before,
-        #education .timeline li::after { left: calc(8.5rem + 1rem); }
+        #education .timeline li::after { left: calc(5.5rem + 0.425rem); }
+        #education .timeline li::after { width: 9px; height: 9px; top: 0.32rem; }
         #skills .skill-board { max-width: 1040px; margin: 0 auto; }
         .skill-board {
             display: grid;
@@ -965,10 +995,9 @@
             box-shadow: 0 8px 18px rgba(48, 38, 28, 0.05);
             font-size: 0.92rem;
         }
-        #honors .panel { max-width: 720px; }
-        .honor-list { list-style: none; }
+        .honor-list { list-style: none; font-size: 0.95rem; }
         .honor-list li {
-            padding: 0.9rem 0;
+            padding: 0.48rem 0;
             border-bottom: 1px solid rgba(22, 22, 22, 0.12);
         }
         .honor-list li:first-child { border-top: 1px solid rgba(22, 22, 22, 0.12); }
@@ -990,9 +1019,7 @@
             line-height: 1.55;
         }
         @media (max-width: 860px) {
-            #education .timeline li { grid-template-columns: 1fr; }
-            #education .timeline li::before,
-            #education .timeline li::after { left: 0; }
+            .edu-honors-grid { grid-template-columns: 1fr; }
             .skill-board { grid-template-columns: 1fr; }
         }
     </style>
@@ -1033,11 +1060,11 @@
                 <a href="#biography" data-en="Biography" data-zh="简介">Biography</a>
                 <a href="#research" data-en="Research Interests" data-zh="研究兴趣">Research Interests</a>
                 <a href="#education" data-en="Education" data-zh="教育">Education</a>
+                <a href="#honors" data-en="Honors" data-zh="荣誉">Honors</a>
                 <a href="#updates" data-en="Updates" data-zh="动态">Updates</a>
                 <a href="#publications" data-en="Publications" data-zh="发表论文">Publications</a>
                 <a href="#projects" data-en="Selected Projects" data-zh="项目">Selected Projects</a>
                 <a href="#skills" data-en="Skills" data-zh="技能">Skills</a>
-                <a href="#honors" data-en="Honors" data-zh="荣誉">Honors</a>
             </nav>
             <div class="lang-toggle">
                 <button class="lang-btn" data-lang="zh" type="button">中文</button>
@@ -1122,25 +1149,34 @@
                 </div>
             </section>
 
-            <section class="section" id="education">
-                <div class="panel">
-                    <h2 class="block-title" data-en="Education" data-zh="教育">Education</h2>
-                    <ul class="timeline">
-                        <li>
-                            <span class="timeline-when" data-en="May 2026" data-zh="2026年5月">May 2026</span>
-                            <span>
-                                <strong class="edu-school" data-en="University of Southern California" data-zh="南加州大学">University of Southern California</strong>
-                                <span class="edu-degree" data-en="M.S. in Computer Science" data-zh="计算机科学硕士">M.S. in Computer Science</span>
-                            </span>
-                        </li>
-                        <li>
-                            <span class="timeline-when" data-en="Fall 2023" data-zh="2023年秋季">Fall 2023</span>
-                            <span>
-                                <strong class="edu-school" data-en="University of California, Davis" data-zh="加州大学戴维斯分校">University of California, Davis</strong>
-                                <span class="edu-degree" data-en="B.S. in Computer Science" data-zh="计算机科学学士">B.S. in Computer Science</span>
-                            </span>
-                        </li>
-                    </ul>
+            <section class="section edu-honors">
+                <div class="edu-honors-grid">
+                    <div class="panel" id="education">
+                        <h2 class="block-title" data-en="Education" data-zh="教育">Education</h2>
+                        <ul class="timeline">
+                            <li>
+                                <span class="timeline-when" data-en="May 2026" data-zh="2026年5月">May 2026</span>
+                                <span>
+                                    <strong class="edu-school" data-en="University of Southern California" data-zh="南加州大学">University of Southern California</strong>
+                                    <span class="edu-degree" data-en="M.S. in Computer Science" data-zh="计算机科学硕士">M.S. in Computer Science</span>
+                                </span>
+                            </li>
+                            <li>
+                                <span class="timeline-when" data-en="Fall 2023" data-zh="2023年秋季">Fall 2023</span>
+                                <span>
+                                    <strong class="edu-school" data-en="University of California, Davis" data-zh="加州大学戴维斯分校">University of California, Davis</strong>
+                                    <span class="edu-degree" data-en="B.S. in Computer Science" data-zh="计算机科学学士">B.S. in Computer Science</span>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="panel" id="honors">
+                        <h2 class="block-title" data-en="Honors" data-zh="荣誉">Honors</h2>
+                        <ul class="honor-list">
+                            <li data-en="Honor Student List, UC Davis" data-zh="荣誉学生名单，加州大学戴维斯分校">Honor Student List, UC Davis</li>
+                            <li data-en="Course Awards, UC Davis" data-zh="课程奖，加州大学戴维斯分校">Course Awards, UC Davis</li>
+                        </ul>
+                    </div>
                 </div>
             </section>
 
@@ -1383,16 +1419,6 @@
                     </div>
                 </div>
             </section>
-
-            <section class="section" id="honors">
-                <div class="panel">
-                    <h2 class="block-title" data-en="Honors" data-zh="荣誉">Honors</h2>
-                    <ul class="honor-list">
-                        <li data-en="Honor Student List, UC Davis" data-zh="荣誉学生名单，加州大学戴维斯分校">Honor Student List, UC Davis</li>
-                        <li data-en="Course Awards, UC Davis" data-zh="课程奖，加州大学戴维斯分校">Course Awards, UC Davis</li>
-                    </ul>
-                </div>
-            </section>
         </div>
         <footer class="footer">
             <div class="container">
@@ -1501,7 +1527,7 @@
             }
         });
         let activeSection = 'hero';
-        const sectionIds = ['biography', 'research', 'education', 'updates', 'publications', 'projects', 'skills', 'honors'];
+        const sectionIds = ['biography', 'research', 'education', 'honors', 'updates', 'publications', 'projects', 'skills'];
         const navObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;

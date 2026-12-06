@@ -811,19 +811,6 @@
             .project-open-sheet,
             .project-open-copy { transition: none; }
         }
-        #updates .panel {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 2.35rem 2.4rem 2.2rem;
-        }
-        #updates .timeline li {
-            grid-template-columns: 8.5rem minmax(0, 1fr);
-            column-gap: 2.4rem;
-        }
-        #updates .timeline li::before,
-        #updates .timeline li::after {
-            left: calc(8.5rem + 1.2rem);
-        }
         #publications .paper-list {
             max-width: 1040px;
             margin: 0 auto;
@@ -927,10 +914,6 @@
             .br-a2.is-yield .br-grid { grid-template-columns: 1fr; }
             .br-a2.is-yield .br-research,
             .br-a2.is-yield .br-bio { grid-column: auto; grid-row: auto; }
-            #updates .panel { padding: 1.6rem 1.15rem 1.4rem; }
-            #updates .timeline li { grid-template-columns: 1fr; }
-            #updates .timeline li::before,
-            #updates .timeline li::after { left: 0; }
         }
         .edu-fold {
             clear: both;
@@ -1047,7 +1030,6 @@
             <nav id="site-nav" class="site-nav" aria-label="Sections">
                 <a href="#biography" data-en="Biography" data-zh="简介">Biography</a>
                 <a href="#research" data-en="Research Interests" data-zh="研究兴趣">Research Interests</a>
-                <a href="#updates" data-en="Updates" data-zh="动态">Updates</a>
                 <a href="#publications" data-en="Publications" data-zh="发表论文">Publications</a>
                 <a href="#projects" data-en="Selected Projects" data-zh="项目">Selected Projects</a>
                 <a href="#skills" data-en="Skills" data-zh="技能">Skills</a>
@@ -1156,44 +1138,6 @@
                             <li data-en="Course Awards, UC Davis" data-zh="课程奖，加州大学戴维斯分校">Course Awards, UC Davis</li>
                         </ul>
                     </div>
-                </div>
-            </section>
-
-            <section class="section" id="updates">
-                <div class="panel">
-                <h2 class="block-title" data-en="Updates" data-zh="动态">Updates</h2>
-                <div class="lang-content" data-lang="en">
-                    <ul class="timeline">
-                        <li>
-                            <span class="timeline-when">Aug 2026</span>
-                            <span>Submitted <em>Decode, Don't Decide</em> to the TRB 2027 Annual Meeting.</span>
-                        </li>
-                        <li>
-                            <span class="timeline-when">May 2026</span>
-                            <span>Received my M.S. in Computer Science from USC.</span>
-                        </li>
-                        <li>
-                            <span class="timeline-when">Fall 2025</span>
-                            <span>Joined the SIAS Lab at USC as a Research Assistant.</span>
-                        </li>
-                    </ul>
-                </div>
-                <div class="lang-content hidden" data-lang="zh">
-                    <ul class="timeline">
-                        <li>
-                            <span class="timeline-when">2026年8月</span>
-                            <span>向TRB 2027年会提交论文 <em>Decode, Don't Decide</em>。</span>
-                        </li>
-                        <li>
-                            <span class="timeline-when">2026年5月</span>
-                            <span>获得南加州大学计算机科学硕士学位。</span>
-                        </li>
-                        <li>
-                            <span class="timeline-when">2025年秋季</span>
-                            <span>加入南加州大学SIAS实验室担任研究助理。</span>
-                        </li>
-                    </ul>
-                </div>
                 </div>
             </section>
 
@@ -1506,7 +1450,7 @@
             }
         });
         let activeSection = 'hero';
-        const sectionIds = ['biography', 'research', 'updates', 'publications', 'projects', 'skills'];
+        const sectionIds = ['biography', 'research', 'publications', 'projects', 'skills'];
         const navObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;
@@ -1564,14 +1508,6 @@
                     { x: 0.978, y: 0.42, rz: -11, rx: 5, ry: 14 },
                     { x: 0.018, y: 0.92, rz: -15, rx: 8, ry: 3 },
                     { x: 0.94, y: 0.86, rz: 7, rx: -10, ry: -6 }
-                ],
-                updates: [
-                    { x: 0.0, y: 0.28, rz: 16, rx: -6, ry: 5 },
-                    { x: 0.968, y: 0.6, rz: -13, rx: 8, ry: -10 },
-                    { x: 0.025, y: 0.93, rz: -5, rx: 3, ry: 8 },
-                    { x: 0.95, y: 0.06, rz: 11, rx: 12, ry: 6 },
-                    { x: 0.005, y: 0.7, rz: 7, rx: -5, ry: 12 },
-                    { x: 0.972, y: 0.24, rz: -18, rx: 6, ry: -5 }
                 ],
                 publications: [
                     { x: 0.015, y: 0.08, rz: -18, rx: 6, ry: -12 },

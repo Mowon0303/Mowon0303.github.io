@@ -932,6 +932,84 @@
             #updates .timeline li::before,
             #updates .timeline li::after { left: 0; }
         }
+        .edu-fold {
+            clear: both;
+            display: grid;
+            grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.7fr);
+            gap: 0.35rem 1.75rem;
+            max-width: 1080px;
+            margin: 1.35rem 0 0;
+            padding: 0.8rem 1.05rem 0.7rem;
+            border-radius: 18px;
+            background: rgba(255, 252, 247, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 10px 28px rgba(48, 38, 28, 0.05);
+        }
+        .edu-fold h3 {
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.28rem;
+        }
+        .edu-fold ul { list-style: none; }
+        .edu-fold li {
+            font-size: 0.9rem;
+            line-height: 1.35;
+            padding: 0.16rem 0;
+        }
+        .edu-fold .edu-when { color: var(--muted); margin-right: 0.4rem; }
+        .edu-fold .edu-school { font-weight: 500; }
+        .edu-fold .edu-degree { color: var(--muted); }
+        .edu-fold .edu-degree::before { content: " · "; }
+        #skills .skill-board { max-width: 1040px; margin: 0 auto; }
+        .skill-board {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.75rem 2rem;
+            text-align: left;
+        }
+        .skill-group h3 {
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; }
+        .skill-tags li {
+            padding: 0.34rem 0.72rem;
+            border-radius: 999px;
+            background: rgba(255, 252, 247, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 8px 18px rgba(48, 38, 28, 0.05);
+            font-size: 0.92rem;
+        }
+        .paper-links { margin-top: 0.75rem; font-size: 0.9rem; }
+        .paper-links a { color: var(--accent); }
+        .paper-abstract { margin-top: 0.7rem; }
+        .paper-abstract summary {
+            cursor: pointer;
+            color: var(--accent);
+            font-size: 0.88rem;
+            width: fit-content;
+        }
+        .paper-abstract summary::-webkit-details-marker { display: none; }
+        .paper-abstract summary::marker { content: ""; }
+        .paper-abstract p {
+            margin-top: 0.55rem;
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.55;
+        }
+        @media (max-width: 860px) {
+            .edu-fold { grid-template-columns: 1fr; gap: 0.55rem; }
+            .edu-fold .edu-degree { display: block; }
+            .edu-fold .edu-degree::before { content: none; }
+            .skill-board { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -972,6 +1050,7 @@
                 <a href="#updates" data-en="Updates" data-zh="动态">Updates</a>
                 <a href="#publications" data-en="Publications" data-zh="发表论文">Publications</a>
                 <a href="#projects" data-en="Selected Projects" data-zh="项目">Selected Projects</a>
+                <a href="#skills" data-en="Skills" data-zh="技能">Skills</a>
             </nav>
             <div class="lang-toggle">
                 <button class="lang-btn" data-lang="zh" type="button">中文</button>
@@ -996,6 +1075,7 @@
                             <a href="mailto:zugeli@usc.edu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4.5 7.5l7.5 6 7.5-6"/></svg><span>Email</span></a>
                             <a href="https://github.com/Mowon0303"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.52 1.03 1.52 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.86v2.76c0 .26.18.58.69.48A10 10 0 0 0 12 2.2z"/></svg><span>GitHub</span></a>
                             <a href="https://www.linkedin.com/in/zuge-li-mowon0303"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M4.7 3.3A1.8 1.8 0 1 0 4.7 6.9 1.8 1.8 0 0 0 4.7 3.3zM3.2 8.4h3v12.2h-3zM10 8.4h2.9v1.67h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.6v6.49h-3v-5.76c0-1.37-.03-3.14-1.91-3.14-1.92 0-2.21 1.5-2.21 3.04v5.86H9.2z"/></svg><span>LinkedIn</span></a>
+                            <a href="/cv/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3.5h7.2L19 8.2V20.5H7z"/><path d="M14 3.5V8.5h5"/><path d="M9.2 12.5h5.6M9.2 16h5.6"/></svg><span data-en="CV" data-zh="简历">CV</span></a>
                         </p>
                     </div>
                     <img class="hero-portrait" src="images/portrait.jpg" width="1254" height="1254" alt="Zuge Li">
@@ -1051,6 +1131,30 @@
                                 <p>我还与十人团队一起开发了 Social Interaction Proxy 项目：一个用于人与人互动研究的虚拟环境，以及供研究者使用的数据采集、转换与分析工具。</p>
                             </div>
                         </div>
+                    </div>
+                </div>
+                <div class="edu-fold">
+                    <div>
+                        <h3 data-en="Education" data-zh="教育">Education</h3>
+                        <ul>
+                            <li>
+                                <span class="edu-when" data-en="May 2026" data-zh="2026年5月">May 2026</span>
+                                <span class="edu-school" data-en="University of Southern California" data-zh="南加州大学">University of Southern California</span>
+                                <span class="edu-degree" data-en="M.S. in Computer Science" data-zh="计算机科学硕士">M.S. in Computer Science</span>
+                            </li>
+                            <li>
+                                <span class="edu-when" data-en="Fall 2023" data-zh="2023年秋季">Fall 2023</span>
+                                <span class="edu-school" data-en="University of California, Davis" data-zh="加州大学戴维斯分校">University of California, Davis</span>
+                                <span class="edu-degree" data-en="B.S. in Computer Science" data-zh="计算机科学学士">B.S. in Computer Science</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 data-en="Honors" data-zh="荣誉">Honors</h3>
+                        <ul>
+                            <li data-en="Honor Student List, UC Davis" data-zh="荣誉学生名单，加州大学戴维斯分校">Honor Student List, UC Davis</li>
+                            <li data-en="Course Awards, UC Davis" data-zh="课程奖，加州大学戴维斯分校">Course Awards, UC Davis</li>
+                        </ul>
                     </div>
                 </div>
             </section>
@@ -1109,6 +1213,11 @@
                         <p class="paper-meta">Zuge Li, Haitao Peng, Siwei Tan, and Fangyu Zhu.</p>
                         <p class="paper-meta">Journal of Physics: Conference Series, 2580, 012059, 2023.</p>
                         <p class="paper-note">Equal contribution.</p>
+                        <p class="paper-links"><a href="https://iopscience.iop.org/article/10.1088/1742-6596/2580/1/012059/pdf" target="_blank">PDF</a></p>
+                        <details class="paper-abstract">
+                            <summary><span data-en="Abstract" data-zh="摘要">Abstract</span></summary>
+                            <p>Music genre classification focus on efficiently finding expected music with a similar genre through numerous melodies, which could better satisfy the tastes and expectations of the users when listening to music. This paper proposes a new method to classify different kinds of music with Artificial Neural networks (ANN) and Convolutional Neural Networks (CNNs). First, Mel Frequency Cepstral Coefficients (MFCC) are used to preprocess the Mel-frequency cepstrum (MFC). Then, we upgrade Anupam’s CNN model. Since the extracted features only by MFC are not suitable for CNN to learn as a small dataset like this. Multiple features are then exacted for each audio file. The two most correlated features on the datasets are adopted as the input of an ANN. To verify the proposed method’s effectiveness, we compare our method with other state-of-the-art methods on the GTZAN dataset. The experimental results show that we can get higher accuracy compared to Anupam. If using only one MFCC feature, Conv-Conv-Pool, a sub-structure that we add two convolutional layers before each max pooling layer, performs better than Conv-Pool, and Conv-Pool performs better than ANN. However, by concatenating another correlated feature, spectral centroid means, which is a measure used in digital signal processing to characterize a spectrum, a simple ANN can have much higher accuracy than the one utilizing only a single MFCC feature with an accuracy of about 94.1%.</p>
+                        </details>
                     </article>
                 </div>
             </section>
@@ -1251,6 +1360,44 @@
                 </div>
                 </div>
             </section>
+
+            <section class="section" id="skills">
+                <h2 class="block-title" data-en="Skills" data-zh="技能">Skills</h2>
+                <div class="skill-board">
+                    <div class="skill-group">
+                        <h3 data-en="Programming" data-zh="编程">Programming</h3>
+                        <ul class="skill-tags">
+                            <li>Python</li>
+                            <li>C</li>
+                            <li>C++</li>
+                            <li>Java</li>
+                            <li>Go</li>
+                            <li>C#</li>
+                            <li>TypeScript</li>
+                            <li>SQL</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3 data-en="Machine learning" data-zh="机器学习">Machine learning</h3>
+                        <ul class="skill-tags">
+                            <li>PyTorch</li>
+                            <li>TensorFlow</li>
+                            <li>scikit-learn</li>
+                            <li>LLM evaluation</li>
+                            <li>local inference with Ollama</li>
+                            <li>LoRA fine-tuning</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3 data-en="Languages" data-zh="语言">Languages</h3>
+                        <ul class="skill-tags">
+                            <li>English</li>
+                            <li>Mandarin</li>
+                            <li>Cantonese</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
         </div>
         <footer class="footer">
             <div class="container">
@@ -1359,7 +1506,7 @@
             }
         });
         let activeSection = 'hero';
-        const sectionIds = ['biography', 'research', 'updates', 'publications', 'projects'];
+        const sectionIds = ['biography', 'research', 'updates', 'publications', 'projects', 'skills'];
         const navObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;

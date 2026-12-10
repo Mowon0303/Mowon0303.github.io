@@ -615,9 +615,11 @@
             transition: transform 0.7s cubic-bezier(.2,.7,.2,1);
             pointer-events: none;
         }
-        .stage-card:nth-child(1) { left: calc(50% + 0px); top: calc(48% + 0px); transform: translateZ(90px) rotateY(-8deg) rotateX(4deg) scale(1.16); z-index: 3; }
-        .stage-card:nth-child(2) { left: calc(50% + 250px); top: calc(48% + 34px); transform: translateZ(-70px) rotateY(-32deg) rotateX(8deg) scale(0.76); z-index: 1; }
-        .stage-card:nth-child(3) { left: calc(50% + -250px); top: calc(48% + -24px); transform: translateZ(-30px) rotateY(28deg) rotateX(6deg) scale(0.76); z-index: 2; }
+        .stage-card:nth-child(1) { left: calc(50% + 0px); top: calc(48% + 0px); transform: translateZ(100px) rotateY(-8deg) rotateX(4deg) scale(1.12); z-index: 5; }
+        .stage-card:nth-child(2) { left: calc(50% + 200px); top: calc(48% + 18px); transform: translateZ(-10px) rotateY(-26deg) rotateX(6deg) scale(0.78); z-index: 3; }
+        .stage-card:nth-child(3) { left: calc(50% + -200px); top: calc(48% + -16px); transform: translateZ(20px) rotateY(24deg) rotateX(5deg) scale(0.78); z-index: 4; }
+        .stage-card:nth-child(4) { left: calc(50% + 370px); top: calc(48% + 46px); transform: translateZ(-120px) rotateY(-42deg) rotateX(9deg) scale(0.58); z-index: 1; }
+        .stage-card:nth-child(5) { left: calc(50% + -370px); top: calc(48% + 28px); transform: translateZ(-90px) rotateY(40deg) rotateX(7deg) scale(0.58); z-index: 2; }
         .stage-face {
             display: flex;
             flex-direction: column;
@@ -1203,6 +1205,26 @@
                                     </span>
                                 </span>
                             </div>
+                            <div class="stage-card" data-index="3" tabindex="0" role="group" aria-pressed="false">
+                                <span class="stage-face">
+                                    <span class="stage-index">04</span>
+                                    <span>
+                                        <span class="stage-area">Genomics and model evaluation</span>
+                                        <span class="stage-name">DNA foundation-model benchmark</span>
+                                        <button class="stage-details" type="button"><span data-en="Details" data-zh="详情">Details</span></button>
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="stage-card" data-index="4" tabindex="0" role="group" aria-pressed="false">
+                                <span class="stage-face">
+                                    <span class="stage-index">05</span>
+                                    <span>
+                                        <span class="stage-area">Applied NLP, team of 6</span>
+                                        <span class="stage-name">LLM-based time-series forecasting</span>
+                                        <button class="stage-details" type="button"><span data-en="Details" data-zh="详情">Details</span></button>
+                                    </span>
+                                </span>
+                            </div>
                         </div>
                     </div>
                     <div class="stage-detail" aria-live="polite">
@@ -1250,6 +1272,16 @@
                             </div>
                             <a href="https://github.com/Mowon0303/MaskReview" target="_blank" data-en="Code" data-zh="代码">Code</a>
                         </article>
+                        <article data-detail="3">
+                            <p class="stage-kicker">Genomics and model evaluation</p>
+                            <h3>DNA foundation-model benchmark</h3>
+                            <p>Extended a genomic foundation-model benchmark with HyenaDNA, comparing linear and MLP probes, progressive unfreezing, and LoRA fine-tuning on promoter and enhancer datasets.</p>
+                        </article>
+                        <article data-detail="4">
+                            <p class="stage-kicker">Applied NLP, team of 6</p>
+                            <h3>LLM-based time-series forecasting</h3>
+                            <p>Combined Time-LLM and CALF methods on ETT-family forecasting benchmarks and analyzed how model adaptation choices affect forecasting performance.</p>
+                        </article>
                     </div>
                 </div>
                 <div class="project-plain">
@@ -1275,6 +1307,18 @@
                                     <p class="rule-note"><a href="https://github.com/Mowon0303/MaskReview" target="_blank">Code</a></p>
                                 </div>
                             </li>
+                            <li>
+                                <div>
+                                    <h3 class="rule-title">DNA foundation-model benchmark</h3>
+                                    <p class="rule-note">Genomics and model evaluation. Extended a genomic foundation-model benchmark with HyenaDNA, comparing linear and MLP probes, progressive unfreezing, and LoRA fine-tuning on promoter and enhancer datasets.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <h3 class="rule-title">LLM-based time-series forecasting</h3>
+                                    <p class="rule-note">Applied NLP, team of 6. Combined Time-LLM and CALF methods on ETT-family forecasting benchmarks and analyzed how model adaptation choices affect forecasting performance.</p>
+                                </div>
+                            </li>
                         </ul>
                     </div>
                     <div class="lang-content hidden" data-lang="zh">
@@ -1297,6 +1341,18 @@
                                     <h3 class="rule-title">MaskReview</h3>
                                     <p class="rule-note">人机协作计算机视觉。一个用于SAM2视频分割的审查工作台，仅将最可能出错的帧发送给审查者，并衡量每次修正所需的人力成本。</p>
                                     <p class="rule-note"><a href="https://github.com/Mowon0303/MaskReview" target="_blank">代码</a></p>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <h3 class="rule-title">DNA foundation-model benchmark</h3>
+                                    <p class="rule-note">Genomics and model evaluation. Extended a genomic foundation-model benchmark with HyenaDNA, comparing linear and MLP probes, progressive unfreezing, and LoRA fine-tuning on promoter and enhancer datasets.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <h3 class="rule-title">LLM-based time-series forecasting</h3>
+                                    <p class="rule-note">Applied NLP, team of 6. Combined Time-LLM and CALF methods on ETT-family forecasting benchmarks and analyzed how model adaptation choices affect forecasting performance.</p>
                                 </div>
                             </li>
                         </ul>
@@ -1606,14 +1662,18 @@
         }
 
         const desktopSlots = [
-            { x: 0, y: 0, z: 90, ry: -8, rx: 4, s: 1.16, zIndex: 3 },
-            { x: 250, y: 34, z: -70, ry: -32, rx: 8, s: 0.76, zIndex: 1 },
-            { x: -250, y: -24, z: -30, ry: 28, rx: 6, s: 0.76, zIndex: 2 }
+            { x: 0, y: 0, z: 100, ry: -8, rx: 4, s: 1.12, zIndex: 5 },
+            { x: 200, y: 18, z: -10, ry: -26, rx: 6, s: 0.78, zIndex: 3 },
+            { x: -200, y: -16, z: 20, ry: 24, rx: 5, s: 0.78, zIndex: 4 },
+            { x: 370, y: 46, z: -120, ry: -42, rx: 9, s: 0.58, zIndex: 1 },
+            { x: -370, y: 28, z: -90, ry: 40, rx: 7, s: 0.58, zIndex: 2 }
         ];
         const mobileSlots = [
-            { x: 0, y: 0, z: 24, ry: -4, rx: 2, s: 1, zIndex: 3 },
-            { x: 92, y: 18, z: -10, ry: -16, rx: 3, s: 0.72, zIndex: 1 },
-            { x: -92, y: -6, z: -4, ry: 14, rx: 3, s: 0.72, zIndex: 2 }
+            { x: 0, y: 0, z: 24, ry: -4, rx: 2, s: 1, zIndex: 5 },
+            { x: 72, y: 14, z: -6, ry: -16, rx: 3, s: 0.68, zIndex: 3 },
+            { x: -72, y: -4, z: 2, ry: 14, rx: 3, s: 0.68, zIndex: 4 },
+            { x: 118, y: 26, z: -34, ry: -26, rx: 5, s: 0.5, zIndex: 1 },
+            { x: -118, y: 18, z: -26, ry: 24, rx: 4, s: 0.5, zIndex: 2 }
         ];
         const layoutSlots = () => window.innerWidth <= 860 ? mobileSlots : desktopSlots;
         const stageCards = Array.from(document.querySelectorAll('.stage-card'));

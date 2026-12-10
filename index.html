@@ -618,6 +618,13 @@
         .stage-card:nth-child(1) { left: calc(50% + 0px); top: calc(48% + 0px); transform: translateZ(90px) rotateY(-8deg) rotateX(4deg) scale(1.16); z-index: 3; }
         .stage-card:nth-child(2) { left: calc(50% + 250px); top: calc(48% + 34px); transform: translateZ(-70px) rotateY(-32deg) rotateX(8deg) scale(0.76); z-index: 1; }
         .stage-card:nth-child(3) { left: calc(50% + -250px); top: calc(48% + -24px); transform: translateZ(-30px) rotateY(28deg) rotateX(6deg) scale(0.76); z-index: 2; }
+        .stage-count {
+            text-align: center;
+            margin: 0.2rem 0 0;
+            color: rgba(244, 241, 234, 0.78);
+            font-size: 0.86rem;
+            letter-spacing: 0.04em;
+        }
         .stage-face {
             display: flex;
             flex-direction: column;
@@ -631,8 +638,10 @@
             box-shadow: 0 22px 50px rgba(0, 0, 0, 0.38);
             overflow: hidden;
             transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-            transition: transform 0.2s ease, background 0.4s ease, color 0.4s ease;
+            transition: transform 0.2s ease, background 0.4s ease, color 0.4s ease, opacity 0.45s ease;
         }
+        .stage-card.is-side .stage-face { opacity: 0.42; }
+        .stage-card.is-hidden { visibility: hidden; }
         .stage-card.is-selected .stage-face {
             background: linear-gradient(165deg, #f7f4ee, #e6e0d4);
             color: #161616;
@@ -1203,8 +1212,29 @@
                                     </span>
                                 </span>
                             </div>
+                            <div class="stage-card" data-index="3" tabindex="0" role="group" aria-pressed="false">
+                                <span class="stage-face">
+                                    <span class="stage-index">04</span>
+                                    <span>
+                                        <span class="stage-area">Genomics and model evaluation</span>
+                                        <span class="stage-name">DNA foundation-model benchmark</span>
+                                        <button class="stage-details" type="button"><span data-en="Details" data-zh="详情">Details</span></button>
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="stage-card" data-index="4" tabindex="0" role="group" aria-pressed="false">
+                                <span class="stage-face">
+                                    <span class="stage-index">05</span>
+                                    <span>
+                                        <span class="stage-area">Applied NLP, team of 6</span>
+                                        <span class="stage-name">LLM-based time-series forecasting</span>
+                                        <button class="stage-details" type="button"><span data-en="Details" data-zh="详情">Details</span></button>
+                                    </span>
+                                </span>
+                            </div>
                         </div>
                     </div>
+                    <p class="stage-count"><span data-en="1/5 projects" data-zh="1/5 项目">1/5 projects</span></p>
                     <div class="stage-detail" aria-live="polite">
                         <article data-detail="0" class="is-current">
                             <p class="stage-kicker"><span data-en="Research, USC SIAS Lab" data-zh="研究项目，南加州大学SIAS实验室">Research, USC SIAS Lab</span></p>
@@ -1250,6 +1280,16 @@
                             </div>
                             <a href="https://github.com/Mowon0303/MaskReview" target="_blank" data-en="Code" data-zh="代码">Code</a>
                         </article>
+                        <article data-detail="3">
+                            <p class="stage-kicker">Genomics and model evaluation</p>
+                            <h3>DNA foundation-model benchmark</h3>
+                            <p>Extended a genomic foundation-model benchmark with HyenaDNA, comparing linear and MLP probes, progressive unfreezing, and LoRA fine-tuning on promoter and enhancer datasets.</p>
+                        </article>
+                        <article data-detail="4">
+                            <p class="stage-kicker">Applied NLP, team of 6</p>
+                            <h3>LLM-based time-series forecasting</h3>
+                            <p>Combined Time-LLM and CALF methods on ETT-family forecasting benchmarks and analyzed how model adaptation choices affect forecasting performance.</p>
+                        </article>
                     </div>
                 </div>
                 <div class="project-plain">
@@ -1275,6 +1315,18 @@
                                     <p class="rule-note"><a href="https://github.com/Mowon0303/MaskReview" target="_blank">Code</a></p>
                                 </div>
                             </li>
+                            <li>
+                                <div>
+                                    <h3 class="rule-title">DNA foundation-model benchmark</h3>
+                                    <p class="rule-note">Genomics and model evaluation. Extended a genomic foundation-model benchmark with HyenaDNA, comparing linear and MLP probes, progressive unfreezing, and LoRA fine-tuning on promoter and enhancer datasets.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <h3 class="rule-title">LLM-based time-series forecasting</h3>
+                                    <p class="rule-note">Applied NLP, team of 6. Combined Time-LLM and CALF methods on ETT-family forecasting benchmarks and analyzed how model adaptation choices affect forecasting performance.</p>
+                                </div>
+                            </li>
                         </ul>
                     </div>
                     <div class="lang-content hidden" data-lang="zh">
@@ -1297,6 +1349,18 @@
                                     <h3 class="rule-title">MaskReview</h3>
                                     <p class="rule-note">人机协作计算机视觉。一个用于SAM2视频分割的审查工作台，仅将最可能出错的帧发送给审查者，并衡量每次修正所需的人力成本。</p>
                                     <p class="rule-note"><a href="https://github.com/Mowon0303/MaskReview" target="_blank">代码</a></p>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <h3 class="rule-title">DNA foundation-model benchmark</h3>
+                                    <p class="rule-note">Genomics and model evaluation. Extended a genomic foundation-model benchmark with HyenaDNA, comparing linear and MLP probes, progressive unfreezing, and LoRA fine-tuning on promoter and enhancer datasets.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <h3 class="rule-title">LLM-based time-series forecasting</h3>
+                                    <p class="rule-note">Applied NLP, team of 6. Combined Time-LLM and CALF methods on ETT-family forecasting benchmarks and analyzed how model adaptation choices affect forecasting performance.</p>
                                 </div>
                             </li>
                         </ul>
@@ -1634,17 +1698,42 @@
         const placeProjects = (index) => {
             selectedProject = index;
             const slots = layoutSlots();
+            const total = stageCards.length;
+            const next = (index + 1) % total;
+            const prev = (index - 1 + total) % total;
             stageCards.forEach((card, i) => {
-                const slot = slots[(i - index + slots.length) % slots.length];
                 const selected = i === index;
+                let slotIndex = -1;
+                if (i === index) slotIndex = 0;
+                else if (i === next) slotIndex = 1;
+                else if (i === prev) slotIndex = 2;
                 card.classList.toggle('is-selected', selected);
+                card.classList.toggle('is-side', slotIndex > 0);
+                card.classList.toggle('is-hidden', slotIndex < 0);
                 card.setAttribute('aria-pressed', selected ? 'true' : 'false');
+                card.setAttribute('aria-hidden', slotIndex < 0 ? 'true' : 'false');
+                card.tabIndex = slotIndex < 0 ? -1 : 0;
+                if (slotIndex < 0) {
+                    card.style.visibility = 'hidden';
+                    card.style.zIndex = '0';
+                    return;
+                }
+                const slot = slots[slotIndex];
+                card.style.visibility = 'visible';
                 card.style.zIndex = String(slot.zIndex);
                 card.style.left = 'calc(50% + ' + slot.x + 'px)';
                 card.style.top = 'calc(48% + ' + slot.y + 'px)';
                 card.style.transform = 'translateZ(' + slot.z + 'px) rotateY(' + slot.ry + 'deg) rotateX(' + slot.rx + 'deg) scale(' + slot.s + ')';
             });
             stageDetails.forEach((detail, i) => detail.classList.toggle('is-current', i === index));
+            const stageCount = document.querySelector('.stage-count span');
+            if (stageCount) {
+                const labelEn = (index + 1) + '/' + total + ' projects';
+                const labelZh = (index + 1) + '/' + total + ' 项目';
+                stageCount.dataset.en = labelEn;
+                stageCount.dataset.zh = labelZh;
+                stageCount.textContent = document.documentElement.lang === 'zh-CN' ? labelZh : labelEn;
+            }
         };
         placeProjects(0);
         window.addEventListener('resize', () => {
@@ -1786,6 +1875,7 @@
                 let found = -1;
                 let bestZ = -1;
                 stageCards.forEach((card, i) => {
+                    if (card.classList.contains('is-hidden')) return;
                     const rect = card.querySelector('.stage-face').getBoundingClientRect();
                     if (x < rect.left || x > rect.right || y < rect.top || y > rect.bottom) return;
                     const z = Number(card.style.zIndex) || 0;

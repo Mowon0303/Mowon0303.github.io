@@ -589,7 +589,7 @@
             margin-bottom: 0.4rem;
         }
         .stage-scene {
-            height: 430px;
+            height: 620px;
             perspective: 1400px;
         }
         .stage-world {
@@ -603,9 +603,9 @@
             position: absolute;
             left: 50%;
             top: 48%;
-            width: 270px;
-            height: 176px;
-            margin: -88px 0 0 -135px;
+            width: 440px;
+            height: 400px;
+            margin: -200px 0 0 -220px;
             padding: 0;
             border: 0;
             background: transparent;
@@ -615,9 +615,9 @@
             transition: transform 0.7s cubic-bezier(.2,.7,.2,1);
             pointer-events: none;
         }
-        .stage-card:nth-child(1) { left: calc(50% + 0px); top: calc(48% + 0px); transform: translateZ(90px) rotateY(-8deg) rotateX(4deg) scale(1.16); z-index: 3; }
-        .stage-card:nth-child(2) { left: calc(50% + 250px); top: calc(48% + 34px); transform: translateZ(-70px) rotateY(-32deg) rotateX(8deg) scale(0.76); z-index: 1; }
-        .stage-card:nth-child(3) { left: calc(50% + -250px); top: calc(48% + -24px); transform: translateZ(-30px) rotateY(28deg) rotateX(6deg) scale(0.76); z-index: 2; }
+        .stage-card:nth-child(1) { left: calc(50% + 0px); top: calc(48% + 0px); transform: translateZ(90px) rotateY(-8deg) rotateX(4deg) scale(1.08); z-index: 3; }
+        .stage-card:nth-child(2) { left: calc(50% + 390px); top: calc(48% + 34px); transform: translateZ(-70px) rotateY(-32deg) rotateX(8deg) scale(0.62); z-index: 1; }
+        .stage-card:nth-child(3) { left: calc(50% + -390px); top: calc(48% + -24px); transform: translateZ(-30px) rotateY(28deg) rotateX(6deg) scale(0.62); z-index: 2; }
         .stage-count {
             text-align: center;
             margin: 0.2rem 0 0;
@@ -664,7 +664,7 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
             margin-top: 0.35rem;
-            font-size: 1.15rem;
+            font-size: 1.35rem;
             font-weight: 500;
             letter-spacing: -0.03em;
             line-height: 1.25;
@@ -684,6 +684,19 @@
             cursor: pointer;
         }
         .stage-card.is-selected .stage-details { display: inline-flex; }
+        .stage-thumb {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 10px;
+            margin: 0.55rem 0 0.2rem;
+            background: #f4f0e7;
+            border: 1px solid rgba(22, 22, 22, 0.08);
+        }
+        video.stage-thumb[data-crop="dna"] { aspect-ratio: 2640 / 1040; object-fit: contain; }
+        video.stage-thumb[data-crop="life"] { object-fit: cover; object-position: center top; }
         button.stage-details:focus,
         button.stage-details:focus-visible {
             outline: none;
@@ -812,10 +825,11 @@
             }
             .stage { display: block; }
             .project-plain { display: none; }
-            .stage-scene { height: 320px; }
-            .stage-card { width: 156px; height: 146px; margin: -73px 0 0 -78px; }
+            .stage-scene { height: 400px; }
+            .stage-card { width: 230px; height: 250px; margin: -125px 0 0 -115px; }
             .stage-face { padding: 0.65rem 0.7rem 0.6rem; }
-            .stage-name { font-size: 0.92rem; -webkit-line-clamp: 2; }
+            .stage-name { font-size: 0.95rem; -webkit-line-clamp: 2; }
+            .stage-thumb { margin-top: 0.35rem; border-radius: 7px; }
             .stage-area { font-size: 0.68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
             .stage-details { margin-top: 0.4rem; padding: 0.28rem 0.62rem; font-size: 0.74rem; }
             .float-tile,
@@ -1199,6 +1213,7 @@
                                     <span>
                                         <span class="stage-area"><span data-en="Research, USC SIAS Lab" data-zh="研究项目，南加州大学SIAS实验室">Research, USC SIAS Lab</span></span>
                                         <span class="stage-name"><span data-en="Auditing LLM value in robotaxi operations" data-zh="机器人出租车运营中大语言模型价值审计">Auditing LLM value in robotaxi operations</span></span>
+                                        <video class="stage-thumb" muted loop playsinline preload="none" poster="images/robotaxi-flow-hold-poster.png"><source src="images/robotaxi-flow-hold.mp4" type="video/mp4"></video>
                                         <button class="stage-details" type="button"><span data-en="Details" data-zh="详情">Details</span></button>
                                     </span>
                                 </span>
@@ -1209,6 +1224,7 @@
                                     <span>
                                         <span class="stage-area"><span data-en="Reliable agents" data-zh="可靠智能体">Reliable agents</span></span>
                                         <span class="stage-name">LifeAgent</span>
+                                        <video class="stage-thumb" data-crop="life" muted loop playsinline preload="none" poster="images/lifeagent-demo-events-poster.png"><source src="images/lifeagent-demo-events.mp4" type="video/mp4"></video>
                                         <button class="stage-details" type="button"><span data-en="Details" data-zh="详情">Details</span></button>
                                     </span>
                                 </span>
@@ -1229,6 +1245,7 @@
                                     <span>
                                         <span class="stage-area">Genomics and model evaluation</span>
                                         <span class="stage-name">DNA foundation-model benchmark</span>
+                                        <video class="stage-thumb" data-crop="dna" muted loop playsinline preload="none" poster="images/dna-nano-flow-poster.png"><source src="images/dna-card.mp4" type="video/mp4"></video>
                                         <button class="stage-details" type="button"><span data-en="Details" data-zh="详情">Details</span></button>
                                     </span>
                                 </span>
@@ -1239,6 +1256,7 @@
                                     <span>
                                         <span class="stage-area">Applied NLP, team of 6</span>
                                         <span class="stage-name">LLM-based time-series forecasting</span>
+                                        <video class="stage-thumb" muted loop playsinline preload="none" poster="images/timeseries-flow-hold-poster.png"><source src="images/timeseries-flow-hold.mp4" type="video/mp4"></video>
                                         <button class="stage-details" type="button"><span data-en="Details" data-zh="详情">Details</span></button>
                                     </span>
                                 </span>
@@ -1711,14 +1729,14 @@
         }
 
         const desktopSlots = [
-            { x: 0, y: 0, z: 90, ry: -8, rx: 4, s: 1.16, zIndex: 3 },
-            { x: 250, y: 34, z: -70, ry: -32, rx: 8, s: 0.76, zIndex: 1 },
-            { x: -250, y: -24, z: -30, ry: 28, rx: 6, s: 0.76, zIndex: 2 }
+            { x: 0, y: 0, z: 90, ry: -8, rx: 4, s: 1.08, zIndex: 3 },
+            { x: 390, y: 34, z: -70, ry: -32, rx: 8, s: 0.62, zIndex: 1 },
+            { x: -390, y: -24, z: -30, ry: 28, rx: 6, s: 0.62, zIndex: 2 }
         ];
         const mobileSlots = [
             { x: 0, y: 0, z: 24, ry: -4, rx: 2, s: 1, zIndex: 3 },
-            { x: 92, y: 18, z: -10, ry: -16, rx: 3, s: 0.72, zIndex: 1 },
-            { x: -92, y: -6, z: -4, ry: 14, rx: 3, s: 0.72, zIndex: 2 }
+            { x: 128, y: 18, z: -10, ry: -16, rx: 3, s: 0.62, zIndex: 1 },
+            { x: -128, y: -6, z: -4, ry: 14, rx: 3, s: 0.62, zIndex: 2 }
         ];
         const layoutSlots = () => window.innerWidth <= 860 ? mobileSlots : desktopSlots;
         const stageCards = Array.from(document.querySelectorAll('.stage-card'));
@@ -1777,6 +1795,18 @@
                 stageCount.dataset.zh = labelZh;
                 stageCount.textContent = document.documentElement.lang === 'zh-CN' ? labelZh : labelEn;
             }
+            document.querySelectorAll('video.stage-thumb').forEach(film => {
+                const card = film.closest('.stage-card');
+                const active = card && card.classList.contains('is-selected') && !prefersReducedMotion;
+                if (active) {
+                    film.muted = true;
+                    const playing = film.play();
+                    if (playing && playing.catch) playing.catch(function () {});
+                } else {
+                    film.pause();
+                    if (film.currentTime > 0) film.load();
+                }
+            });
         };
         placeProjects(0);
         window.addEventListener('resize', () => {

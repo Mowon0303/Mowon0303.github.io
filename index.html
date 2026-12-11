@@ -1283,12 +1283,30 @@
                         <article data-detail="3">
                             <p class="stage-kicker">Genomics and model evaluation</p>
                             <h3>DNA foundation-model benchmark</h3>
-                            <p>Extended a genomic foundation-model benchmark with HyenaDNA, comparing linear and MLP probes, progressive unfreezing, and LoRA fine-tuning on promoter and enhancer datasets.</p>
+                            <div class="lang-content" data-lang="en">
+                                <p>Extended a genomic foundation-model benchmark with HyenaDNA small-32k, extracting layerwise hidden states and training linear and MLP probes across layers and pooling strategies on Genomic Benchmarks promoter data.</p>
+                                <p>Ran partial and progressive unfreezing and LoRA fine-tuning experiments across promoter and enhancer datasets, producing F1 and MCC reports and figures. Under the same last-4-layer LoRA setting, the recorded results include F1 0.907 and MCC 0.818 on human_nontata_promoters. That recorded F1 is a 0.555 improvement over the majority-class baseline and a 0.014 improvement over a vanilla full-parameter fine-tune. The same setting also recorded F1 0.730 and MCC 0.459 on human_enhancers_cohn, and F1 0.709 and MCC 0.421 on drosophila_enhancers_stark.</p>
+                                <p>An ablation identified a reproducible failure mode: LoRA adapters alone, without unfreezing any backbone weights, collapsed to chance-level performance (MCC 0.000) on the longest-sequence dataset. Separately, unfreezing only the first 2 of 4 backbone blocks (51% of parameters) outperformed unfreezing the last 3 blocks (76% of parameters), at F1 0.892 versus 0.869. The results are framed around evaluation design and fine-tuning strategy, not a new foundation model or a state-of-the-art claim.</p>
+                            </div>
+                            <div class="lang-content hidden" data-lang="zh">
+                                <p>在基因组基础模型基准中加入了 HyenaDNA small-32k，提取逐层隐藏状态，并在 Genomic Benchmarks 的启动子数据上，跨不同层和池化策略训练线性探针与 MLP 探针。</p>
+                                <p>在启动子和增强子数据集上开展了部分解冻、渐进解冻和 LoRA 微调实验，并产出 F1 与 MCC 报告和图。在同一 last-4-layer LoRA 设置下，记录结果包括 human_nontata_promoters 上的 F1 0.907 和 MCC 0.818。该记录 F1 比多数类基线高 0.555，比普通全参数微调高 0.014。同一设置下还记录了 human_enhancers_cohn 上的 F1 0.730 和 MCC 0.459，以及 drosophila_enhancers_stark 上的 F1 0.709 和 MCC 0.421。</p>
+                                <p>一项消融实验发现了一个可复现的失败模式：仅使用 LoRA 适配器、不解冻任何骨干权重时，在序列最长的数据集上性能降至随机水平（MCC 0.000）。另外，只解冻 4 个骨干块中的前 2 个（占参数的 51%）优于解冻后 3 个块（占参数的 76%），F1 分别为 0.892 和 0.869。这些结果围绕评估设计和微调策略来表述，并非新的基础模型，也不主张最优结果。</p>
+                            </div>
                         </article>
                         <article data-detail="4">
                             <p class="stage-kicker">Applied NLP, team of 6</p>
                             <h3>LLM-based time-series forecasting</h3>
-                            <p>Combined Time-LLM and CALF methods on ETT-family forecasting benchmarks and analyzed how model adaptation choices affect forecasting performance.</p>
+                            <div class="lang-content" data-lang="en">
+                                <p>Contributed to a six-person Applied NLP project on LLM-based time-series forecasting that combines Time-LLM and CALF. The public course repository https://github.com/Itriples/USC-CSCI544-25F contains both codebases and the ETT-family datasets ETTh1, ETTh2, ETTm1, and ETTm2. I uploaded those four ETT files. The repository also has experiment branches named TIME-LLM-LORA, CALF-NCL, and calf-posenc.</p>
+                                <p>The experiment scaffolding for the ETT-family benchmarks covers LoRA-based GPT-2 fine-tuning and neighborhood contrastive loss, together with GPT-style LLM forecasting and cross-modal fine-tuning.</p>
+                                <p>Ran ETTm2 forecasting experiments using CALF and Time-LLM training logs and analyzed the results against forecasting objectives. One recorded ETTm2 run reached MSE 0.178 and MAE 0.257; this is a single run, not a benchmark-wide result. The personal contribution was to combine the CALF and Time-LLM methods experimentally, analyze the resulting behavior, and connect model adaptation choices to forecasting performance.</p>
+                            </div>
+                            <div class="lang-content hidden" data-lang="zh">
+                                <p>参与了一个六人的 Applied NLP 项目，主题是基于 LLM 的时间序列预测，结合了 Time-LLM 和 CALF。公开课程仓库 https://github.com/Itriples/USC-CSCI544-25F 包含这两套代码，以及 ETT 系列数据集 ETTh1、ETTh2、ETTm1 和 ETTm2。我上传了这四个 ETT 文件。该仓库还有名为 TIME-LLM-LORA、CALF-NCL 和 calf-posenc 的实验分支。</p>
+                                <p>面向 ETT 系列基准的实验框架涵盖基于 LoRA 的 GPT-2 微调与邻域对比损失，以及 GPT 式 LLM 预测和跨模态微调。</p>
+                                <p>使用 CALF 和 Time-LLM 的训练日志开展 ETTm2 预测实验，并对照预测目标分析了结果。一次记录在案的 ETTm2 运行达到 MSE 0.178 和 MAE 0.257；这是单次运行，不是整个基准的结果。个人贡献是在实验中结合 CALF 与 Time-LLM 方法，分析由此得到的行为，并将模型适配选择与预测表现联系起来。</p>
+                            </div>
                         </article>
                     </div>
                 </div>

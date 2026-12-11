@@ -473,6 +473,10 @@ body {
   margin-top: 0.3rem;
 }
 
+.page__content .project__summary + .project__summary {
+  margin-top: 0.75rem;
+}
+
 .page__content .project__links {
   margin-top: 0.2rem;
   font-size: 0.9rem;

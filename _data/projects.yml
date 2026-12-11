@@ -20,8 +20,14 @@
 
 - title: "DNA foundation-model benchmark"
   area: "Genomics and model evaluation"
-  summary: "Extended a genomic foundation-model benchmark with HyenaDNA, comparing linear and MLP probes, progressive unfreezing, and LoRA fine-tuning on promoter and enhancer datasets."
+  paragraphs:
+    - "Extended a genomic foundation-model benchmark with HyenaDNA small-32k, extracting layerwise hidden states and training linear and MLP probes across layers and pooling strategies on Genomic Benchmarks promoter data."
+    - "Ran partial and progressive unfreezing and LoRA fine-tuning experiments across promoter and enhancer datasets, producing F1 and MCC reports and figures. Under the same last-4-layer LoRA setting, the recorded results include F1 0.907 and MCC 0.818 on human_nontata_promoters. That recorded F1 is a 0.555 improvement over the majority-class baseline and a 0.014 improvement over a vanilla full-parameter fine-tune. The same setting also recorded F1 0.730 and MCC 0.459 on human_enhancers_cohn, and F1 0.709 and MCC 0.421 on drosophila_enhancers_stark."
+    - "An ablation identified a reproducible failure mode: LoRA adapters alone, without unfreezing any backbone weights, collapsed to chance-level performance (MCC 0.000) on the longest-sequence dataset. Separately, unfreezing only the first 2 of 4 backbone blocks (51% of parameters) outperformed unfreezing the last 3 blocks (76% of parameters), at F1 0.892 versus 0.869. The results are framed around evaluation design and fine-tuning strategy, not a new foundation model or a state-of-the-art claim."
 
 - title: "LLM-based time-series forecasting"
   area: "Applied NLP, team of 6"
-  summary: "Combined Time-LLM and CALF methods on ETT-family forecasting benchmarks and analyzed how model adaptation choices affect forecasting performance."
+  paragraphs:
+    - "Contributed to a six-person Applied NLP project on LLM-based time-series forecasting that combines Time-LLM and CALF. The public course repository https://github.com/Itriples/USC-CSCI544-25F contains both codebases and the ETT-family datasets ETTh1, ETTh2, ETTm1, and ETTm2. I uploaded those four ETT files. The repository also has experiment branches named TIME-LLM-LORA, CALF-NCL, and calf-posenc."
+    - "The experiment scaffolding for the ETT-family benchmarks covers LoRA-based GPT-2 fine-tuning and neighborhood contrastive loss, together with GPT-style LLM forecasting and cross-modal fine-tuning."
+    - "Ran ETTm2 forecasting experiments using CALF and Time-LLM training logs and analyzed the results against forecasting objectives. One recorded ETTm2 run reached MSE 0.178 and MAE 0.257; this is a single run, not a benchmark-wide result. The personal contribution was to combine the CALF and Time-LLM methods experimentally, analyze the resulting behavior, and connect model adaptation choices to forecasting performance."

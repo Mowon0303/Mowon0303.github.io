@@ -692,6 +692,17 @@
         .stage > .stage-detail { display: none; }
         .stage-detail article { display: none; max-width: 40rem; margin: 0; text-align: left; }
         .stage-detail article.is-current { display: block; }
+        .project-film {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 1rem 0 0.15rem;
+            border-radius: 16px;
+            background: #f3f0ea;
+        }
+        .project-open-sheet.is-film { width: min(1040px, 100%); }
+        .stage-detail article:has(.project-film) { max-width: none; }
+        .stage-detail article:has(.project-film) .lang-content { max-width: 40rem; }
         .stage-kicker { color: var(--accent); font-size: 0.82rem; letter-spacing: 0.04em; margin: 0; }
         .stage-detail h3 { font-size: 1.7rem; font-weight: 500; letter-spacing: -0.03em; color: var(--ink); margin-top: 0.35rem; }
         .stage-detail p { color: var(--muted); margin-top: 0.85rem; font-size: 1.02rem; line-height: 1.6; }
@@ -1239,6 +1250,9 @@
                         <article data-detail="0" class="is-current">
                             <p class="stage-kicker"><span data-en="Research, USC SIAS Lab" data-zh="研究项目，南加州大学SIAS实验室">Research, USC SIAS Lab</span></p>
                             <h3><span data-en="Auditing LLM value in robotaxi operations" data-zh="机器人出租车运营中大语言模型价值审计">Auditing LLM value in robotaxi operations</span></h3>
+                            <video class="project-film" muted loop playsinline preload="metadata" poster="images/robotaxi-flow-hold-poster.png" aria-label="Auditing LLM value in robotaxi operations">
+                                <source src="images/robotaxi-flow-hold.mp4" type="video/mp4">
+                            </video>
                             <div class="lang-content" data-lang="en">
                                 <p>A market simulator built on New York City trip records, used to separate what language models contribute to fleet and pricing decisions from what the surrounding system contributes.</p>
                                 <p>The simulator compares structured controllers, hybrid language-model interfaces, and full language-model agents under fleet and pricing constraints. On that simulator I designed component-matched attribution experiments that isolate where language models help or hurt operational decisions, and I implemented local language-model controller workflows, audit scripts, and a regression test suite.</p>
@@ -1253,6 +1267,9 @@
                         <article data-detail="1">
                             <p class="stage-kicker"><span data-en="Reliable agents" data-zh="可靠智能体">Reliable agents</span></p>
                             <h3>LifeAgent</h3>
+                            <video class="project-film" muted loop playsinline preload="metadata" poster="images/lifeagent-demo-events-poster.png" aria-label="LifeAgent">
+                                <source src="images/lifeagent-demo-events.mp4" type="video/mp4">
+                            </video>
                             <div class="lang-content" data-lang="en">
                                 <p>An email-first personal operations agent that extracts deadlines, amounts, and required actions, answers with citations and explicit uncertainty, and requires confirmation before any external write.</p>
                                 <p>It reads local or Gmail-derived evidence and turns verified deadlines into a local calendar surface. Every external write requires confirmation. The reliability rule is: if the system cannot verify the current state, it must say so instead of silently assuming nothing changed.</p>
@@ -1283,6 +1300,9 @@
                         <article data-detail="3">
                             <p class="stage-kicker">Genomics and model evaluation</p>
                             <h3>DNA foundation-model benchmark</h3>
+                            <video class="project-film" muted loop playsinline preload="metadata" poster="images/dna-nano-flow-poster.png" aria-label="DNA foundation-model benchmark">
+                                <source src="images/dna-nano-flow.mp4" type="video/mp4">
+                            </video>
                             <div class="lang-content" data-lang="en">
                                 <p>Extended a genomic foundation-model benchmark with HyenaDNA small-32k, extracting layerwise hidden states and training linear and MLP probes across layers and pooling strategies on Genomic Benchmarks promoter data.</p>
                                 <p>Ran partial and progressive unfreezing and LoRA fine-tuning experiments across promoter and enhancer datasets, producing F1 and MCC reports and figures. Under the same last-4-layer LoRA setting, the recorded results include F1 0.907 and MCC 0.818 on human_nontata_promoters. That recorded F1 is a 0.555 improvement over the majority-class baseline and a 0.014 improvement over a vanilla full-parameter fine-tune. The same setting also recorded F1 0.730 and MCC 0.459 on human_enhancers_cohn, and F1 0.691 and MCC 0.391 on drosophila_enhancers_stark.</p>
@@ -1297,6 +1317,9 @@
                         <article data-detail="4">
                             <p class="stage-kicker">Applied NLP, team of 6</p>
                             <h3>LLM-based time-series forecasting</h3>
+                            <video class="project-film" muted loop playsinline preload="metadata" poster="images/timeseries-flow-hold-poster.png" aria-label="LLM-based time-series forecasting">
+                                <source src="images/timeseries-flow-hold.mp4" type="video/mp4">
+                            </video>
                             <div class="lang-content" data-lang="en">
                                 <p>Contributed to a six-person Applied NLP project on LLM-based time-series forecasting that combines Time-LLM and CALF. The public course repository https://github.com/Itriples/USC-CSCI544-25F contains both codebases and the ETT-family datasets ETTh1, ETTh2, ETTm1, and ETTm2. I uploaded those four ETT files. The repository also has experiment branches named TIME-LLM-LORA, CALF-NCL, and calf-posenc.</p>
                                 <p>The experiment scaffolding for the ETT-family benchmarks covers LoRA-based GPT-2 fine-tuning and neighborhood contrastive loss, together with GPT-style LLM forecasting and cross-modal fine-tuning.</p>
@@ -1700,6 +1723,8 @@
         const layoutSlots = () => window.innerWidth <= 860 ? mobileSlots : desktopSlots;
         const stageCards = Array.from(document.querySelectorAll('.stage-card'));
         const stageDetails = Array.from(document.querySelectorAll('.stage-detail article'));
+        const projectFilms = Array.from(document.querySelectorAll('.project-film'));
+        if (prefersReducedMotion) projectFilms.forEach(film => { film.controls = true; });
         const stageEl = document.querySelector('.stage');
         const stageDetail = document.querySelector('.stage-detail');
         const stageWorld = document.querySelector('#stage-world');
@@ -1803,6 +1828,18 @@
             projectOpenEl.hidden = false;
             document.documentElement.classList.add('is-project-open');
             projectBackdrop.setAttribute('aria-label', document.documentElement.lang === 'zh-CN' ? '关闭' : 'Close');
+            const openFilm = stageDetails[index].querySelector('.project-film');
+            projectSheet.classList.toggle('is-film', !!openFilm);
+            projectFilms.forEach(film => {
+                if (film === openFilm && !prefersReducedMotion) {
+                    film.muted = true;
+                    film.currentTime = 0;
+                    const playing = film.play();
+                    if (playing && playing.catch) playing.catch(function () {});
+                } else {
+                    film.pause();
+                }
+            });
             if (prefersReducedMotion) {
                 settleOpen(focusClose);
                 return;
@@ -1841,6 +1878,8 @@
                     hiddenCard.style.visibility = '';
                     hiddenCard = null;
                 }
+                projectSheet.classList.remove('is-film');
+                projectFilms.forEach(film => film.pause());
             };
             if (prefersReducedMotion) {
                 finish();

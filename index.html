@@ -692,6 +692,17 @@
         .stage > .stage-detail { display: none; }
         .stage-detail article { display: none; max-width: 40rem; margin: 0; text-align: left; }
         .stage-detail article.is-current { display: block; }
+        .project-film {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 1rem 0 0.15rem;
+            border-radius: 16px;
+            background: #f3f0ea;
+        }
+        .project-open-sheet.is-film { width: min(1040px, 100%); }
+        .stage-detail article:has(.project-film) { max-width: none; }
+        .stage-detail article:has(.project-film) .lang-content { max-width: 40rem; }
         .stage-kicker { color: var(--accent); font-size: 0.82rem; letter-spacing: 0.04em; margin: 0; }
         .stage-detail h3 { font-size: 1.7rem; font-weight: 500; letter-spacing: -0.03em; color: var(--ink); margin-top: 0.35rem; }
         .stage-detail p { color: var(--muted); margin-top: 0.85rem; font-size: 1.02rem; line-height: 1.6; }
@@ -1283,6 +1294,9 @@
                         <article data-detail="3">
                             <p class="stage-kicker">Genomics and model evaluation</p>
                             <h3>DNA foundation-model benchmark</h3>
+                            <video class="project-film" muted loop playsinline preload="metadata" poster="images/dna-nano-flow-poster.png" aria-label="DNA foundation-model benchmark">
+                                <source src="images/dna-nano-flow.mp4" type="video/mp4">
+                            </video>
                             <div class="lang-content" data-lang="en">
                                 <p>Extended a genomic foundation-model benchmark with HyenaDNA small-32k, extracting layerwise hidden states and training linear and MLP probes across layers and pooling strategies on Genomic Benchmarks promoter data.</p>
                                 <p>Ran partial and progressive unfreezing and LoRA fine-tuning experiments across promoter and enhancer datasets, producing F1 and MCC reports and figures. Under the same last-4-layer LoRA setting, the recorded results include F1 0.907 and MCC 0.818 on human_nontata_promoters. That recorded F1 is a 0.555 improvement over the majority-class baseline and a 0.014 improvement over a vanilla full-parameter fine-tune. The same setting also recorded F1 0.730 and MCC 0.459 on human_enhancers_cohn, and F1 0.691 and MCC 0.391 on drosophila_enhancers_stark.</p>
@@ -1700,6 +1714,9 @@
         const layoutSlots = () => window.innerWidth <= 860 ? mobileSlots : desktopSlots;
         const stageCards = Array.from(document.querySelectorAll('.stage-card'));
         const stageDetails = Array.from(document.querySelectorAll('.stage-detail article'));
+        const projectFilm = document.querySelector('.project-film');
+        const filmIndex = projectFilm ? stageDetails.indexOf(projectFilm.closest('article')) : -1;
+        if (projectFilm && prefersReducedMotion) projectFilm.controls = true;
         const stageEl = document.querySelector('.stage');
         const stageDetail = document.querySelector('.stage-detail');
         const stageWorld = document.querySelector('#stage-world');
@@ -1803,6 +1820,17 @@
             projectOpenEl.hidden = false;
             document.documentElement.classList.add('is-project-open');
             projectBackdrop.setAttribute('aria-label', document.documentElement.lang === 'zh-CN' ? '关闭' : 'Close');
+            projectSheet.classList.toggle('is-film', index === filmIndex);
+            if (projectFilm) {
+                if (index === filmIndex && !prefersReducedMotion) {
+                    projectFilm.muted = true;
+                    projectFilm.currentTime = 0;
+                    const playing = projectFilm.play();
+                    if (playing && playing.catch) playing.catch(function () {});
+                } else {
+                    projectFilm.pause();
+                }
+            }
             if (prefersReducedMotion) {
                 settleOpen(focusClose);
                 return;
@@ -1841,6 +1869,8 @@
                     hiddenCard.style.visibility = '';
                     hiddenCard = null;
                 }
+                projectSheet.classList.remove('is-film');
+                if (projectFilm) projectFilm.pause();
             };
             if (prefersReducedMotion) {
                 finish();

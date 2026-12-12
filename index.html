@@ -1766,11 +1766,16 @@
             navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
         navLinks.forEach(link => {
-            link.addEventListener('click', () => {
+            link.addEventListener('click', (event) => {
                 siteNav.classList.remove('is-open');
                 navToggle.setAttribute('aria-expanded', 'false');
-                const target = document.querySelector(link.getAttribute('href'));
+                const href = link.getAttribute('href');
+                const target = document.querySelector(href);
                 if (target) target.classList.add('is-visible');
+                if (href !== '#projects') return;
+                event.preventDefault();
+                if (location.hash !== '#projects') history.pushState(null, '', '#projects');
+                showHashTarget();
             });
         });
         const showHashTarget = () => {
@@ -1778,9 +1783,26 @@
             const hashed = document.querySelector(location.hash);
             const hashedSection = hashed && (hashed.classList.contains('section') ? hashed : hashed.closest('.section'));
             if (hashedSection) hashedSection.classList.add('is-visible');
+            if (location.hash !== '#projects') return;
+            const bar = document.querySelector('header.header');
+            const navH = bar ? bar.getBoundingClientRect().height : 0;
+            const track = document.getElementById('projects-exit-track');
+            if (!track) return;
+            const y = Math.max(0, track.getBoundingClientRect().top + window.scrollY - navH);
+            const root = document.documentElement;
+            const previous = root.style.scrollBehavior;
+            root.style.scrollBehavior = 'auto';
+            window.scrollTo(0, y);
+            root.style.scrollBehavior = previous;
+            if (window.__projectsRevealPaint) window.__projectsRevealPaint();
         };
         showHashTarget();
         window.addEventListener('hashchange', showHashTarget);
+        window.addEventListener('popstate', showHashTarget);
+        window.addEventListener('load', () => {
+            showHashTarget();
+            requestAnimationFrame(showHashTarget);
+        });
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') {
                 siteNav.classList.remove('is-open');
@@ -2412,7 +2434,11 @@
             const requestReveal = () => { if (!revealFrame) revealFrame = requestAnimationFrame(paintReveal); };
             window.addEventListener('scroll', requestReveal, { passive: true });
             window.addEventListener('resize', () => { setNavH(); layoutMega(); requestReveal(); });
-            if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layoutMega(); paintReveal(); });
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
+                layoutMega();
+                paintReveal();
+                if (location.hash === '#projects') showHashTarget();
+            });
             window.__projectsRevealPaint = () => { layoutMega(); paintReveal(); };
             paintReveal();
         }

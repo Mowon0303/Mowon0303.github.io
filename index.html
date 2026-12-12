@@ -1163,6 +1163,16 @@
             .projects-blur-veil { opacity: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
             .stage-nav-btn { transition: none; }
         }
+        .projects-exit-track { position: relative; }
+        .projects-exit-track > #projects.section {
+            position: sticky;
+            top: var(--nav-h, 61px);
+            transition: none;
+        }
+        .projects-exit-spacer {
+            height: var(--projects-exit-space, 78vh);
+            pointer-events: none;
+        }
     </style>
 </head>
 <body>
@@ -1336,6 +1346,7 @@
                 </div>
             </section>
 
+            <div class="projects-exit-track" id="projects-exit-track">
             <section class="section" id="projects">
                 <div class="panel panel-wide">
                 <h2 class="block-title" data-en="Selected Projects" data-zh="精选项目">Selected Projects</h2>
@@ -1573,6 +1584,8 @@
                 </div>
                 </div>
             </section>
+            <div class="projects-exit-spacer" aria-hidden="true"></div>
+            </div>
 
             <section class="section" id="skills">
                 <h2 class="block-title" data-en="Skills" data-zh="技能">Skills</h2>
@@ -2276,6 +2289,11 @@
                 const pubOp = prefersReducedMotion ? 1 : 1 - smoothstep(0.14, 0.32, progress);
                 const titleIn = prefersReducedMotion ? (progress >= 0.36 ? 1 : 0) : smoothstep(0.36, 0.56, progress);
                 const bodyIn = prefersReducedMotion ? 1 : smoothstep(0.60, 0.88, progress);
+                const track = document.getElementById('projects-exit-track');
+                const exitStart = track ? track.getBoundingClientRect().top + window.scrollY - navH : Infinity;
+                const exitPx = window.scrollY - exitStart;
+                const fadeLen = Math.max(240, vh * 0.62);
+                const exitOut = exitPx <= 0 ? 1 : 1 - smoothstep(0.02 * vh, fadeLen, exitPx);
                 const blurIn = smoothstep(0.12, 0.36, progress);
                 const blurOut = 1 - smoothstep(0.84, 0.985, progress);
                 const blurPeak = prefersReducedMotion ? 0 : blurIn * blurOut;
@@ -2283,9 +2301,11 @@
                     publications.style.opacity = String(pubOp);
                     publications.style.pointerEvents = pubOp < 0.05 ? 'none' : '';
                 }
-                mega.style.opacity = String(titleIn);
+                mega.style.opacity = String(titleIn * exitOut);
                 mega.style.setProperty('--mega-rise', ((1 - titleIn) * 22).toFixed(1) + 'px');
                 projectsBody.style.opacity = String(bodyIn);
+                projectsSection.style.opacity = exitOut < 1 ? String(exitOut) : '';
+                projectsSection.style.pointerEvents = exitOut < 0.05 ? 'none' : '';
                 projectsBody.style.transform = bodyIn >= 1 ? 'none' : 'translateY(' + ((1 - bodyIn) * 9) + 'vh)';
                 veil.style.opacity = String(blurPeak * 0.95);
                 veil.style.backdropFilter = blurPeak ? 'blur(' + (blurPeak * 14) + 'px) saturate(1.1)' : 'none';

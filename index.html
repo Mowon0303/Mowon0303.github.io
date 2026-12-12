@@ -2341,8 +2341,18 @@
                 const vh = window.innerHeight || 1;
                 const navH = headerEl ? headerEl.getBoundingClientRect().height : 61;
                 const rect = projectsSection.getBoundingClientRect();
-                const start = vh * 0.92;
                 const end = navH;
+                let start = vh * 0.92;
+                const exitTrack = document.getElementById('projects-exit-track');
+                if (publications && exitTrack) {
+                    // On tall windows #projects is already well inside the viewport when the
+                    // Publications nav link lands, so the fade below would hide the papers.
+                    // Shorten the reveal range so progress is at most 0.1 at that landing spot
+                    // (the Publications fade only begins at 0.14). Shorter windows are unchanged.
+                    const pubLand = parseFloat(getComputedStyle(publications).scrollMarginTop) || 0;
+                    const landTop = exitTrack.offsetTop - publications.offsetTop + pubLand;
+                    start = Math.max(end + 1, Math.min(start, end + (landTop - end) / 0.9));
+                }
                 const progress = clamp01(1 - (rect.top - end) / (start - end));
                 const pubOp = prefersReducedMotion ? 1 : 1 - smoothstep(0.14, 0.32, progress);
                 const titleIn = prefersReducedMotion ? (progress >= 0.36 ? 1 : 0) : smoothstep(0.36, 0.56, progress);

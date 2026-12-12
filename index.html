@@ -1027,6 +1027,142 @@
             .edu-fold .edu-degree::before { content: none; }
             .skill-board { grid-template-columns: 1fr; }
         }
+        #publications { transition: none; }
+        #projects.section {
+            opacity: 1;
+            transform: none;
+            margin: 0;
+            scroll-margin-top: var(--nav-h, 61px);
+            min-height: calc(100vh - var(--nav-h, 61px));
+            min-height: calc(100dvh - var(--nav-h, 61px));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 0;
+            position: relative;
+            z-index: 2;
+        }
+        #projects .block-title { display: none; }
+        #projects .stage {
+            min-height: calc(100vh - var(--nav-h, 61px));
+            min-height: calc(100dvh - var(--nav-h, 61px));
+            height: calc(100dvh - var(--nav-h, 61px));
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+            border-radius: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 1.1rem 1.5rem 1.4rem;
+            box-sizing: border-box;
+        }
+        #projects .stage-scene { height: min(620px, calc(100vh - 10rem)); }
+        .projects-mega {
+            position: fixed;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+            opacity: 0;
+        }
+        .projects-mega .mega-word {
+            position: absolute;
+            top: var(--mega-top, 78px);
+            left: var(--mega-left, 48px);
+            font-weight: 500;
+            color: var(--ink);
+            white-space: nowrap;
+            line-height: 1;
+            transform: translateY(var(--mega-rise, 0px));
+            transform-origin: 0 50%;
+        }
+        .projects-mega .mega-word.zh {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            font-size: var(--mega-size-zh, 104px);
+            letter-spacing: 0.02em;
+        }
+        .projects-mega .mega-word.zh .mega-ch { display: inline-block; }
+        .projects-mega .mega-word.zh .mega-ch + .mega-ch { margin-left: 0.02em; }
+        .projects-mega .mega-word.en {
+            display: none;
+            font-size: var(--mega-size-en, 84px);
+            letter-spacing: -0.01em;
+        }
+        html[data-ui-lang="en"] .projects-mega .mega-word.zh { display: none; }
+        html[data-ui-lang="en"] .projects-mega .mega-word.en { display: block; }
+        .projects-body {
+            opacity: 0;
+            will-change: opacity, transform;
+        }
+        .projects-blur-veil {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            background: rgba(248, 244, 237, 0.42);
+        }
+        .stage-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-top: 0.7rem;
+        }
+        .stage-nav-btn {
+            position: relative;
+            flex: 0 0 auto;
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            border-radius: 50%;
+            border: 1.5px solid rgba(244, 241, 234, 0.55);
+            background: rgba(244, 241, 234, 0.08);
+            color: rgba(244, 241, 234, 0.92);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .stage-nav-btn:hover { background: rgba(244, 241, 234, 0.18); border-color: rgba(244, 241, 234, 0.85); }
+        .stage-nav-btn:active { transform: scale(0.94); }
+        .stage-nav-btn:focus-visible { outline: 2px solid rgba(244, 241, 234, 0.95); outline-offset: 3px; }
+        .stage-nav-btn svg { width: 18px; height: 18px; display: block; }
+        .stage-nav-label {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        @media (max-width: 860px) {
+            #projects.section { min-height: auto; padding: 6.5rem 0 2.5rem; justify-content: flex-start; }
+            #projects .stage {
+                min-height: auto;
+                height: auto;
+                width: auto;
+                margin-left: 0.75rem;
+                margin-right: 0.75rem;
+                border-radius: 18px;
+            }
+            #projects .stage-scene { height: 480px; }
+            #projects .stage-count { margin-top: 0; }
+            #projects .stage-hint { transform: none; }
+            .stage-nav { margin-top: 0.55rem; gap: 16px; }
+            .stage-nav-btn { width: 40px; height: 40px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .projects-blur-veil { opacity: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+            .stage-nav-btn { transition: none; }
+        }
     </style>
 </head>
 <body>
@@ -1264,6 +1400,16 @@
                         </div>
                     </div>
                     <p class="stage-count"><span data-en="1/5 projects" data-zh="1/5 项目">1/5 projects</span></p>
+                    <div class="stage-nav">
+                        <button class="stage-nav-btn stage-nav-prev" type="button" data-step="-1">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+                            <span class="stage-nav-label" data-en="Previous project" data-zh="上一个项目">Previous project</span>
+                        </button>
+                        <button class="stage-nav-btn stage-nav-next" type="button" data-step="1">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+                            <span class="stage-nav-label" data-en="Next project" data-zh="下一个项目">Next project</span>
+                        </button>
+                    </div>
                     <div class="stage-detail" aria-live="polite">
                         <article data-detail="0" class="is-current">
                             <p class="stage-kicker"><span data-en="Research, USC SIAS Lab" data-zh="研究项目，南加州大学SIAS实验室">Research, USC SIAS Lab</span></p>
@@ -1493,12 +1639,20 @@
         function setLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('preferredLang', lang);
+            const projectsSection = document.getElementById('projects');
+            const headerEl = document.querySelector('header.header');
+            let pin = null;
+            if (projectsSection) {
+                const navH = headerEl ? headerEl.getBoundingClientRect().height : 0;
+                pin = projectsSection.getBoundingClientRect().top - navH;
+            }
             langBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
             langContents.forEach(content => content.classList.toggle('hidden', content.dataset.lang !== lang));
             translatableElements.forEach(el => {
                 el.textContent = lang === 'zh' ? el.dataset.zh : el.dataset.en;
             });
             document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            document.documentElement.dataset.uiLang = lang === 'zh' ? 'zh' : 'en';
             const band = document.querySelector('.br-a2');
             if (band) {
                 let openIndex = -1;
@@ -1516,6 +1670,18 @@
                 band.querySelectorAll('.ri-acc.hidden details').forEach(item => { item.open = false; });
                 band.classList.toggle('is-yield', !!(visible && visible.querySelector('details[open]')));
             }
+            if (projectsSection && pin !== null && Math.abs(pin) < window.innerHeight) {
+                const navH = headerEl ? headerEl.getBoundingClientRect().height : 0;
+                const delta = projectsSection.getBoundingClientRect().top - navH - pin;
+                if (Math.abs(delta) > 1) {
+                    const root = document.documentElement;
+                    const previous = root.style.scrollBehavior;
+                    root.style.scrollBehavior = 'auto';
+                    window.scrollBy(0, delta);
+                    root.style.scrollBehavior = previous;
+                }
+            }
+            if (window.__projectsRevealPaint) window.__projectsRevealPaint();
         }
         setLanguage(currentLang);
         langBtns.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
@@ -1950,6 +2116,16 @@
             stageCards.forEach(card => card.classList.remove('is-pointer-focus'));
             stageCards[next].focus({ preventScroll: true });
         });
+        document.querySelectorAll('.stage-nav-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (projectOpen) return;
+                const total = stageCards.length;
+                const step = Number(btn.dataset.step) || 0;
+                const next = (selectedProject + step + total) % total;
+                placeProjects(next);
+                stageCards.forEach(card => card.classList.remove('is-pointer-focus'));
+            });
+        });
         stageCards.forEach((card) => {
             const detailsBtn = card.querySelector('.stage-details');
             detailsBtn.addEventListener('click', () => {
@@ -2040,6 +2216,149 @@
             });
             stageWorld.addEventListener('pointercancel', () => { drag = null; press = null; });
             stageWorld.addEventListener('pointerleave', () => tiltCard(-1, 0, 0));
+        }
+
+        const projectsSection = document.getElementById('projects');
+        if (projectsSection) {
+            const headerEl = document.querySelector('header.header');
+            const setNavH = () => {
+                const h = headerEl ? headerEl.getBoundingClientRect().height : 61;
+                document.documentElement.style.setProperty('--nav-h', h.toFixed(2) + 'px');
+            };
+            setNavH();
+            const mega = document.createElement('div');
+            mega.className = 'projects-mega';
+            mega.setAttribute('aria-hidden', 'true');
+            mega.innerHTML = '<span class="mega-word zh"><span class="mega-ch">项</span><span class="mega-ch">目</span></span><span class="mega-word en">Projects</span>';
+            const veil = document.createElement('div');
+            veil.className = 'projects-blur-veil';
+            projectsSection.parentNode.insertBefore(veil, projectsSection);
+            document.body.appendChild(mega);
+            const panel = projectsSection.querySelector('.panel');
+            const projectsBody = document.createElement('div');
+            projectsBody.className = 'projects-body';
+            if (panel) {
+                Array.from(panel.children).filter(el => !el.classList.contains('block-title')).forEach(el => projectsBody.appendChild(el));
+                panel.appendChild(projectsBody);
+            }
+            const publications = document.getElementById('publications');
+            const stage = projectsSection.querySelector('.stage');
+            const zhWord = mega.querySelector('.mega-word.zh');
+            const enWord = mega.querySelector('.mega-word.en');
+            const clamp01 = (n) => Math.max(0, Math.min(1, n));
+            const smoothstep = (a, b, x) => {
+                const t = clamp01((x - a) / (b - a));
+                return t * t * (3 - 2 * t);
+            };
+            const lerp = (a, b, t) => a + (b - a) * t;
+            const mix = (c1, c2, t) => 'rgb(' + c1.map((v, i) => Math.round(lerp(v, c2[i], t))).join(', ') + ')';
+            const INK = [22, 22, 22];
+            const STAGE_INK = [244, 241, 234];
+            const layoutMega = () => {
+                const vw = window.innerWidth;
+                const mobile = vw <= 860;
+                const left = mobile ? 24 : Math.max(32, Math.min(64, vw * 0.036));
+                const zhSize = mobile ? Math.max(44, Math.min(60, vw * 0.14)) : Math.max(72, Math.min(104, vw * 0.0722));
+                mega.style.setProperty('--mega-left', left.toFixed(1) + 'px');
+                mega.style.setProperty('--mega-size-zh', zhSize.toFixed(1) + 'px');
+                mega.style.setProperty('--mega-size-en', (zhSize * 0.8).toFixed(1) + 'px');
+            };
+            layoutMega();
+            let revealFrame = 0;
+            const paintReveal = () => {
+                revealFrame = 0;
+                const vh = window.innerHeight || 1;
+                const navH = headerEl ? headerEl.getBoundingClientRect().height : 61;
+                const rect = projectsSection.getBoundingClientRect();
+                const start = vh * 0.92;
+                const end = navH;
+                const progress = clamp01(1 - (rect.top - end) / (start - end));
+                const pubOp = prefersReducedMotion ? 1 : 1 - smoothstep(0.14, 0.32, progress);
+                const titleIn = prefersReducedMotion ? (progress >= 0.36 ? 1 : 0) : smoothstep(0.36, 0.56, progress);
+                const bodyIn = prefersReducedMotion ? 1 : smoothstep(0.60, 0.88, progress);
+                const blurIn = smoothstep(0.12, 0.36, progress);
+                const blurOut = 1 - smoothstep(0.84, 0.985, progress);
+                const blurPeak = prefersReducedMotion ? 0 : blurIn * blurOut;
+                if (publications && !prefersReducedMotion) {
+                    publications.style.opacity = String(pubOp);
+                    publications.style.pointerEvents = pubOp < 0.05 ? 'none' : '';
+                }
+                mega.style.opacity = String(titleIn);
+                mega.style.setProperty('--mega-rise', ((1 - titleIn) * 22).toFixed(1) + 'px');
+                projectsBody.style.opacity = String(bodyIn);
+                projectsBody.style.transform = bodyIn >= 1 ? 'none' : 'translateY(' + ((1 - bodyIn) * 9) + 'vh)';
+                veil.style.opacity = String(blurPeak * 0.95);
+                veil.style.backdropFilter = blurPeak ? 'blur(' + (blurPeak * 14) + 'px) saturate(1.1)' : 'none';
+                veil.style.webkitBackdropFilter = veil.style.backdropFilter;
+                const top = navH + Math.max(16, vh * 0.026);
+                mega.style.setProperty('--mega-top', top.toFixed(1) + 'px');
+                const lang = document.documentElement.dataset.uiLang === 'en' ? 'en' : 'zh';
+                const word = lang === 'en' ? enWord : zhWord;
+                const rise = (1 - titleIn) * 22;
+                const wr = word.getBoundingClientRect();
+                const wTop = wr.top - rise;
+                const wBot = wr.bottom - rise;
+                const sr = stage ? stage.getBoundingClientRect() : null;
+                let edge = 1;
+                if (sr && sr.width > 0 && sr.bottom > wTop) {
+                    const hc = (wr.left + wr.right) / 2;
+                    if (sr.left <= hc && sr.right >= hc) edge = clamp01((sr.top - wTop) / Math.max(1, wBot - wTop));
+                }
+                const light = mix(INK, STAGE_INK, bodyIn);
+                const dark = 'rgb(' + INK.join(', ') + ')';
+                const pct = (edge * 100).toFixed(2) + '%';
+                const grad = 'linear-gradient(to bottom, ' + dark + ' 0%, ' + dark + ' ' + pct + ', ' + light + ' ' + pct + ', ' + light + ' 100%)';
+                const targets = lang === 'en' ? [enWord] : Array.from(zhWord.querySelectorAll('.mega-ch'));
+                targets.forEach(target => {
+                    target.style.backgroundImage = grad;
+                    target.style.webkitBackgroundClip = 'text';
+                    target.style.backgroundClip = 'text';
+                    target.style.color = 'transparent';
+                    target.style.webkitTextFillColor = 'transparent';
+                });
+                const hint = stage ? stage.querySelector('.stage-hint') : null;
+                if (hint) {
+                    hint.style.transform = '';
+                    if (window.innerWidth > 860 && titleIn > 0.05) {
+                        const range = document.createRange();
+                        range.selectNodeContents(hint);
+                        const hrs = Array.from(range.getClientRects()).filter(r => r.width > 0);
+                        const cards = Array.from(stage.querySelectorAll('.stage-card'));
+                        if (hrs.length && cards.length) {
+                            const hb = {
+                                left: Math.min.apply(null, hrs.map(r => r.left)),
+                                right: Math.max.apply(null, hrs.map(r => r.right)),
+                                top: Math.min.apply(null, hrs.map(r => r.top)),
+                                bottom: Math.max.apply(null, hrs.map(r => r.bottom))
+                            };
+                            const cardsTop = Math.min.apply(null, cards.map(card => card.getBoundingClientRect().top));
+                            const tb = { left: wr.left, right: wr.right, top: wTop, bottom: wBot };
+                            const gap = 10;
+                            const xOverlap = hb.left < tb.right + gap && tb.left < hb.right + gap;
+                            const yOverlap = hb.top < tb.bottom + gap && tb.top < hb.bottom + gap;
+                            let dx = 0;
+                            let dy = 0;
+                            if (xOverlap && yOverlap) {
+                                const wantTop = tb.bottom + gap;
+                                if (wantTop + (hb.bottom - hb.top) <= cardsTop - 6) dy = wantTop - hb.top;
+                                else dx = Math.max(0, tb.right + 20 - hb.left);
+                            }
+                            if (dx || dy) hint.style.transform = 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px)';
+                        }
+                    }
+                }
+                if (!prefersReducedMotion && progress >= 0.985) {
+                    projectsBody.style.opacity = '1';
+                    projectsBody.style.transform = 'none';
+                    veil.style.opacity = '0';
+                }
+            };
+            const requestReveal = () => { if (!revealFrame) revealFrame = requestAnimationFrame(paintReveal); };
+            window.addEventListener('scroll', requestReveal, { passive: true });
+            window.addEventListener('resize', () => { setNavH(); layoutMega(); requestReveal(); });
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layoutMega(); paintReveal(); });
+            window.__projectsRevealPaint = () => { layoutMega(); paintReveal(); };
+            paintReveal();
         }
     </script>
 </body>

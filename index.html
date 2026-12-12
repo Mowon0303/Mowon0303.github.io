@@ -1173,6 +1173,42 @@
             height: var(--projects-exit-space, 78vh);
             pointer-events: none;
         }
+
+        @media (min-width: 861px) {
+            #projects .stage-card { width: 900px; height: 460px; margin: -230.0px 0 0 -450.0px; }
+            #projects .stage-scene { height: min(620px, calc(100vh - 10rem)); }
+            #projects .stage-face { padding: 24.4px 25.5px 23.2px; border-radius: 20px; }
+            #projects .stage-index { font-size: 1.087rem; }
+            #projects .stage-area { font-size: 1.131rem; }
+            #projects .stage-name { font-size: 1.958rem; margin-top: 0.51rem; }
+            #projects .stage-details { font-size: 1.131rem; margin-top: 1.09rem; padding: 0.46rem 1.09rem; }
+            #projects .stage-thumb { margin: 0.80rem 0 0.29rem; border-radius: 14px; }
+
+            #projects .stage-face:has(.stage-thumb) { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto auto; column-gap: 18px; }
+            #projects .stage-face:has(.stage-thumb) > span:last-child { display: contents; }
+            #projects .stage-face:has(.stage-thumb) .stage-index { grid-column: 1 / span 2; grid-row: 1; }
+            #projects .stage-face:has(.stage-thumb) .stage-thumb { grid-column: 1 / span 2; grid-row: 2; width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; margin: 12px 0 12px; align-self: stretch; }
+            #projects .stage-face:has(.stage-thumb) video.stage-thumb[data-crop="dna"] { aspect-ratio: auto; }
+            #projects .stage-face:has(.stage-thumb) .stage-area { grid-column: 1; grid-row: 3; margin-top: 0; align-self: end; }
+            #projects .stage-face:has(.stage-thumb) .stage-name { grid-column: 1; grid-row: 4; align-self: start; }
+            #projects .stage-face:has(.stage-thumb) .stage-details { grid-column: 2; grid-row: 3 / span 2; justify-self: end; align-self: end; margin-top: 0; }
+
+            #projects .stage-face:has(.stage-thumb) .stage-thumb { width: auto; max-width: 100%; aspect-ratio: 1600 / 960; justify-self: center; }
+            #projects .stage-face:has(.stage-thumb) video.stage-thumb[data-crop="dna"] { aspect-ratio: 2640 / 1040; }
+            #projects .stage-face:has(.stage-thumb) video.stage-thumb[data-crop="life"] { aspect-ratio: 16 / 9; }
+        }
+
+        @media (max-width: 860px) {
+            #projects .stage-card { width: 300px; height: 440px; margin: -220.0px 0 0 -150.0px; }
+            #projects .stage-scene { height: 505px; }
+            #projects .stage-face { padding: 13.5px 14.6px 12.5px; }
+            #projects .stage-index { font-size: 0.975rem; }
+            #projects .stage-area { font-size: 0.884rem; }
+            #projects .stage-name { font-size: 1.235rem; }
+            #projects .stage-details { font-size: 0.962rem; margin-top: 0.52rem; padding: 0.36rem 0.81rem; }
+            #projects .stage-thumb { margin-top: 0.45rem; }
+        }
+        html, body { overflow-x: clip; }
     </style>
 </head>
 <body>
@@ -1908,14 +1944,14 @@
         }
 
         const desktopSlots = [
-            { x: 0, y: 0, z: 90, ry: -8, rx: 4, s: 1.08, zIndex: 3 },
-            { x: 390, y: 34, z: -70, ry: -32, rx: 8, s: 0.62, zIndex: 1 },
-            { x: -390, y: -24, z: -30, ry: 28, rx: 6, s: 0.62, zIndex: 2 }
+            { x: 0, y: 40, z: 90, ry: -8, rx: 4, s: 1.08, zIndex: 3 },
+            { x: 780, y: 74, z: -70, ry: -32, rx: 8, s: 0.62, zIndex: 1 },
+            { x: -780, y: 16, z: -30, ry: 28, rx: 6, s: 0.62, zIndex: 2 }
         ];
         const mobileSlots = [
             { x: 0, y: 0, z: 24, ry: -4, rx: 2, s: 1, zIndex: 3 },
-            { x: 128, y: 18, z: -10, ry: -16, rx: 3, s: 0.62, zIndex: 1 },
-            { x: -128, y: -6, z: -4, ry: 14, rx: 3, s: 0.62, zIndex: 2 }
+            { x: 175, y: 18, z: -10, ry: -16, rx: 3, s: 0.62, zIndex: 1 },
+            { x: -175, y: -6, z: -4, ry: 14, rx: 3, s: 0.62, zIndex: 2 }
         ];
         const layoutSlots = () => window.innerWidth <= 860 ? mobileSlots : desktopSlots;
         const stageCards = Array.from(document.querySelectorAll('.stage-card'));

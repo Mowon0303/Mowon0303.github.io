@@ -1209,6 +1209,77 @@
             #projects .stage-thumb { margin-top: 0.45rem; }
         }
         html, body { overflow-x: clip; }
+
+/* ===== Skills poster (mockup) ===== */
+#skills.section{--w:min(1320px,calc(100vw - 2rem));width:var(--w);max-width:none;margin:2rem 0 5.5rem calc(50% - var(--w)/2);scroll-margin-top:calc(var(--nav-h,61px) + 1rem);min-height:calc(100vh - var(--nav-h,61px) - 2rem);min-height:calc(100dvh - var(--nav-h,61px) - 2rem);position:relative;text-align:left}
+#skills .block-title{text-align:left;margin:0}
+#skills .block-title::after{display:none}
+#skills .skill-board{max-width:none;margin:0;display:grid;text-align:left}
+#skills .skill-group h3{margin:0;text-transform:none;letter-spacing:0}
+#skills .skill-tags{list-style:none;display:flex;flex-wrap:wrap;margin:0;padding:0}
+#skills .skill-tags li{border-radius:0;background:none;border:0;box-shadow:none;padding:0}
+#skills .sk-ghost,#skills .sk-deco{pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  #skills .skill-group,#skills .sk-title-wrap{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  #skills.is-visible .skill-group,#skills.is-visible .sk-title-wrap{opacity:1;transform:none}
+  #skills.is-visible .skill-group:nth-child(2){transition-delay:.12s}
+  #skills.is-visible .skill-group:nth-child(3){transition-delay:.24s}
+  #skills .sk-bubble{transform-box:fill-box;transform-origin:center;animation:sk-bubble-rise 8s linear infinite}
+  #skills .sk-bubble.b2{animation-duration:6.4s;animation-delay:-1.6s}
+  #skills .sk-bubble.b3{animation-duration:9.2s;animation-delay:-3.1s}
+  #skills .sk-bubble.b4{animation-duration:7.1s;animation-delay:-4.4s}
+  #skills .sk-bubble.b5{animation-duration:8.6s;animation-delay:-2.2s}
+  #skills .sk-bubble.b6{animation-duration:6.8s;animation-delay:-5s}
+  #skills .sk-bubble.b7{animation-duration:9.6s;animation-delay:-0.8s}
+}
+@keyframes sk-bubble-rise{
+  0%{transform:translateY(6px);opacity:0}
+  16%{opacity:.85}
+  100%{transform:translateY(-58px);opacity:0}
+}
+
+#skills .sk-sheet{min-height:inherit;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr;position:relative;color:var(--ink);overflow:hidden}
+#skills .skill-board{display:contents}
+#skills .sk-title-wrap{grid-column:1/6;grid-row:1/3;background:#162028;color:#f4f1ea;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:clamp(1.2rem,2.6vw,2.6rem)}
+#skills .sk-deco{position:absolute;z-index:0;top:0;right:0;width:100%;height:72%}
+#skills .block-title{position:relative;z-index:1;font-size:clamp(4rem,14.2vw,13.5rem);font-weight:700;letter-spacing:-.06em;line-height:.9;color:#f4f1ea;text-shadow:0 0 0 #000}
+html[lang="zh-CN"] #skills .block-title{font-size:clamp(5rem,15.5vw,14.5rem);letter-spacing:0;line-height:1}
+#skills .skill-group{position:relative;overflow:hidden;padding:clamp(1.2rem,2.2vw,2.2rem);display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem}
+#skills .skill-group:nth-child(1){grid-column:6/13;grid-row:1;background:var(--accent);color:#f4f1ea}
+#skills .skill-group:nth-child(2){grid-column:6/10;grid-row:2;background:#f6c9d6}
+#skills .skill-group:nth-child(3){grid-column:10/13;grid-row:2;background:#f4e3b8}
+#skills .skill-group:nth-child(2)::after{content:"";position:absolute;right:-3.5rem;bottom:-3.5rem;width:9rem;aspect-ratio:1;border-radius:50%;background:#c4557a;z-index:0}
+#skills .skill-group:nth-child(3)::after{content:"";position:absolute;right:-2rem;bottom:-2rem;width:6.5rem;aspect-ratio:1;background:var(--ink);transform:rotate(45deg);z-index:0}
+#skills .skill-group:nth-child(1)::after{content:"";position:absolute;right:2rem;top:-2.2rem;width:4.4rem;height:4.4rem;border-radius:50%;background:#f4e3b8;z-index:0}
+#skills .skill-group>*{position:relative;z-index:1}
+#skills .skill-group h3{color:inherit}
+#skills .skill-group:nth-child(3) h3{font-size:clamp(1.7rem,3.1vw,3rem)}
+#skills .skill-group:nth-child(1) .skill-tags li{font-size:clamp(1.6rem,3.3vw,3.2rem);font-weight:600;letter-spacing:-.035em;line-height:1.15}
+#skills .skill-group:nth-child(1) .skill-tags li:not(:last-child)::after{margin:0 .4rem}
+#skills .skill-group h3{font-size:clamp(2rem,4vw,3.8rem);font-weight:700;letter-spacing:-.045em;line-height:.98}
+html[lang="zh-CN"] #skills .skill-group h3{letter-spacing:-.01em}
+#skills .skill-tags{gap:.15rem .1rem;align-items:baseline}
+#skills .skill-tags li{font-size:clamp(1.15rem,1.85vw,1.8rem);font-weight:600;letter-spacing:-.02em;line-height:1.3}
+#skills .skill-tags li:not(:last-child)::after{content:"/";margin:0 .55rem;opacity:.45;font-weight:400}
+#skills .skill-group:nth-child(3) .skill-tags{flex-direction:column}
+#skills .skill-group:nth-child(3) .skill-tags li::after{display:none}
+@media (max-width:860px){
+  #skills.section{min-height:0}
+  #skills .sk-sheet{display:block}
+  #skills .sk-title-wrap{min-height:19rem;padding:1.4rem}
+  #skills .sk-deco{width:88%;height:54%}
+  #skills .block-title{font-size:30vw}
+  html[lang="zh-CN"] #skills .block-title{font-size:34vw}
+  #skills .skill-group{padding:1.5rem 1.4rem 1.7rem}
+  #skills .skill-group h3{font-size:2.6rem}
+  #skills .skill-tags li,#skills .skill-group:nth-child(1) .skill-tags li{font-size:1.5rem}
+  #skills .skill-group:nth-child(3) h3{font-size:2.6rem}
+  #skills .skill-group:nth-child(3) .skill-tags{flex-direction:row;flex-wrap:wrap}
+  #skills .skill-group:nth-child(3) .skill-tags li:not(:last-child)::after{display:inline}
+}
+@media (min-width:861px){
+  #skills.section{margin:1.5rem 0 1.5rem calc(50% - var(--w)/2);min-height:calc(100vh - var(--nav-h,61px) - 130px - 3rem);min-height:calc(100dvh - var(--nav-h,61px) - 130px - 3rem)}
+}
     </style>
 </head>
 <body>
@@ -1624,7 +1695,67 @@
             </div>
 
             <section class="section" id="skills">
-                <h2 class="block-title" data-en="Skills" data-zh="技能">Skills</h2>
+                <div class="sk-sheet">
+                <div class="sk-title-wrap">
+                    <svg class="sk-deco" viewBox="0 0 640 420" preserveAspectRatio="xMaxYMin meet" aria-hidden="true" focusable="false">
+                        <g fill="none" stroke="#f4e3b8" stroke-width="1.25" opacity="0.34">
+                            <circle cx="486" cy="108" r="78"/>
+                            <circle cx="486" cy="108" r="54"/>
+                            <path d="M486 42 L548 156 L424 156 Z"/>
+                            <circle cx="486" cy="42" r="3.2" fill="#f4e3b8" stroke="none"/>
+                            <circle cx="548" cy="156" r="3.2" fill="#f6c9d6" stroke="none"/>
+                            <circle cx="424" cy="156" r="3.2" fill="#c4557a" stroke="none"/>
+                            <path d="M168 58 l18 30 h-36 z" stroke="#f6c9d6"/>
+                            <path d="M236 46 v26 M223 59 h26" stroke="#c4557a" opacity="0.8"/>
+                        </g>
+                        <ellipse cx="214" cy="168" rx="46" ry="22" fill="#f6c9d6" opacity="0.16"/>
+                        <ellipse cx="360" cy="230" rx="70" ry="28" fill="#1f6f63" opacity="0.16"/>
+                        <ellipse cx="508" cy="214" rx="62" ry="30" fill="#c4557a" opacity="0.18"/>
+                        <g transform="translate(148,48)">
+                            <rect x="34" y="0" width="22" height="16" rx="2.5" fill="#f4e3b8"/>
+                            <rect x="37" y="5" width="16" height="3.5" fill="#c4557a"/>
+                            <path d="M32 18 h26 v30 c14 8 26 22 26 42 v34 c0 14 -10 22 -24 22 H32 c-14 0 -24 -8 -24 -22 V90 c0 -20 12 -34 26 -42 V18 z" fill="#f4f1ea" fill-opacity="0.07" stroke="#f4f1ea" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M14 112 h62 c1 8 2 14 2 22 v6 c0 10 -8 16 -18 16 H30 c-10 0 -18 -6 -18 -16 v-6 c0 -8 1 -14 2 -22 z" fill="#f6c9d6"/>
+                            <path d="M16 112 q30 -9 58 0" fill="none" stroke="#c4557a" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M24 36 v48" stroke="#f4f1ea" stroke-width="1.4" opacity="0.45" stroke-linecap="round"/>
+                            <circle cx="40" cy="128" r="2.4" fill="#f4f1ea" opacity="0.75"/>
+                            <circle cx="52" cy="140" r="1.7" fill="#f4e3b8"/>
+                        </g>
+                        <g transform="translate(268,78)">
+                            <path d="M40 2 h22 v38 l48 92 c5 10 2 18 -6 18 H8 c-8 0 -11 -8 -6 -18 L40 40 V2 z" fill="#f4f1ea" fill-opacity="0.07" stroke="#f4f1ea" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M14 112 h86 l10 16 c4 8 1 14 -6 14 H12 c-7 0 -10 -6 -6 -14 z" fill="#1f6f63"/>
+                            <path d="M18 112 q38 -8 78 0" fill="none" stroke="#f4e3b8" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M36 0 h30" stroke="#f4f1ea" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M48 28 v36" stroke="#f4f1ea" stroke-width="1.4" opacity="0.4" stroke-linecap="round"/>
+                            <circle cx="46" cy="128" r="2.2" fill="#f4e3b8" opacity="0.85"/>
+                            <circle cx="64" cy="134" r="1.5" fill="#f6c9d6"/>
+                        </g>
+                        <g transform="translate(430,36)">
+                            <path d="M34 8 h20 v58 c28 12 46 36 46 66 a42 42 0 1 1 -84 0 c0 -30 18 -54 46 -66 V8 z" fill="#f4f1ea" fill-opacity="0.07" stroke="#f4f1ea" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M18 148 h72 c8 10 10 22 4 36 c-8 6 -18 8 -40 8 s-32 -2 -40 -8 c-6 -14 -4 -26 4 -36 z" fill="#c4557a"/>
+                            <path d="M20 148 q34 -12 68 0" fill="none" stroke="#f6c9d6" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M30 6 h28" stroke="#f4f1ea" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M42 28 v52" stroke="#f4f1ea" stroke-width="1.4" opacity="0.4" stroke-linecap="round"/>
+                            <circle cx="48" cy="166" r="2.6" fill="#f4f1ea" opacity="0.8"/>
+                            <circle cx="62" cy="176" r="1.8" fill="#f6c9d6"/>
+                        </g>
+                        <g transform="translate(572,24) rotate(16 12 8)">
+                            <rect x="0" y="0" width="24" height="132" rx="12" fill="#f4f1ea" fill-opacity="0.07" stroke="#f4f1ea" stroke-width="2"/>
+                            <rect x="2.2" y="68" width="19.6" height="61" rx="9.8" fill="#f4e3b8"/>
+                            <path d="M4 70 h16" stroke="#f6c9d6" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+                            <circle cx="12" cy="96" r="2.3" fill="#c4557a" opacity="0.8"/>
+                            <path d="M-2 -1 h28" stroke="#f4f1ea" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                        <circle class="sk-bubble b1" cx="214" cy="150" r="3.4" fill="#f6c9d6"/>
+                        <circle class="sk-bubble b2" cx="250" cy="126" r="2.2" fill="#f4f1ea" opacity="0.8"/>
+                        <circle class="sk-bubble b3" cx="330" cy="168" r="3" fill="#f4e3b8"/>
+                        <circle class="sk-bubble b4" cx="392" cy="132" r="2.1" fill="#1f6f63"/>
+                        <circle class="sk-bubble b5" cx="498" cy="118" r="3.6" fill="#f6c9d6"/>
+                        <circle class="sk-bubble b6" cx="546" cy="96" r="2.3" fill="#f4e3b8"/>
+                        <circle class="sk-bubble b7" cx="588" cy="78" r="2" fill="#c4557a" opacity="0.85"/>
+                    </svg>
+                    <h2 class="block-title" data-en="Skills" data-zh="技能">Skills</h2>
+                </div>
                 <div class="skill-board">
                     <div class="skill-group">
                         <h3 data-en="Programming" data-zh="编程">Programming</h3>
@@ -1658,6 +1789,7 @@
                             <li>Cantonese</li>
                         </ul>
                     </div>
+                </div>
                 </div>
             </section>
         </div>

@@ -1196,6 +1196,8 @@
             #projects .stage-face:has(.stage-thumb) .stage-thumb { width: auto; max-width: 100%; aspect-ratio: 1600 / 960; justify-self: center; }
             #projects .stage-face:has(.stage-thumb) video.stage-thumb[data-crop="dna"] { aspect-ratio: 2640 / 1040; }
             #projects .stage-face:has(.stage-thumb) video.stage-thumb[data-crop="life"] { aspect-ratio: 16 / 9; }
+            #projects .stage-face:has(.stage-thumb) video.stage-thumb[poster="images/softisland-demo-poster.png"],
+            #projects .stage-face:has(.stage-thumb) video.stage-thumb[poster="images/easymv-demo-poster.png"] { aspect-ratio: 16 / 9; }
         }
 
         @media (max-width: 860px) {
@@ -1515,9 +1517,31 @@ html[lang="zh-CN"] #skills .skill-group h3{letter-spacing:-.01em}
                                     </span>
                                 </span>
                             </div>
+                            <div class="stage-card" data-index="5" tabindex="0" role="group" aria-pressed="false">
+                                <span class="stage-face">
+                                    <span class="stage-index">06</span>
+                                    <span>
+                                        <span class="stage-area"><span data-en="Windows desktop tooling" data-zh="Windows 桌面工具">Windows desktop tooling</span></span>
+                                        <span class="stage-name">SoftIsland</span>
+                                        <video class="stage-thumb" muted loop playsinline preload="none" poster="images/softisland-demo-poster.png"><source src="images/softisland-demo.mp4" type="video/mp4"></video>
+                                        <button class="stage-details" type="button"><span data-en="Details" data-zh="详情">Details</span></button>
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="stage-card" data-index="6" tabindex="0" role="group" aria-pressed="false">
+                                <span class="stage-face">
+                                    <span class="stage-index">07</span>
+                                    <span>
+                                        <span class="stage-area"><span data-en="Windows media player" data-zh="Windows 桌面播放器">Windows media player</span></span>
+                                        <span class="stage-name">EasyMV</span>
+                                        <video class="stage-thumb" muted loop playsinline preload="none" poster="images/easymv-demo-poster.png"><source src="images/easymv-demo.mp4" type="video/mp4"></video>
+                                        <button class="stage-details" type="button"><span data-en="Details" data-zh="详情">Details</span></button>
+                                    </span>
+                                </span>
+                            </div>
                         </div>
                     </div>
-                    <p class="stage-count"><span data-en="1/5 projects" data-zh="1/5 项目">1/5 projects</span></p>
+                    <p class="stage-count"><span data-en="1/7 projects" data-zh="1/7 项目">1/7 projects</span></p>
                     <div class="stage-nav">
                         <button class="stage-nav-btn stage-nav-prev" type="button" data-step="-1">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
@@ -1613,6 +1637,42 @@ html[lang="zh-CN"] #skills .skill-group h3{letter-spacing:-.01em}
                                 <p>使用 CALF 和 Time-LLM 的训练日志开展 ETTm2 预测实验，并对照预测目标分析了结果。一次记录在案的 ETTm2 运行达到 MSE 0.178 和 MAE 0.257；这是单次运行，不是整个基准的结果。个人贡献是在实验中结合 CALF 与 Time-LLM 方法，分析由此得到的行为，并将模型适配选择与预测表现联系起来。</p>
                             </div>
                         </article>
+                        <article data-detail="5">
+                            <p class="stage-kicker"><span data-en="Windows desktop tooling" data-zh="Windows 桌面工具">Windows desktop tooling</span></p>
+                            <h3>SoftIsland</h3>
+                            <video class="project-film" muted loop playsinline preload="metadata" poster="images/softisland-demo-poster.png" aria-label="SoftIsland">
+                                <source src="images/softisland-demo.mp4" type="video/mp4">
+                            </video>
+                            <div class="lang-content" data-lang="en">
+                                <p>A native, hardware-accelerated Dynamic Island for Windows 11, written in pure Rust with D3D11, Direct2D 1.1, DirectComposition, DwmFlush VSync, second-order damped spring physics, and a dual-HWND click-through architecture for high-refresh mixed-DPI multi-monitor setups.</p>
+                                <p>It has two switchable layouts: a top horizontal Dynamic Island, and a side vertical glass dock that expands on hover.</p>
+                                <p>It monitors desktop coding agents (Antigravity, Codex, Claude Code, Grok Bot), global media playback through Windows SMTC, native NVIDIA GPU telemetry through in-process nvml.dll, and Phone Link / Windows notifications with OTP code detection.</p>
+                            </div>
+                            <div class="lang-content hidden" data-lang="zh">
+                                <p>一个面向 Windows 11 的原生、硬件加速 Dynamic Island，用纯 Rust 编写，使用 D3D11、Direct2D 1.1、DirectComposition、DwmFlush 垂直同步、二阶阻尼弹簧物理，以及面向高刷新率、混合 DPI、多显示器环境的双 HWND 点击穿透架构。</p>
+                                <p>它有两种可切换布局：顶部横向 Dynamic Island，以及悬停展开的侧边竖向玻璃 Dock。</p>
+                                <p>它监测桌面编程智能体（Antigravity、Codex、Claude Code、Grok Bot）、通过 Windows SMTC 的全局媒体播放、通过进程内 nvml.dll 的原生 NVIDIA GPU 遥测，以及带验证码识别的 Phone Link / Windows 通知。</p>
+                            </div>
+                            <a href="https://github.com/Mowon0303/SoftIsland" target="_blank" data-en="Code" data-zh="代码">Code</a>
+                        </article>
+                        <article data-detail="6">
+                            <p class="stage-kicker"><span data-en="Windows media player" data-zh="Windows 桌面播放器">Windows media player</span></p>
+                            <h3>EasyMV</h3>
+                            <video class="project-film" muted loop playsinline preload="metadata" poster="images/easymv-demo-poster.png" aria-label="EasyMV">
+                                <source src="images/easymv-demo.mp4" type="video/mp4">
+                            </video>
+                            <div class="lang-content" data-lang="en">
+                                <p>A minimalist, fully offline Windows video player built with Rust, libmpv, and a zero-copy OpenGL 3.3 pipeline, in a monochrome cinema style. It supports MP4, MKV, MOV, HEVC, AV1, and external subtitles.</p>
+                                <p>Two different videos can play at once, in Side-by-Side or Curtain Wipe mode with a draggable divider. Playback can be Independent Control or Synchronized Comparison, with linked play/pause, seek, speed, and frame-by-frame stepping.</p>
+                                <p>Audio routing is multi-select: left and right toggles, focus, dual-mix, left-only, right-only, and mute. It also supports a drag-to-split multi-instance workflow and a standalone portable Windows release, v0.1.0.</p>
+                            </div>
+                            <div class="lang-content hidden" data-lang="zh">
+                                <p>一个极简、纯离线的 Windows 视频播放器，用 Rust、libmpv 和零拷贝 OpenGL 3.3 管线构建，采用单色影院风格。支持 MP4、MKV、MOV、HEVC、AV1，以及外挂字幕。</p>
+                                <p>两部不同的视频可以同时播放，模式为并排或幕布擦除，分隔条可拖动。播放可以是独立控制，或同步对照，联动播放/暂停、定位、速度和逐帧步进。</p>
+                                <p>音频路由可多选：左右声道开关、焦点、双路混合、仅左、仅右和静音。它还支持拖拽拆分的多实例流程，以及独立的便携 Windows 发行版 v0.1.0。</p>
+                            </div>
+                            <a href="https://github.com/Mowon0303/EasyMV" target="_blank" data-en="Code" data-zh="代码">Code</a>
+                        </article>
                     </div>
                 </div>
                 <div class="project-plain">
@@ -1650,6 +1710,20 @@ html[lang="zh-CN"] #skills .skill-group h3{letter-spacing:-.01em}
                                     <p class="rule-note">Applied NLP, team of 6. Combined Time-LLM and CALF methods on ETT-family forecasting benchmarks and analyzed how model adaptation choices affect forecasting performance.</p>
                                 </div>
                             </li>
+                            <li>
+                                <div>
+                                    <h3 class="rule-title">SoftIsland</h3>
+                                    <p class="rule-note">Windows desktop tooling. A native Rust Dynamic Island for Windows 11, with a top horizontal layout and a side glass dock, monitoring coding agents, media playback, NVIDIA GPU telemetry, and notifications.</p>
+                                    <p class="rule-note"><a href="https://github.com/Mowon0303/SoftIsland" target="_blank">Code</a></p>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <h3 class="rule-title">EasyMV</h3>
+                                    <p class="rule-note">Windows media player. A minimalist offline Windows video player in Rust and libmpv, with dual-video comparison, multi-select audio routing, and a portable v0.1.0 release.</p>
+                                    <p class="rule-note"><a href="https://github.com/Mowon0303/EasyMV" target="_blank">Code</a></p>
+                                </div>
+                            </li>
                         </ul>
                     </div>
                     <div class="lang-content hidden" data-lang="zh">
@@ -1684,6 +1758,20 @@ html[lang="zh-CN"] #skills .skill-group h3{letter-spacing:-.01em}
                                 <div>
                                     <h3 class="rule-title">LLM-based time-series forecasting</h3>
                                     <p class="rule-note">Applied NLP, team of 6. Combined Time-LLM and CALF methods on ETT-family forecasting benchmarks and analyzed how model adaptation choices affect forecasting performance.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <h3 class="rule-title">SoftIsland</h3>
+                                    <p class="rule-note">Windows 桌面工具。一个面向 Windows 11 的原生 Rust Dynamic Island，提供顶部横向布局和侧边玻璃 Dock，并监测编程智能体、媒体播放、NVIDIA GPU 遥测和通知。</p>
+                                    <p class="rule-note"><a href="https://github.com/Mowon0303/SoftIsland" target="_blank">代码</a></p>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <h3 class="rule-title">EasyMV</h3>
+                                    <p class="rule-note">Windows 桌面播放器。一个用 Rust 和 libmpv 构建的极简离线 Windows 视频播放器，支持双视频对照、多选音频路由，以及便携版 v0.1.0。</p>
+                                    <p class="rule-note"><a href="https://github.com/Mowon0303/EasyMV" target="_blank">代码</a></p>
                                 </div>
                             </li>
                         </ul>

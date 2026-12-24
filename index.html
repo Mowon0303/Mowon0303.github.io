@@ -1196,6 +1196,8 @@
             #projects .stage-face:has(.stage-thumb) .stage-thumb { width: auto; max-width: 100%; aspect-ratio: 1600 / 960; justify-self: center; }
             #projects .stage-face:has(.stage-thumb) video.stage-thumb[data-crop="dna"] { aspect-ratio: 2640 / 1040; }
             #projects .stage-face:has(.stage-thumb) video.stage-thumb[data-crop="life"] { aspect-ratio: 16 / 9; }
+            #projects .stage-face:has(.stage-thumb) video.stage-thumb[poster="images/softisland-demo-poster.png"],
+            #projects .stage-face:has(.stage-thumb) video.stage-thumb[poster="images/easymv-demo-poster.png"] { aspect-ratio: 16 / 9; }
         }
 
         @media (max-width: 860px) {
@@ -1521,6 +1523,7 @@ html[lang="zh-CN"] #skills .skill-group h3{letter-spacing:-.01em}
                                     <span>
                                         <span class="stage-area"><span data-en="Windows desktop tooling" data-zh="Windows 桌面工具">Windows desktop tooling</span></span>
                                         <span class="stage-name">SoftIsland</span>
+                                        <video class="stage-thumb" muted loop playsinline preload="none" poster="images/softisland-demo-poster.png"><source src="images/softisland-demo.mp4" type="video/mp4"></video>
                                         <button class="stage-details" type="button"><span data-en="Details" data-zh="详情">Details</span></button>
                                     </span>
                                 </span>
@@ -1531,6 +1534,7 @@ html[lang="zh-CN"] #skills .skill-group h3{letter-spacing:-.01em}
                                     <span>
                                         <span class="stage-area"><span data-en="Windows media player" data-zh="Windows 桌面播放器">Windows media player</span></span>
                                         <span class="stage-name">EasyMV</span>
+                                        <video class="stage-thumb" muted loop playsinline preload="none" poster="images/easymv-demo-poster.png"><source src="images/easymv-demo.mp4" type="video/mp4"></video>
                                         <button class="stage-details" type="button"><span data-en="Details" data-zh="详情">Details</span></button>
                                     </span>
                                 </span>
@@ -1636,6 +1640,9 @@ html[lang="zh-CN"] #skills .skill-group h3{letter-spacing:-.01em}
                         <article data-detail="5">
                             <p class="stage-kicker"><span data-en="Windows desktop tooling" data-zh="Windows 桌面工具">Windows desktop tooling</span></p>
                             <h3>SoftIsland</h3>
+                            <video class="project-film" muted loop playsinline preload="metadata" poster="images/softisland-demo-poster.png" aria-label="SoftIsland">
+                                <source src="images/softisland-demo.mp4" type="video/mp4">
+                            </video>
                             <div class="lang-content" data-lang="en">
                                 <p>A native, hardware-accelerated Dynamic Island for Windows 11, written in pure Rust with D3D11, Direct2D 1.1, DirectComposition, DwmFlush VSync, second-order damped spring physics, and a dual-HWND click-through architecture for high-refresh mixed-DPI multi-monitor setups.</p>
                                 <p>It has two switchable layouts: a top horizontal Dynamic Island, and a side vertical glass dock that expands on hover.</p>
@@ -1651,6 +1658,9 @@ html[lang="zh-CN"] #skills .skill-group h3{letter-spacing:-.01em}
                         <article data-detail="6">
                             <p class="stage-kicker"><span data-en="Windows media player" data-zh="Windows 桌面播放器">Windows media player</span></p>
                             <h3>EasyMV</h3>
+                            <video class="project-film" muted loop playsinline preload="metadata" poster="images/easymv-demo-poster.png" aria-label="EasyMV">
+                                <source src="images/easymv-demo.mp4" type="video/mp4">
+                            </video>
                             <div class="lang-content" data-lang="en">
                                 <p>A minimalist, fully offline Windows video player built with Rust, libmpv, and a zero-copy OpenGL 3.3 pipeline, in a monochrome cinema style. It supports MP4, MKV, MOV, HEVC, AV1, and external subtitles.</p>
                                 <p>Two different videos can play at once, in Side-by-Side or Curtain Wipe mode with a draggable divider. Playback can be Independent Control or Synchronized Comparison, with linked play/pause, seek, speed, and frame-by-frame stepping.</p>
